@@ -23,3 +23,5 @@ Add shadcn/ui components with `npx shadcn add <component>`. Application routes l
 ## Navbar authentication
 
 The shared navbar is in `src/components/navbar.tsx`. The root layout currently passes `user={null}`, so it displays the logged-out actions. When authentication is added, pass a `NavbarUser` and an `onLogout` handler. Role dashboards are mapped to `/dashboard`, `/operator/dashboard`, and `/admin/dashboard` for User, Operator, and Admin, respectively.
+
+The shared footer is in `src/components/footer.tsx`. Its contact details and social profile URLs are sample values and should be replaced with KrishiHaat's verified contact information before deployment.
