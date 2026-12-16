@@ -1,7 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    const backendOrigin = (
+      process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
+    ).replace(/\/+$/, "");
+
+    return [
+      {
+        source: "/api/auth/:path*",
+        destination: `${backendOrigin}/api/auth/:path*`,
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

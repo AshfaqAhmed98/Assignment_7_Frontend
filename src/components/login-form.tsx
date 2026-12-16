@@ -3,7 +3,7 @@
 import { ArrowRight, Eye, EyeOff, Leaf, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { getSafeReturnTo, getUserDashboardPath } from "@/lib/auth-redirect";
@@ -18,12 +18,21 @@ type LoginErrors = {
 
 export function LoginForm() {
   const router = useRouter();
-  const callbackUrl = useSearchParams().get("callbackUrl") ?? undefined;
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") ?? undefined;
+  const authError = searchParams.get("error");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<LoginErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState<"email" | "google" | null>(null);
+
+  useEffect(() => {
+    if (authError) {
+      toast.error("Google sign-in couldn't be completed. Please try again.");
+      router.replace("/login");
+    }
+  }, [authError, router]);
 
   function validateForm(): boolean {
     const nextErrors: LoginErrors = {};
@@ -84,6 +93,7 @@ export function LoginForm() {
       const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL,
+        errorCallbackURL: new URL("/login?error=oauth_failed", window.location.origin).toString(),
       });
 
       if (error) {
