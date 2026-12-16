@@ -1,0 +1,246 @@
+"use client";
+
+import { ArrowRight, Eye, EyeOff, Leaf, LoaderCircle } from "lucide-react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
+import { getSafeReturnTo, getUserDashboardPath } from "@/lib/auth-redirect";
+
+const fieldClassName =
+  "h-12 w-full rounded-xl border border-stone-200 bg-white px-3.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 hover:border-stone-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
+
+type LoginErrors = {
+  email?: string;
+  password?: string;
+};
+
+export function LoginForm() {
+  const router = useRouter();
+  const callbackUrl = useSearchParams().get("callbackUrl") ?? undefined;
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState<LoginErrors>({});
+  const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState<"email" | "google" | null>(null);
+
+  function validateForm(): boolean {
+    const nextErrors: LoginErrors = {};
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    if (!password) {
+      nextErrors.password = "Enter your password.";
+    }
+
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  }
+
+  async function handleEmailSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!validateForm()) return;
+
+    setIsSubmitting("email");
+    try {
+      const { error } = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) {
+        toast.error(error.message || "Invalid email or password.");
+        return;
+      }
+
+      const { data: session, error: sessionError } = await authClient.getSession();
+      if (sessionError || !session?.user) {
+        toast.error("You signed in, but we couldn't load your session. Please try again.");
+        return;
+      }
+
+      toast.success("Welcome back.");
+      router.replace(
+        getSafeReturnTo(callbackUrl) ?? getUserDashboardPath(session.user),
+      );
+      router.refresh();
+    } catch (error: unknown) {
+      toast.error(
+        error instanceof Error ? error.message : "Unable to sign in. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(null);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setIsSubmitting("google");
+    try {
+      const returnTo = getSafeReturnTo(callbackUrl);
+      const callbackURL =
+        returnTo ?? new URL("/auth/callback", window.location.origin).toString();
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL,
+      });
+
+      if (error) {
+        toast.error(error.message || "Google sign-in failed. Please try again.");
+        setIsSubmitting(null);
+      }
+    } catch (error: unknown) {
+      toast.error(
+        error instanceof Error ? error.message : "Google sign-in failed. Please try again.",
+      );
+      setIsSubmitting(null);
+    }
+  }
+
+  const emailErrorClass = errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500/10" : "";
+  const passwordErrorClass = errors.password
+    ? "border-red-500 focus:border-red-500 focus:ring-red-500/10"
+    : "";
+
+  return (
+    <section className="w-full max-w-[520px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)]">
+      <div className="relative overflow-hidden bg-[#073d2c] px-6 py-7 text-white sm:px-9 sm:py-8">
+        <div
+          aria-hidden="true"
+          className="absolute -right-10 -top-20 size-56 rounded-full bg-lime-300/10 blur-3xl"
+        />
+        <div className="relative flex items-center gap-3">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
+            <Leaf aria-hidden="true" size={22} />
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime-200">
+              Welcome back
+            </p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
+              Log in to KrishiHaat
+            </h1>
+          </div>
+        </div>
+        <p className="relative mt-4 max-w-md text-sm leading-6 text-emerald-50/75">
+          Sign in to manage your account and keep up with the harvest.
+        </p>
+      </div>
+
+      <div className="space-y-5 px-5 py-6 sm:px-9 sm:py-8">
+        <button
+          type="button"
+          disabled={isSubmitting !== null}
+          onClick={handleGoogleSignIn}
+          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-stone-200 bg-white text-sm font-semibold text-stone-800 transition hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting === "google" ? (
+            <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
+          ) : (
+            <span aria-hidden="true" className="font-bold text-blue-600">G</span>
+          )}
+          Continue with Google
+        </button>
+
+        <div className="flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-stone-200" />
+          <span className="text-xs font-medium uppercase tracking-wide text-stone-400">or email</span>
+          <span className="h-px flex-1 bg-stone-200" />
+        </div>
+
+        <form className="space-y-4" noValidate onSubmit={handleEmailSubmit}>
+          <div>
+            <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-stone-800">
+              Email address
+            </label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setErrors((current) => ({ ...current, email: undefined }));
+              }}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "login-email-error" : undefined}
+              className={`${fieldClassName} ${emailErrorClass}`}
+              placeholder="you@example.com"
+            />
+            {errors.email && (
+              <p id="login-email-error" className="mt-1.5 text-xs font-medium text-red-600">
+                {errors.email}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-stone-800">
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="login-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setErrors((current) => ({ ...current, password: undefined }));
+                }}
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? "login-password-error" : undefined}
+                className={`${fieldClassName} pr-12 ${passwordErrorClass}`}
+                placeholder="Enter your password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((current) => !current)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-stone-500 transition hover:text-emerald-800"
+              >
+                {showPassword ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
+              </button>
+            </div>
+            {errors.password && (
+              <p id="login-password-error" className="mt-1.5 text-xs font-medium text-red-600">
+                {errors.password}
+              </p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting !== null}
+            className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-semibold text-white shadow-[0_5px_14px_-7px_rgba(6,78,59,0.9)] transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isSubmitting === "email" ? (
+              <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
+            ) : (
+              <>
+                Log in
+                <ArrowRight
+                  aria-hidden="true"
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </>
+            )}
+          </button>
+        </form>
+
+        <p className="text-center text-sm text-stone-600">
+          New to KrishiHaat?{" "}
+          <Link href="/register" className="font-semibold text-emerald-800 hover:text-emerald-950">
+            Create an account
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
