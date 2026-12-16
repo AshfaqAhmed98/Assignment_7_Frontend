@@ -34,9 +34,9 @@ const publicLinks = [
 ];
 
 const dashboardPaths: Record<UserRole, string> = {
-  user: "/dashboard",
-  operator: "/operator/dashboard",
-  admin: "/admin/dashboard",
+  user: "/dashboard/user",
+  operator: "/dashboard/operator",
+  admin: "/dashboard/admin",
 };
 
 const roleLabels: Record<UserRole, string> = {
