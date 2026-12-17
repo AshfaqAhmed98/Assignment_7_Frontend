@@ -23,7 +23,7 @@ Signed-in buyer accounts can open the pre-order form on a harvest details page. 
 
 In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production.
 
-The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Admins can view marketplace analytics, manage crops and users, review all batches, and inspect transactions. Operator revenue and sold-kilogram totals use valid payment records.
+The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Admins can view marketplace analytics, manage crops and users, review all batches, and inspect transactions. Every signed-in role can update profile details at `/dashboard/profile`; email and role are read-only. Operator revenue and sold-kilogram totals use valid payment records.
 
 ## Checks
 

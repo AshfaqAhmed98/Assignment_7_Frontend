@@ -14,6 +14,7 @@ import {
   BarChart3,
   Boxes,
   Sprout,
+  UserRound,
   UsersRound,
   X,
 } from "lucide-react";
@@ -36,11 +37,13 @@ const buyerNavigation = [
   { label: "Overview", href: "/dashboard/user", icon: Sprout },
   { label: "My Orders", href: "/dashboard/user/orders", icon: ClipboardList },
   { label: "Payment History", href: "/dashboard/user/payments", icon: CreditCard },
+  { label: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 const operatorNavigation = [
   { label: "Overview", href: "/dashboard/operator", icon: Sprout },
   { label: "Add a Batch", href: "/dashboard/operator/add-batch", icon: Plus },
   { label: "My Batches", href: "/dashboard/operator/my-batches", icon: ClipboardList },
+  { label: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 const adminNavigation = [
   { label: "Overview", href: "/dashboard/admin", icon: BarChart3 },
@@ -48,6 +51,7 @@ const adminNavigation = [
   { label: "Manage Users", href: "/dashboard/admin/users", icon: UsersRound },
   { label: "All Batches", href: "/dashboard/admin/batches", icon: Boxes },
   { label: "Transactions", href: "/dashboard/admin/transactions", icon: CreditCard },
+  { label: "Profile", href: "/dashboard/profile", icon: UserRound },
 ];
 
 function getDashboardRole(user: unknown): DashboardUser["role"] | null {
@@ -121,7 +125,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           return;
         }
         const requestedRole = pathname.split("/")[2];
-        if (requestedRole !== role) {
+        if (requestedRole !== role && pathname !== "/dashboard/profile") {
           const dashboardPath = getUserDashboardPath({ role });
           setPathname(dashboardPath);
           router.replace(dashboardPath);
@@ -132,6 +136,8 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           name: data.user.name,
           email: getStringField(data.user, "email"),
           phone: getStringField(data.user, "phone"),
+          district: getStringField(data.user, "district"),
+          address: getStringField(data.user, "address"),
           role,
           isVerified: getBooleanField(data.user, "isVerified"),
           farmName: getStringField(data.user, "farmName"),
@@ -154,6 +160,20 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     const handleDashboardPathChange = (event: Event) => {
       const path = (event as CustomEvent<unknown>).detail;
       if (typeof path === "string") setPathname(path);
+    };
+    const handleProfileChange = (event: Event) => {
+      const value = (event as CustomEvent<unknown>).detail;
+      if (typeof value !== "object" || value === null) return;
+      const update: Partial<DashboardUser> = {};
+      if ("name" in value && typeof value.name === "string") update.name = value.name;
+      if ("phone" in value && typeof value.phone === "string") update.phone = value.phone;
+      if ("district" in value && typeof value.district === "string") update.district = value.district;
+      if ("address" in value && typeof value.address === "string") update.address = value.address;
+      if ("farmName" in value && typeof value.farmName === "string") update.farmName = value.farmName;
+      if ("image" in value && (typeof value.image === "string" || value.image === null)) {
+        update.image = value.image;
+      }
+      setProfile((current) => current ? { ...current, ...update } : current);
     };
     const handleNavigationClick = (event: MouseEvent) => {
       if (
@@ -181,10 +201,12 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     };
     window.addEventListener("popstate", handlePopState);
     window.addEventListener("dashboard-path-change", handleDashboardPathChange);
+    window.addEventListener("dashboard-profile-change", handleProfileChange);
     document.addEventListener("click", handleNavigationClick, true);
     return () => {
       window.removeEventListener("popstate", handlePopState);
       window.removeEventListener("dashboard-path-change", handleDashboardPathChange);
+      window.removeEventListener("dashboard-profile-change", handleProfileChange);
       document.removeEventListener("click", handleNavigationClick, true);
     };
   }, []);
