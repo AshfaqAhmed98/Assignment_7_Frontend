@@ -36,6 +36,6 @@ Add shadcn/ui components with `npx shadcn add <component>`. Application routes l
 
 ## Navbar authentication
 
-The shared navbar is in `src/components/navbar.tsx`. The root layout currently passes `user={null}`, so it displays the logged-out actions. When authentication is added, pass a `NavbarUser` and an `onLogout` handler. Buyer and Operator accounts link to `/dashboard/user` and `/dashboard/operator`; Admin accounts link to `/batches`.
+The shared navbar is in `src/components/navbar.tsx`. `PublicHeader` reads the current Better Auth session and provides the signed-in user's name, role, and avatar when available. Buyer and Operator accounts link to `/dashboard/user` and `/dashboard/operator`; Admin accounts link to `/batches`.
 
 The shared footer is in `src/components/footer.tsx`. Its contact details and social profile URLs are sample values and should be replaced with KrishiHaat's verified contact information before deployment.
