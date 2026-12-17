@@ -17,6 +17,8 @@ The homepage loads its latest in-stock open harvest cards from the backend's `GE
 
 The `/batches` page lists every open batch from `GET /api/batches`, including sold-out batches with a disabled action. The homepage uses the featured endpoint for up to six in-stock open batches.
 
+Batch cards link to `/batches/[id]`, which shows the harvest and operator details and uses Next.js `notFound()` when the backend returns 404.
+
 ## Checks
 
 ```bash

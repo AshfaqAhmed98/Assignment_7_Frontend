@@ -43,9 +43,16 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
             <Leaf aria-hidden="true" size={40} className="text-emerald-700/60" />
           </div>
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-emerald-900 shadow-sm">
-          {batch.cropName}
-        </span>
+        <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+          <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-emerald-900 shadow-sm">
+            {batch.cropName}
+          </span>
+          {batch.isDemo && (
+            <span className="rounded-full bg-amber-300 px-3 py-1.5 text-xs font-bold text-amber-950 shadow-sm">
+              Demo
+            </span>
+          )}
+        </div>
         <span
           className={`absolute right-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm ${
             soldOut ? "bg-stone-800 text-white" : "bg-emerald-800 text-white"

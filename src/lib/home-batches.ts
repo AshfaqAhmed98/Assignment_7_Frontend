@@ -8,6 +8,17 @@ export type OpenHarvestBatch = {
   pricePerKg: number;
   availableKg: number;
   farmName: string;
+  isDemo?: boolean;
+};
+
+export type HarvestBatchDetails = OpenHarvestBatch & {
+  category: string;
+  description: string;
+  totalKg: number;
+  minimumOrderKg: number;
+  deliveryCharge: number;
+  operatorName: string;
+  status: "open" | "closed" | "completed";
 };
 
 type BatchResponse = {
@@ -51,4 +62,29 @@ export function getLatestOpenBatches() {
 
 export function getOpenBatches() {
   return getBatches("");
+}
+
+export async function getBatchDetails(id: string): Promise<HarvestBatchDetails | null> {
+  const backendOrigin = (
+    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
+  ).replace(/\/+$/, "");
+
+  const response = await fetch(
+    `${backendOrigin}/api/batches/${encodeURIComponent(id)}`,
+    { cache: "no-store" },
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(`Loading harvest details failed with HTTP ${response.status}.`);
+  }
+
+  const result = (await response.json()) as { batch?: HarvestBatchDetails };
+  if (!result.batch || result.batch.id !== id) {
+    throw new Error("Harvest details response was invalid.");
+  }
+
+  return result.batch;
 }
