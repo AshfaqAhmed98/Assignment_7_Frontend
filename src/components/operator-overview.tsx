@@ -1,0 +1,144 @@
+"use client";
+
+import { Activity, Leaf, LoaderCircle, PackagePlus, Wallet } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useDashboardSession } from "@/components/dashboard-session-context";
+import { fetchDashboardData, formatDashboardMoney } from "@/lib/dashboard-api";
+import type { OperatorOverview as Overview } from "@/lib/operator-dashboard";
+
+type OverviewResponse = { overview: Overview };
+
+const cards = [
+  {
+    label: "Total Batches",
+    key: "totalBatches",
+    hint: "All harvest batches you have listed",
+    icon: Leaf,
+    tone: "bg-sky-50 text-sky-800",
+  },
+  {
+    label: "Open Batches",
+    key: "openBatches",
+    hint: "Currently available to buyers",
+    icon: Activity,
+    tone: "bg-emerald-50 text-emerald-800",
+  },
+  {
+    label: "Total Kg Sold",
+    key: "totalKgSold",
+    hint: "Quantity sold across your batches",
+    icon: PackagePlus,
+    tone: "bg-lime-50 text-lime-900",
+  },
+  {
+    label: "Total Revenue",
+    key: "totalRevenue",
+    hint: "Revenue from your harvest orders",
+    icon: Wallet,
+    tone: "bg-amber-50 text-amber-800",
+  },
+] as const;
+
+export function OperatorOverview() {
+  const session = useDashboardSession();
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!session) return;
+    const controller = new AbortController();
+    void fetchDashboardData<OverviewResponse>("/operator/overview", controller.signal)
+      .then((result) => setOverview(result.overview))
+      .catch((cause: unknown) => {
+        if (!controller.signal.aborted) {
+          setError(cause instanceof Error ? cause.message : "Dashboard data could not be loaded.");
+        }
+      });
+    return () => controller.abort();
+  }, [session]);
+
+  if (error) {
+    return (
+      <p role="alert" className="rounded-2xl border border-red-200 bg-white p-5 text-sm text-red-800">
+        {error}
+      </p>
+    );
+  }
+
+  if (!overview) {
+    return (
+      <div className="flex min-h-48 items-center justify-center rounded-2xl border border-stone-200 bg-white">
+        <LoaderCircle aria-hidden="true" size={26} className="animate-spin text-emerald-800" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {session && !session.isVerified && (
+        <section
+          role="status"
+          className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-amber-950 sm:px-6"
+        >
+          <h2 className="font-bold">
+            Your account is waiting for admin verification.
+          </h2>
+          <p className="mt-1 text-sm leading-6 text-amber-900/80">
+            You can create batches after you are verified.
+          </p>
+          <Link
+            href="/dashboard/operator/add-batch"
+            className="mt-3 inline-flex text-sm font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950"
+          >
+            View verification details
+          </Link>
+        </section>
+      )}
+
+      <section className="overflow-hidden rounded-[26px] bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 p-6 text-white shadow-[0_24px_70px_-45px_rgba(4,60,42,0.65)] sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-lime-200">
+          Operator dashboard
+        </p>
+        <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Welcome, {session?.name || "farmer"}
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-emerald-50/80">
+          Keep your harvest listings up to date and follow the orders moving from your farm to local buyers.
+        </p>
+        <Link
+          href="/dashboard/operator/my-batches"
+          className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-lime-300 px-4 text-sm font-bold text-emerald-950 transition hover:bg-lime-200"
+        >
+          Manage my batches <Leaf size={16} aria-hidden="true" />
+        </Link>
+      </section>
+
+      <section aria-label="Operator overview statistics" className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+        {cards.map(({ label, key, hint, icon: Icon, tone }) => {
+          const value =
+            key === "totalRevenue"
+              ? formatDashboardMoney(overview[key] ?? 0)
+              : key === "totalKgSold"
+                ? `${(overview[key] ?? 0).toLocaleString("en-BD")} kg`
+                : String(overview[key] ?? 0);
+
+          return (
+            <article key={label} className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-stone-500">{label}</p>
+                  <p className="mt-3 text-2xl font-extrabold tracking-tight text-emerald-950">{value}</p>
+                </div>
+                <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+              </div>
+              <p className="mt-3 text-xs text-stone-500">{hint}</p>
+            </article>
+          );
+        })}
+      </section>
+    </div>
+  );
+}

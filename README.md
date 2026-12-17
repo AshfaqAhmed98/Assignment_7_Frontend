@@ -23,7 +23,7 @@ Signed-in buyer accounts can open the pre-order form on a harvest details page. 
 
 In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production.
 
-The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history; operator and admin overview cards are backed by backend MongoDB aggregation pipelines.
+The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Operator revenue and sold-kilogram totals use valid payment records.
 
 ## Checks
 
@@ -36,6 +36,6 @@ Add shadcn/ui components with `npx shadcn add <component>`. Application routes l
 
 ## Navbar authentication
 
-The shared navbar is in `src/components/navbar.tsx`. The root layout currently passes `user={null}`, so it displays the logged-out actions. When authentication is added, pass a `NavbarUser` and an `onLogout` handler. Role dashboards are mapped to `/dashboard/user`, `/dashboard/operator`, and `/dashboard/admin` for User, Operator, and Admin, respectively.
+The shared navbar is in `src/components/navbar.tsx`. The root layout currently passes `user={null}`, so it displays the logged-out actions. When authentication is added, pass a `NavbarUser` and an `onLogout` handler. Buyer and Operator accounts link to `/dashboard/user` and `/dashboard/operator`; Admin accounts link to `/batches`.
 
 The shared footer is in `src/components/footer.tsx`. Its contact details and social profile URLs are sample values and should be replaced with KrishiHaat's verified contact information before deployment.

@@ -14,6 +14,11 @@ const paymentStatusClasses: Record<string, string> = {
   VALID: "bg-emerald-50 text-emerald-800 ring-emerald-200",
   FAILED: "bg-red-50 text-red-800 ring-red-200",
   CANCELLED: "bg-stone-100 text-stone-700 ring-stone-200",
+  REFUND_PENDING: "bg-violet-50 text-violet-800 ring-violet-200",
+};
+
+const paymentStatusLabels: Record<string, string> = {
+  REFUND_PENDING: "Refund Pending",
 };
 
 function formatDate(value: string): string {
@@ -36,7 +41,7 @@ function PaymentStatusBadge({ status }: { status: string }) {
         paymentStatusClasses[status] ?? "bg-stone-50 text-stone-700 ring-stone-200"
       }`}
     >
-      {status}
+      {paymentStatusLabels[status] ?? status}
     </span>
   );
 }

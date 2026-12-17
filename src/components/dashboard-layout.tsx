@@ -10,6 +10,7 @@ import {
   LoaderCircle,
   LogOut,
   Menu,
+  Plus,
   Sprout,
   X,
 } from "lucide-react";
@@ -19,18 +20,24 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth-client";
 import { getUserDashboardPath } from "@/lib/auth-redirect";
-import { DashboardSessionProvider } from "@/components/dashboard-session-context";
+import {
+  DashboardSessionProvider,
+  type DashboardUser,
+} from "@/components/dashboard-session-context";
 
-type DashboardProfile = {
-  name: string;
+type DashboardProfile = DashboardUser & {
   image: string | null;
 };
 
-const roleLabel = "Buyer";
-const navigation = [
+const buyerNavigation = [
   { label: "Overview", href: "/dashboard/user", icon: Sprout },
   { label: "My Orders", href: "/dashboard/user/orders", icon: ClipboardList },
   { label: "Payment History", href: "/dashboard/user/payments", icon: CreditCard },
+];
+const operatorNavigation = [
+  { label: "Overview", href: "/dashboard/operator", icon: Sprout },
+  { label: "Add a Batch", href: "/dashboard/operator/add-batch", icon: Plus },
+  { label: "My Batches", href: "/dashboard/operator/my-batches", icon: ClipboardList },
 ];
 
 function getDashboardRole(user: unknown): string | null {
@@ -38,6 +45,17 @@ function getDashboardRole(user: unknown): string | null {
     return null;
   }
   return typeof user.role === "string" ? user.role : null;
+}
+
+function getStringField(user: unknown, key: string): string {
+  if (typeof user !== "object" || user === null || !(key in user)) return "";
+  const value = (user as Record<string, unknown>)[key];
+  return typeof value === "string" ? value : "";
+}
+
+function getBooleanField(user: unknown, key: string): boolean {
+  if (typeof user !== "object" || user === null || !(key in user)) return false;
+  return (user as Record<string, unknown>)[key] === true;
 }
 
 function getInitials(name: string): string {
@@ -51,13 +69,17 @@ function getInitials(name: string): string {
 }
 
 function isActivePath(pathname: string, href: string): boolean {
-  return pathname === href || (href !== "/dashboard/user" && pathname.startsWith(`${href}/`));
+  const isDashboardRoot = href === "/dashboard/user" || href === "/dashboard/operator";
+  return pathname === href || (!isDashboardRoot && pathname.startsWith(`${href}/`));
 }
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [pathname, setPathname] = useState("");
+  const [pathname, setPathname] = useState(() =>
+    typeof window === "undefined" ? "" : window.location.pathname,
+  );
   const [profile, setProfile] = useState<DashboardProfile | null>(null);
+  const [validatedPath, setValidatedPath] = useState("");
   const [authError, setAuthError] = useState("");
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -70,24 +92,20 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       .then(({ data, error }) => {
         if (!active) return;
         if (error || !data?.user) {
-          const currentPath = window.location.pathname;
-          setPathname(currentPath);
-          router.replace(`/login?callbackUrl=${encodeURIComponent(currentPath)}`);
+          router.replace(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
           return;
         }
 
-        const currentPath = window.location.pathname;
-        const requestedRole = currentPath.split("/")[2];
-        setPathname(currentPath);
         const role = getDashboardRole(data.user);
         if (!role) {
           setAuthError("This account does not have a dashboard role.");
           return;
         }
-        if (role !== "user") {
-          router.replace(getUserDashboardPath({ role }));
+        if (role !== "user" && role !== "operator") {
+          router.replace("/batches");
           return;
         }
+        const requestedRole = pathname.split("/")[2];
         if (requestedRole !== role) {
           const dashboardPath = getUserDashboardPath({ role });
           setPathname(dashboardPath);
@@ -97,8 +115,15 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
 
         setProfile({
           name: data.user.name,
+          email: getStringField(data.user, "email"),
+          phone: getStringField(data.user, "phone"),
+          role,
+          isVerified: getBooleanField(data.user, "isVerified"),
+          farmName: getStringField(data.user, "farmName"),
           image: data.user.image ?? null,
         });
+        setAuthError("");
+        setValidatedPath(pathname);
       })
       .catch(() => {
         if (active) setAuthError("We couldn't verify your session. Refresh and try again.");
@@ -107,12 +132,46 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
-  }, [router]);
+  }, [pathname, router]);
 
   useEffect(() => {
     const handlePopState = () => setPathname(window.location.pathname);
+    const handleDashboardPathChange = (event: Event) => {
+      const path = (event as CustomEvent<unknown>).detail;
+      if (typeof path === "string") setPathname(path);
+    };
+    const handleNavigationClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.target === "_blank") return;
+      const destination = new URL(anchor.href, window.location.href);
+      if (
+        destination.origin === window.location.origin &&
+        destination.pathname.startsWith("/dashboard/")
+      ) {
+        setPathname(destination.pathname);
+      }
+    };
     window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
+    window.addEventListener("dashboard-path-change", handleDashboardPathChange);
+    document.addEventListener("click", handleNavigationClick, true);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("dashboard-path-change", handleDashboardPathChange);
+      document.removeEventListener("click", handleNavigationClick, true);
+    };
   }, []);
 
   async function handleSignOut() {
@@ -130,9 +189,9 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     }
   }
 
-  if (!profile) {
+  if (!profile || validatedPath !== pathname) {
     return (
-      <DashboardSessionProvider value={false}>
+      <DashboardSessionProvider value={null}>
         <div className="relative flex min-h-screen flex-1 bg-[#fbfaf5]">
           <div
             className="invisible absolute inset-0 overflow-hidden"
@@ -159,7 +218,8 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  const roleNavigation = navigation;
+  const roleLabel = profile.role === "operator" ? "Operator" : "Buyer";
+  const roleNavigation = profile.role === "operator" ? operatorNavigation : buyerNavigation;
   const sidebar = (
     <aside
       className={`flex h-full flex-col border-r border-emerald-950/10 bg-white transition-[width] duration-200 ${
@@ -205,8 +265,8 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               href={href}
               aria-current={active ? "page" : undefined}
               onClick={() => {
-                setPathname(href);
                 setIsMobileOpen(false);
+                setPathname(href);
               }}
               title={isCollapsed ? label : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${
@@ -226,7 +286,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         <Link
           href="/"
           onClick={() => {
-            setPathname("/");
             setIsMobileOpen(false);
           }}
           title={isCollapsed ? "Back to Home" : undefined}
@@ -272,7 +331,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 {roleLabel} dashboard
               </p>
               <h1 className="mt-0.5 text-lg font-extrabold text-emerald-950 sm:text-xl">
-                {roleNavigation.find((item) => item.href === pathname)?.label ?? "Dashboard"}
+                {roleNavigation.find((item) => isActivePath(pathname, item.href))?.label ?? "Dashboard"}
               </h1>
             </div>
           </div>
@@ -324,7 +383,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         </header>
 
         <main className="flex-1 px-4 py-6 sm:px-7 sm:py-8">
-          <DashboardSessionProvider value={true}>{children}</DashboardSessionProvider>
+          <DashboardSessionProvider value={profile}>{children}</DashboardSessionProvider>
         </main>
       </div>
     </div>

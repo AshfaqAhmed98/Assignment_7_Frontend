@@ -61,6 +61,40 @@ export async function fetchDashboardData<T>(
   return result as T;
 }
 
+export async function mutateDashboardData<T>(
+  path: string,
+  method: "POST" | "PATCH" | "DELETE",
+  body?: unknown,
+): Promise<T> {
+  const response = await fetch(`/api/dashboard${path}`, {
+    method,
+    credentials: "include",
+    cache: "no-store",
+    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+
+  let result: unknown = null;
+  try {
+    result = await response.json();
+  } catch {
+    result = null;
+  }
+
+  if (!response.ok) {
+    const message =
+      typeof result === "object" &&
+      result !== null &&
+      "message" in result &&
+      typeof result.message === "string"
+        ? result.message
+        : "Dashboard update could not be completed.";
+    throw new Error(message);
+  }
+
+  return result as T;
+}
+
 export function formatDashboardMoney(amount: number): string {
   return `৳${amount.toLocaleString("en-BD", {
     maximumFractionDigits: 2,

@@ -35,7 +35,7 @@ const publicLinks = [
 
 const dashboardPaths: Record<UserRole, string> = {
   user: "/dashboard/user",
-  operator: "/batches",
+  operator: "/dashboard/operator",
   admin: "/batches",
 };
 
@@ -46,7 +46,7 @@ const roleLabels: Record<UserRole, string> = {
 };
 
 function accountLinkLabel(role: UserRole) {
-  return role === "user" ? "Dashboard" : "Browse Harvests";
+  return role === "admin" ? "Browse Harvests" : "Dashboard";
 }
 
 function isCurrentRoute(pathname: string, href: string) {
