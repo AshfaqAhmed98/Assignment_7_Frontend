@@ -100,7 +100,7 @@ export function HarvestAssistant() {
             <Sparkles aria-hidden="true" size={15} />
             Gemini-powered buyer help
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-emerald-950 sm:text-5xl">
+          <h1 className="kh-page-heading mt-5">
             Harvest Assistant
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">
@@ -137,7 +137,7 @@ export function HarvestAssistant() {
                 </p>
                 <Link
                   href="/login?callbackUrl=%2Fassistant"
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900"
+                  className="kh-button-primary mt-5"
                 >
                   Sign in
                   <ArrowRight aria-hidden="true" size={16} />

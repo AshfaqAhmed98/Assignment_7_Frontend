@@ -125,7 +125,7 @@ export function OperatorBatches() {
     return (
       <section className="space-y-4">
         <p role="alert" className="rounded-2xl border border-red-200 bg-white p-5 text-sm text-red-800">{error}</p>
-        <button type="button" onClick={() => { setIsLoading(true); setError(""); void loadBatches().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Your batches could not be loaded.")).finally(() => setIsLoading(false)); }} className="rounded-xl bg-emerald-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-900">
+        <button type="button" onClick={() => { setIsLoading(true); setError(""); void loadBatches().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Your batches could not be loaded.")).finally(() => setIsLoading(false)); }} className="kh-button-primary">
           Try again
         </button>
       </section>
@@ -140,7 +140,7 @@ export function OperatorBatches() {
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-emerald-950">My Batches</h2>
           <p className="mt-1 text-sm text-stone-500">Review availability, manage orders, and update batch status.</p>
         </div>
-        <Link href="/dashboard/operator/add-batch" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white hover:bg-emerald-900">
+        <Link href="/dashboard/operator/add-batch" className="kh-button-primary">
           <Plus size={17} aria-hidden="true" /> Add a Batch
         </Link>
       </div>
@@ -154,7 +154,7 @@ export function OperatorBatches() {
           <PackageOpen aria-hidden="true" size={36} className="mx-auto text-stone-400" />
           <h3 className="mt-3 font-bold text-emerald-950">No batches yet</h3>
           <p className="mt-1 text-sm text-stone-500">Your harvest listings will appear here after you add a batch.</p>
-          <Link href="/dashboard/operator/add-batch" className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white hover:bg-emerald-900">
+          <Link href="/dashboard/operator/add-batch" className="kh-button-primary mt-4">
             Add your first batch
           </Link>
         </div>

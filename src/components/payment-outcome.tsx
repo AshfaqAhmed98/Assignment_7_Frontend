@@ -50,7 +50,7 @@ export function PaymentOutcome({
         <p className="mt-3 leading-7 text-stone-600">{message}</p>
         <Link
           href={returnHref}
-          className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-800 px-6 text-sm font-bold text-white transition hover:bg-emerald-900"
+          className="kh-button-primary mt-7"
         >
           Back to harvest
         </Link>

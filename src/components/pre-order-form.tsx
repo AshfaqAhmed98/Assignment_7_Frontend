@@ -234,7 +234,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
     return (
       <Link
         href={`/login?callbackUrl=${encodeURIComponent(`/batches/${batch.id}`)}`}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900"
+        className="kh-button-primary mt-6 w-full"
       >
         Log in to pre-order <ArrowRight aria-hidden="true" size={17} />
       </Link>
@@ -254,7 +254,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
       <button
         type="button"
         onClick={() => setIsExpanded(true)}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900"
+        className="kh-button-primary mt-6 w-full"
       >
         <ShoppingBasket aria-hidden="true" size={18} />
         Pre-order Now
@@ -401,7 +401,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
+        className="kh-button-primary w-full"
       >
         {isSubmitting ? (
           <>

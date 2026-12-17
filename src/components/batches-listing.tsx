@@ -27,7 +27,7 @@ export function BatchesListing({ batches, error }: BatchesListingProps) {
             <Sprout aria-hidden="true" size={15} className="text-emerald-700" />
             Straight from local farms
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-emerald-950 sm:text-5xl">
+          <h1 className="kh-page-heading mt-5">
             Harvest batches
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">
@@ -57,7 +57,7 @@ export function BatchesListing({ batches, error }: BatchesListingProps) {
             </p>
             <Link
               href="/"
-              className="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900"
+              className="group kh-button-primary mt-6"
             >
               Return home
               <ArrowRight

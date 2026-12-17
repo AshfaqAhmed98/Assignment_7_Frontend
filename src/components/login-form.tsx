@@ -332,7 +332,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={isSubmitting !== null}
-            className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-semibold text-white shadow-[0_5px_14px_-7px_rgba(6,78,59,0.9)] transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="kh-button-primary h-12 w-full"
           >
             {isSubmitting === "email" ? (
               <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />

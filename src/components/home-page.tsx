@@ -108,7 +108,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
             <motion.h1
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeOut" }}
-              className="mt-7 max-w-[720px] text-[clamp(2.8rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-[#123b2b]"
+              className="mt-7 max-w-[720px] text-[clamp(2.8rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950"
             >
               Pre-order this season&apos;s harvest,{" "}
               <span className="relative inline-block text-emerald-700">
@@ -136,7 +136,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
             >
               <Link
                 href="/batches"
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-emerald-800 px-7 text-sm font-bold text-white shadow-[0_12px_28px_-13px_rgba(6,78,59,0.75)] transition hover:-translate-y-0.5 hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+                className="group kh-button-primary min-h-14 px-7 shadow-[0_12px_28px_-13px_rgba(6,78,59,0.75)]"
               >
                 Browse Harvests
                 <ArrowRight
@@ -147,7 +147,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-emerald-900/15 bg-white/75 px-7 text-sm font-bold text-emerald-950 transition hover:border-emerald-800/35 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+                className="kh-button-secondary min-h-14 bg-white/75 px-7 hover:bg-white focus-visible:outline-offset-4"
               >
                 <Leaf aria-hidden="true" size={16} className="text-emerald-700" />
                 Sell Your Harvest
@@ -284,7 +284,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               </p>
               <h2
                 id="open-harvests-title"
-                className="mt-3 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl"
+                className="kh-section-heading mt-3"
               >
                 Open harvest batches
               </h2>
@@ -359,7 +359,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
             </p>
             <h2
               id="how-it-works-title"
-              className="mt-3 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl"
+              className="kh-section-heading mt-3"
             >
               How KrishiHaat works
             </h2>

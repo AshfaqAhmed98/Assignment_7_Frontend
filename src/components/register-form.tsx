@@ -455,7 +455,7 @@ export function RegisterForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(6,78,59,0.9)] transition-all hover:-translate-y-0.5 hover:bg-emerald-900 hover:shadow-[0_12px_24px_-12px_rgba(6,78,59,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className="kh-button-primary h-12 w-full"
         >
           {isSubmitting ? (
             <>

@@ -187,7 +187,7 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
         </p>
         <Link
           href="/dashboard/operator"
-          className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white hover:bg-emerald-900"
+          className="kh-button-primary mt-5"
         >
           <ArrowLeft size={16} aria-hidden="true" /> Back to overview
         </Link>
@@ -322,7 +322,7 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
           <Link href="/dashboard/operator/my-batches" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-200 px-5 text-sm font-semibold text-stone-700 hover:bg-stone-50">
             Cancel
           </Link>
-          <button type="submit" disabled={isSaving || !values.cropName || !crops.length} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={isSaving || !values.cropName || !crops.length} className="kh-button-primary">
             {isSaving && <LoaderCircle aria-hidden="true" size={16} className="animate-spin" />}
             {isSaving ? "Saving…" : batchId ? "Save changes" : "Create batch"}
           </button>

@@ -231,7 +231,7 @@ function ProfileFields({ session }: { session: DashboardUser }) {
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-bold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="kh-button-primary"
           >
             {isSaving && <LoaderCircle aria-hidden="true" size={16} className="animate-spin" />}
             {isSaving ? "Saving…" : "Save profile"}

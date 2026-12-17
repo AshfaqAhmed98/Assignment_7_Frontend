@@ -155,7 +155,7 @@ export function AdminCrops() {
         <button
           type="button"
           onClick={openCreateForm}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white hover:bg-emerald-900"
+          className="kh-button-primary"
         >
           <Plus size={17} aria-hidden="true" /> Add crop
         </button>
@@ -292,7 +292,7 @@ export function AdminCrops() {
               </div>
               <div className="flex flex-col-reverse gap-3 border-t border-stone-100 pt-4 sm:flex-row sm:justify-end">
                 <button type="button" onClick={() => setIsFormOpen(false)} className="min-h-10 rounded-xl border border-stone-200 px-4 text-sm font-semibold text-stone-700 hover:bg-stone-50">Cancel</button>
-                <button type="submit" disabled={isSaving} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white hover:bg-emerald-900 disabled:opacity-60">
+                <button type="submit" disabled={isSaving} className="kh-button-primary">
                   {isSaving && <LoaderCircle size={15} className="animate-spin" aria-hidden="true" />}
                   {isSaving ? "Saving…" : editing ? "Save changes" : "Add crop"}
                 </button>

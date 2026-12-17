@@ -117,7 +117,7 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
         ) : (
           <Link
             href={`/batches/${encodeURIComponent(batch.id)}`}
-            className="group mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-800/20 px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:border-emerald-800 hover:bg-emerald-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            className="group kh-button-secondary mt-auto"
           >
             View Details
             <ArrowRight
