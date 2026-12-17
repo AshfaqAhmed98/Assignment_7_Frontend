@@ -13,7 +13,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_URL` to the backend origin. Next.js proxies `/api/auth/*` to that backend so authentication cookies remain first-party. Set the backend's `BETTER_AUTH_URL` and `CLIENT_URLS` to the frontend origin; Google OAuth's redirect URI must be `<frontend-origin>/api/auth/callback/google`. The `/login` page supports email/password and Google sign-in; after login it honors a safe `callbackUrl` query parameter or routes by role. Google OAuth credentials must be configured on the backend. The Better Auth client, including the Infra `dashClient()` plugin, is configured in `src/lib/auth-client.ts`.
 
-The homepage loads its latest open harvest cards from the backend's `GET /api/batches` endpoint and animates the hero and cards with Framer Motion.
+The homepage loads its latest open harvest cards from the backend's `GET /api/batches` endpoint and uses Framer Motion for hero, card, and section reveals. It also includes the four-step ordering guide and farmer-benefit section.
 
 ## Checks
 

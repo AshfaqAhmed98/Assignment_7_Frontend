@@ -4,9 +4,14 @@ import {
   ArrowDownRight,
   ArrowRight,
   CalendarDays,
+  CheckCircle2,
+  CreditCard,
   Leaf,
   MapPin,
+  Scale,
+  ShoppingBasket,
   Sprout,
+  Truck,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
@@ -17,6 +22,47 @@ const highlights = [
   { value: "Direct", label: "from local farmers" },
   { value: "Seasonal", label: "harvests, pre-ordered" },
   { value: "Local", label: "grown in Bangladesh" },
+];
+
+const howItWorks = [
+  {
+    title: "Choose a harvest",
+    description: "Explore open batches and pick produce grown by local farmers.",
+    icon: ShoppingBasket,
+  },
+  {
+    title: "Pre-order in kg",
+    description: "Choose the amount you need while the harvest is still growing.",
+    icon: Scale,
+  },
+  {
+    title: "Pay securely",
+    description: "Place your order with a clear price and a secure checkout.",
+    icon: CreditCard,
+  },
+  {
+    title: "Get it delivered after harvest",
+    description: "Your fresh produce is delivered after it has been harvested.",
+    icon: Truck,
+  },
+];
+
+const farmerBenefits = [
+  {
+    title: "Know its source",
+    description: "See the farm and district behind the food you bring home.",
+    icon: MapPin,
+  },
+  {
+    title: "Fresh by the season",
+    description: "Choose produce based on upcoming local harvests.",
+    icon: Sprout,
+  },
+  {
+    title: "Support local growers",
+    description: "Your pre-order helps farmers plan for a more confident harvest.",
+    icon: CheckCircle2,
+  },
 ];
 
 type HomePageProps = {
@@ -382,6 +428,153 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               ))}
             </motion.div>
           )}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="how-it-works-title"
+        className="bg-[#f4f5e9] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={sectionViewport}
+            variants={riseIn}
+            transition={{ duration: reduceMotion ? 0 : 0.55 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
+              Simple from start to finish
+            </p>
+            <h2
+              id="how-it-works-title"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl"
+            >
+              How KrishiHaat works
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-stone-600 sm:text-base">
+              A straightforward way to plan for fresh food and support the people who grow it.
+            </p>
+          </motion.div>
+
+          <motion.ol
+            initial="hidden"
+            whileInView="visible"
+            viewport={sectionViewport}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: reduceMotion ? 0 : 0.1 },
+              },
+            }}
+            className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {howItWorks.map(({ title, description, icon: Icon }, index) => (
+              <motion.li
+                key={title}
+                variants={riseIn}
+                transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                className="relative flex min-h-56 flex-col rounded-[24px] border border-emerald-950/10 bg-white p-6 shadow-[0_12px_34px_-28px_rgba(20,68,43,0.5)]"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
+                    <Icon aria-hidden="true" size={23} />
+                  </span>
+                  <span className="text-sm font-extrabold tracking-[0.12em] text-emerald-800/45">
+                    0{index + 1}
+                  </span>
+                </div>
+                <h3 className="mt-6 text-lg font-extrabold capitalize text-emerald-950">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-stone-600">{description}</p>
+                {index < howItWorks.length - 1 && (
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={17}
+                    className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-emerald-700 lg:block"
+                  />
+                )}
+              </motion.li>
+            ))}
+          </motion.ol>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="buy-from-farmers-title"
+        className="relative isolate overflow-hidden bg-[#103d2d] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -right-28 -top-32 -z-10 size-[420px] rounded-full border border-lime-100/10"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-12 -top-16 -z-10 size-[280px] rounded-full border border-lime-100/10"
+        />
+        <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={sectionViewport}
+            variants={riseIn}
+            transition={{ duration: reduceMotion ? 0 : 0.55 }}
+            className="max-w-xl"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
+              A closer connection to your food
+            </p>
+            <h2
+              id="buy-from-farmers-title"
+              className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+            >
+              Good food begins with the people who grow it.
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-emerald-50/75 sm:text-base">
+              KrishiHaat brings farmers and buyers closer, making it easier to plan around the
+              season and know where your next harvest comes from.
+            </p>
+            <Link
+              href="/batches"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-sm font-bold text-emerald-950 transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
+            >
+              Find your next harvest
+              <ArrowRight
+                aria-hidden="true"
+                size={16}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={sectionViewport}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: reduceMotion ? 0 : 0.1 },
+              },
+            }}
+            className="grid gap-3 sm:grid-cols-3"
+          >
+            {farmerBenefits.map(({ title, description, icon: Icon }) => (
+              <motion.article
+                key={title}
+                variants={riseIn}
+                transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+                className="rounded-[22px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:min-h-56"
+              >
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
+                  <Icon aria-hidden="true" size={21} />
+                </span>
+                <h3 className="mt-5 text-base font-extrabold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-emerald-50/70">{description}</p>
+              </motion.article>
+            ))}
+          </motion.div>
         </div>
       </section>
     </main>
