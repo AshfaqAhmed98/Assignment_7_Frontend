@@ -6,6 +6,9 @@ export function getUserDashboardPath(user: unknown): string {
     if (user.role === "operator") {
       return "/dashboard/operator";
     }
+    if (user.role === "admin") {
+      return "/dashboard/admin";
+    }
   }
 
   return "/batches";

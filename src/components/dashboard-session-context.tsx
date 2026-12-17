@@ -6,7 +6,7 @@ export type DashboardUser = {
   name: string;
   email: string;
   phone: string;
-  role: "user" | "operator";
+  role: "user" | "operator" | "admin";
   isVerified: boolean;
   farmName: string;
 };

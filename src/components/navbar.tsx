@@ -36,7 +36,7 @@ const publicLinks = [
 const dashboardPaths: Record<UserRole, string> = {
   user: "/dashboard/user",
   operator: "/dashboard/operator",
-  admin: "/batches",
+  admin: "/dashboard/admin",
 };
 
 const roleLabels: Record<UserRole, string> = {
@@ -44,10 +44,6 @@ const roleLabels: Record<UserRole, string> = {
   operator: "Operator",
   admin: "Admin",
 };
-
-function accountLinkLabel(role: UserRole) {
-  return role === "admin" ? "Browse Harvests" : "Dashboard";
-}
 
 function isCurrentRoute(pathname: string, href: string) {
   return href === "/"
@@ -218,7 +214,7 @@ export function Navbar(props: NavbarProps) {
                   className="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
                 >
                   <LayoutDashboard aria-hidden="true" size={17} />
-                  {accountLinkLabel(props.user.role)}
+                  Dashboard
                 </Link>
                 <button
                   type="button"
@@ -315,7 +311,7 @@ export function Navbar(props: NavbarProps) {
                       ) : (
                         <Leaf aria-hidden="true" size={17} />
                       )}
-                      {accountLinkLabel(props.user.role)}
+                      Dashboard
                     </Link>
                     <button
                       type="button"

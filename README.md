@@ -23,7 +23,7 @@ Signed-in buyer accounts can open the pre-order form on a harvest details page. 
 
 In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production.
 
-The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Operator revenue and sold-kilogram totals use valid payment records.
+The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Admins can view marketplace analytics, manage crops and users, review all batches, and inspect transactions. Operator revenue and sold-kilogram totals use valid payment records.
 
 ## Checks
 
@@ -36,6 +36,6 @@ Add shadcn/ui components with `npx shadcn add <component>`. Application routes l
 
 ## Navbar authentication
 
-The shared navbar is in `src/components/navbar.tsx`. `PublicHeader` reads the current Better Auth session and provides the signed-in user's name, role, and avatar when available. Buyer and Operator accounts link to `/dashboard/user` and `/dashboard/operator`; Admin accounts link to `/batches`.
+The shared navbar is in `src/components/navbar.tsx`. `PublicHeader` reads the current Better Auth session and provides the signed-in user's name, role, and avatar when available. Buyer, Operator, and Admin accounts link to `/dashboard/user`, `/dashboard/operator`, and `/dashboard/admin`, respectively.
 
 The shared footer is in `src/components/footer.tsx`. Its contact details and social profile URLs are sample values and should be replaced with KrishiHaat's verified contact information before deployment.

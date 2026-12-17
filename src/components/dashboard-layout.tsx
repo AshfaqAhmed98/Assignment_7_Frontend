@@ -11,7 +11,10 @@ import {
   LogOut,
   Menu,
   Plus,
+  BarChart3,
+  Boxes,
   Sprout,
+  UsersRound,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -39,12 +42,21 @@ const operatorNavigation = [
   { label: "Add a Batch", href: "/dashboard/operator/add-batch", icon: Plus },
   { label: "My Batches", href: "/dashboard/operator/my-batches", icon: ClipboardList },
 ];
+const adminNavigation = [
+  { label: "Overview", href: "/dashboard/admin", icon: BarChart3 },
+  { label: "Manage Crops", href: "/dashboard/admin/crops", icon: Sprout },
+  { label: "Manage Users", href: "/dashboard/admin/users", icon: UsersRound },
+  { label: "All Batches", href: "/dashboard/admin/batches", icon: Boxes },
+  { label: "Transactions", href: "/dashboard/admin/transactions", icon: CreditCard },
+];
 
-function getDashboardRole(user: unknown): string | null {
+function getDashboardRole(user: unknown): DashboardUser["role"] | null {
   if (typeof user !== "object" || user === null || !("role" in user)) {
     return null;
   }
-  return typeof user.role === "string" ? user.role : null;
+  return user.role === "user" || user.role === "operator" || user.role === "admin"
+    ? user.role
+    : null;
 }
 
 function getStringField(user: unknown, key: string): string {
@@ -69,7 +81,10 @@ function getInitials(name: string): string {
 }
 
 function isActivePath(pathname: string, href: string): boolean {
-  const isDashboardRoot = href === "/dashboard/user" || href === "/dashboard/operator";
+  const isDashboardRoot =
+    href === "/dashboard/user" ||
+    href === "/dashboard/operator" ||
+    href === "/dashboard/admin";
   return pathname === href || (!isDashboardRoot && pathname.startsWith(`${href}/`));
 }
 
@@ -101,7 +116,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           setAuthError("This account does not have a dashboard role.");
           return;
         }
-        if (role !== "user" && role !== "operator") {
+        if (role !== "user" && role !== "operator" && role !== "admin") {
           router.replace("/batches");
           return;
         }
@@ -218,8 +233,14 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  const roleLabel = profile.role === "operator" ? "Operator" : "Buyer";
-  const roleNavigation = profile.role === "operator" ? operatorNavigation : buyerNavigation;
+  const roleLabel =
+    profile.role === "operator" ? "Operator" : profile.role === "admin" ? "Admin" : "Buyer";
+  const roleNavigation =
+    profile.role === "operator"
+      ? operatorNavigation
+      : profile.role === "admin"
+        ? adminNavigation
+        : buyerNavigation;
   const sidebar = (
     <aside
       className={`flex h-full flex-col border-r border-emerald-950/10 bg-white transition-[width] duration-200 ${
