@@ -1,0 +1,332 @@
+"use client";
+
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  CreditCard,
+  Home,
+  LoaderCircle,
+  LogOut,
+  Menu,
+  Sprout,
+  X,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type ReactNode } from "react";
+import { authClient } from "@/lib/auth-client";
+import { getUserDashboardPath } from "@/lib/auth-redirect";
+import { DashboardSessionProvider } from "@/components/dashboard-session-context";
+
+type DashboardProfile = {
+  name: string;
+  image: string | null;
+};
+
+const roleLabel = "Buyer";
+const navigation = [
+  { label: "Overview", href: "/dashboard/user", icon: Sprout },
+  { label: "My Orders", href: "/dashboard/user/orders", icon: ClipboardList },
+  { label: "Payment History", href: "/dashboard/user/payments", icon: CreditCard },
+];
+
+function getDashboardRole(user: unknown): string | null {
+  if (typeof user !== "object" || user === null || !("role" in user)) {
+    return null;
+  }
+  return typeof user.role === "string" ? user.role : null;
+}
+
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase() || "K";
+}
+
+function isActivePath(pathname: string, href: string): boolean {
+  return pathname === href || (href !== "/dashboard/user" && pathname.startsWith(`${href}/`));
+}
+
+export function DashboardLayout({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const [pathname, setPathname] = useState("");
+  const [profile, setProfile] = useState<DashboardProfile | null>(null);
+  const [authError, setAuthError] = useState("");
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void authClient
+      .getSession()
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error || !data?.user) {
+          const currentPath = window.location.pathname;
+          setPathname(currentPath);
+          router.replace(`/login?callbackUrl=${encodeURIComponent(currentPath)}`);
+          return;
+        }
+
+        const currentPath = window.location.pathname;
+        const requestedRole = currentPath.split("/")[2];
+        setPathname(currentPath);
+        const role = getDashboardRole(data.user);
+        if (!role) {
+          setAuthError("This account does not have a dashboard role.");
+          return;
+        }
+        if (role !== "user") {
+          router.replace(getUserDashboardPath({ role }));
+          return;
+        }
+        if (requestedRole !== role) {
+          const dashboardPath = getUserDashboardPath({ role });
+          setPathname(dashboardPath);
+          router.replace(dashboardPath);
+          return;
+        }
+
+        setProfile({
+          name: data.user.name,
+          image: data.user.image ?? null,
+        });
+      })
+      .catch(() => {
+        if (active) setAuthError("We couldn't verify your session. Refresh and try again.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  async function handleSignOut() {
+    setIsSigningOut(true);
+    try {
+      const { error } = await authClient.signOut();
+      if (error) {
+        throw new Error(error.message || "Sign out failed.");
+      }
+      router.replace("/login");
+      router.refresh();
+    } catch (error: unknown) {
+      setAuthError(error instanceof Error ? error.message : "Sign out failed.");
+      setIsSigningOut(false);
+    }
+  }
+
+  if (!profile) {
+    return (
+      <DashboardSessionProvider value={false}>
+        <div className="relative flex min-h-screen flex-1 bg-[#fbfaf5]">
+          <div
+            className="invisible absolute inset-0 overflow-hidden"
+            aria-hidden="true"
+            inert
+          >
+            {children}
+          </div>
+          <main className="fixed inset-0 z-[70] flex items-center justify-center bg-[#fbfaf5] px-5 py-16">
+            {authError ? (
+              <div className="max-w-md rounded-2xl border border-amber-200 bg-white p-6 text-center">
+                <p className="font-semibold text-stone-900">Dashboard unavailable</p>
+                <p className="mt-2 text-sm text-stone-600">{authError}</p>
+                <Link href="/" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
+                  <ArrowLeft size={16} aria-hidden="true" /> Back home
+                </Link>
+              </div>
+            ) : (
+              <LoaderCircle aria-hidden="true" size={30} className="animate-spin text-emerald-800" />
+            )}
+          </main>
+        </div>
+      </DashboardSessionProvider>
+    );
+  }
+
+  const roleNavigation = navigation;
+  const sidebar = (
+    <aside
+      className={`flex h-full flex-col border-r border-emerald-950/10 bg-white transition-[width] duration-200 ${
+        isCollapsed ? "w-[76px]" : "w-[260px]"
+      }`}
+    >
+      <div className="flex h-[76px] items-center justify-between border-b border-stone-100 px-4">
+        {!isCollapsed && (
+          <Link href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight text-emerald-950">
+            <Image src="/krishihaat-logo.svg" alt="" width={36} height={36} />
+            <span>Krishi<span className="text-emerald-700">Haat</span></span>
+          </Link>
+        )}
+        {isCollapsed && (
+          <Link href="/" aria-label="KrishiHaat home" className="mx-auto">
+            <Image src="/krishihaat-logo.svg" alt="" width={36} height={36} />
+          </Link>
+        )}
+        <button
+          type="button"
+          onClick={() => setIsCollapsed((value) => !value)}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="hidden size-9 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 lg:flex"
+        >
+          {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        </button>
+        <button
+          type="button"
+          onClick={() => setIsMobileOpen(false)}
+          aria-label="Close dashboard menu"
+          className="flex size-9 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 lg:hidden"
+        >
+          <X size={19} />
+        </button>
+      </div>
+
+      <nav aria-label={`${roleLabel} dashboard`} className="flex-1 space-y-1 px-3 py-5">
+        {roleNavigation.map(({ label, href, icon: Icon }) => {
+          const active = isActivePath(pathname, href);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              onClick={() => {
+                setPathname(href);
+                setIsMobileOpen(false);
+              }}
+              title={isCollapsed ? label : undefined}
+              className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${
+                active
+                  ? "bg-emerald-50 text-emerald-900"
+                  : "text-stone-600 hover:bg-stone-50 hover:text-emerald-800"
+              } ${isCollapsed ? "justify-center px-0" : ""}`}
+            >
+              <Icon size={18} aria-hidden="true" />
+              {!isCollapsed && <span>{label}</span>}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="border-t border-stone-100 p-3">
+        <Link
+          href="/"
+          onClick={() => {
+            setPathname("/");
+            setIsMobileOpen(false);
+          }}
+          title={isCollapsed ? "Back to Home" : undefined}
+          className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-stone-600 hover:bg-stone-50 hover:text-emerald-800 ${
+            isCollapsed ? "justify-center px-0" : ""
+          }`}
+        >
+          <Home size={18} aria-hidden="true" />
+          {!isCollapsed && <span>Back to Home</span>}
+        </Link>
+      </div>
+    </aside>
+  );
+
+  return (
+    <div className="flex min-h-screen flex-1 bg-[#fbfaf5]">
+      <div className="hidden shrink-0 lg:block">{sidebar}</div>
+      {isMobileOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <button
+            type="button"
+            aria-label="Close dashboard menu"
+            onClick={() => setIsMobileOpen(false)}
+            className="absolute inset-0 bg-stone-950/35"
+          />
+          <div className="relative h-full w-[min(84vw,300px)] shadow-2xl">{sidebar}</div>
+        </div>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-emerald-950/10 bg-white/95 px-4 backdrop-blur sm:px-7">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen(true)}
+              aria-label="Open dashboard menu"
+              className="flex size-10 items-center justify-center rounded-xl border border-stone-200 text-stone-700 lg:hidden"
+            >
+              <Menu size={19} />
+            </button>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                {roleLabel} dashboard
+              </p>
+              <h1 className="mt-0.5 text-lg font-extrabold text-emerald-950 sm:text-xl">
+                {roleNavigation.find((item) => item.href === pathname)?.label ?? "Dashboard"}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-stone-600 hover:bg-stone-50 hover:text-emerald-800 sm:inline-flex"
+            >
+              <Home size={16} aria-hidden="true" /> Home
+            </Link>
+            {profile.image ? (
+              <Image
+                src={profile.image}
+                alt=""
+                width={40}
+                height={40}
+                unoptimized
+                className="size-10 rounded-full object-cover"
+              />
+            ) : (
+              <span className="flex size-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-900">
+                {getInitials(profile.name)}
+              </span>
+            )}
+            <div className="min-w-0">
+              <p className="max-w-24 truncate text-xs font-bold text-stone-900 sm:max-w-40 sm:text-sm">
+                {profile.name}
+              </p>
+              <p className="text-[10px] font-medium text-stone-500 sm:text-xs">
+                {roleLabel}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleSignOut()}
+              disabled={isSigningOut}
+              aria-label="Sign out"
+              title="Sign out"
+              className="flex size-10 items-center justify-center rounded-xl border border-stone-200 text-stone-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+            >
+              {isSigningOut ? (
+                <LoaderCircle size={17} className="animate-spin" />
+              ) : (
+                <LogOut size={17} />
+              )}
+            </button>
+          </div>
+        </header>
+
+        <main className="flex-1 px-4 py-6 sm:px-7 sm:py-8">
+          <DashboardSessionProvider value={true}>{children}</DashboardSessionProvider>
+        </main>
+      </div>
+    </div>
+  );
+}

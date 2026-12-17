@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
+import { PublicFooter, PublicHeader } from "@/components/public-chrome";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -33,10 +33,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="h-[83px] shrink-0 border-b border-emerald-950/[0.08]" aria-hidden="true" />
           }
         >
-          <Navbar user={null} />
+          <PublicHeader />
         </Suspense>
         {children}
-        <Footer />
+        <Suspense fallback={null}>
+          <PublicFooter>
+            <Footer />
+          </PublicFooter>
+        </Suspense>
         <Toaster position="top-right" richColors />
       </body>
     </html>

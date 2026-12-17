@@ -190,7 +190,9 @@ export function LoginForm() {
       }
 
       toast.success(`Signed in as ${account.label.toLowerCase()}.`);
-      router.replace(getSafeReturnTo(callbackUrl) ?? "/batches");
+      router.replace(
+        getSafeReturnTo(callbackUrl) ?? getUserDashboardPath(session.user),
+      );
       router.refresh();
     } catch (error: unknown) {
       toast.error(

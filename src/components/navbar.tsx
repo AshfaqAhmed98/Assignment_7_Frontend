@@ -5,8 +5,8 @@ import {
   ArrowRight,
   ChevronDown,
   LayoutDashboard,
-  LogOut,
   Leaf,
+  LogOut,
   Menu,
   X,
 } from "lucide-react";
@@ -35,15 +35,19 @@ const publicLinks = [
 
 const dashboardPaths: Record<UserRole, string> = {
   user: "/dashboard/user",
-  operator: "/dashboard/operator",
-  admin: "/dashboard/admin",
+  operator: "/batches",
+  admin: "/batches",
 };
 
 const roleLabels: Record<UserRole, string> = {
-  user: "User",
+  user: "Buyer",
   operator: "Operator",
   admin: "Admin",
 };
+
+function accountLinkLabel(role: UserRole) {
+  return role === "user" ? "Dashboard" : "Browse Harvests";
+}
 
 function isCurrentRoute(pathname: string, href: string) {
   return href === "/"
@@ -214,7 +218,7 @@ export function Navbar(props: NavbarProps) {
                   className="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
                 >
                   <LayoutDashboard aria-hidden="true" size={17} />
-                  Dashboard
+                  {accountLinkLabel(props.user.role)}
                 </Link>
                 <button
                   type="button"
@@ -306,8 +310,12 @@ export function Navbar(props: NavbarProps) {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
                     >
-                      <LayoutDashboard aria-hidden="true" size={17} />
-                      Dashboard
+                      {props.user.role === "user" ? (
+                        <LayoutDashboard aria-hidden="true" size={17} />
+                      ) : (
+                        <Leaf aria-hidden="true" size={17} />
+                      )}
+                      {accountLinkLabel(props.user.role)}
                     </Link>
                     <button
                       type="button"

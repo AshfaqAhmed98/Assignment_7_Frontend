@@ -98,7 +98,7 @@ const districtsByDivision = [
 
 const dashboardPaths = {
   user: "/dashboard/user",
-  operator: "/dashboard/operator",
+  operator: "/batches",
 } as const;
 
 const fieldClassName =

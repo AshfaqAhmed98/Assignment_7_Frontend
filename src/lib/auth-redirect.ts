@@ -1,17 +1,11 @@
-const dashboardPaths = {
-  user: "/dashboard/user",
-  operator: "/dashboard/operator",
-  admin: "/dashboard/admin",
-} as const;
-
 export function getUserDashboardPath(user: unknown): string {
   if (typeof user === "object" && user !== null && "role" in user) {
-    if (user.role === "operator" || user.role === "admin") {
-      return dashboardPaths[user.role];
+    if (user.role === "user") {
+      return "/dashboard/user";
     }
   }
 
-  return dashboardPaths.user;
+  return "/batches";
 }
 
 export function getSafeReturnTo(value: string | undefined): string | undefined {

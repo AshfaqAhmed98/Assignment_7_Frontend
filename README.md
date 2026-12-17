@@ -23,6 +23,8 @@ Signed-in buyer accounts can open the pre-order form on a harvest details page. 
 
 In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production.
 
+The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history; operator and admin overview cards are backed by backend MongoDB aggregation pipelines.
+
 ## Checks
 
 ```bash
