@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         destination: `${backendOrigin}/api/orders/:path*`,
       },
       {
+        source: "/api/ai/:path*",
+        destination: `${backendOrigin}/api/ai/:path*`,
+      },
+      {
         source: "/api/dashboard/:path*",
         destination: `${backendOrigin}/api/dashboard/:path*`,
       },

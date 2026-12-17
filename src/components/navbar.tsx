@@ -30,6 +30,7 @@ type NavbarProps =
 const publicLinks = [
   { label: "Home", href: "/" },
   { label: "Harvest Batches", href: "/batches" },
+  { label: "Harvest Assistant", href: "/assistant" },
   { label: "About", href: "/about" },
 ];
 
