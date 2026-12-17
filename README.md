@@ -19,6 +19,10 @@ The `/batches` page lists every open batch from `GET /api/batches`, including so
 
 Batch cards link to `/batches/[id]`, which shows the harvest and operator details and uses Next.js `notFound()` when the backend returns 404.
 
+Signed-in buyer accounts can open the pre-order form on a harvest details page. Orders are submitted through the same-origin `/api/orders` proxy, and the buyer is sent to SSLCommerz checkout after the backend validates the order.
+
+In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production.
+
 ## Checks
 
 ```bash

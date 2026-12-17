@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowRight, Eye, EyeOff, Leaf, LoaderCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Leaf,
+  LoaderCircle,
+  Sprout,
+  UserRound,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -16,6 +24,42 @@ type LoginErrors = {
   password?: string;
 };
 
+type DemoAccount = {
+  label: string;
+  role: "user" | "operator";
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  district: string;
+  farmName?: string;
+};
+
+const demoAccounts: DemoAccount[] =
+  process.env.NODE_ENV === "development"
+    ? [
+        {
+          label: "Demo buyer",
+          role: "user",
+          name: "KrishiHaat Demo Buyer",
+          email: "demo.buyer@example.com",
+          password: "KrishiDemo2026!",
+          phone: "+8801700000101",
+          district: "Dhaka",
+        },
+        {
+          label: "Demo operator",
+          role: "operator",
+          name: "KrishiHaat Demo Operator",
+          email: "demo.operator@example.com",
+          password: "KrishiDemo2026!",
+          phone: "+8801700000102",
+          district: "Rajshahi",
+          farmName: "Demo Green Farm",
+        },
+      ]
+    : [];
+
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -25,7 +69,9 @@ export function LoginForm() {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<LoginErrors>({});
   const [showPassword, setShowPassword] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState<"email" | "google" | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<
+    "email" | "google" | "demo-user" | "demo-operator" | null
+  >(null);
 
   useEffect(() => {
     if (authError) {
@@ -104,6 +150,53 @@ export function LoginForm() {
       toast.error(
         error instanceof Error ? error.message : "Google sign-in failed. Please try again.",
       );
+      setIsSubmitting(null);
+    }
+  }
+
+  async function handleDemoLogin(account: DemoAccount) {
+    setIsSubmitting(account.role === "user" ? "demo-user" : "demo-operator");
+    try {
+      const signUpResponse = await fetch("/api/auth/sign-up/email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          name: account.name,
+          email: account.email,
+          password: account.password,
+          phone: account.phone,
+          district: account.district,
+          role: account.role,
+          ...(account.farmName ? { farmName: account.farmName } : {}),
+        }),
+      });
+
+      if (!signUpResponse.ok) {
+        const { error } = await authClient.signIn.email({
+          email: account.email,
+          password: account.password,
+        });
+        if (error) {
+          throw new Error(
+            "Demo sign-in failed. Check that the backend is running and try again.",
+          );
+        }
+      }
+
+      const { data: session, error: sessionError } = await authClient.getSession();
+      if (sessionError || !session?.user) {
+        throw new Error("Demo sign-in succeeded, but we couldn't load your session.");
+      }
+
+      toast.success(`Signed in as ${account.label.toLowerCase()}.`);
+      router.replace(getSafeReturnTo(callbackUrl) ?? "/batches");
+      router.refresh();
+    } catch (error: unknown) {
+      toast.error(
+        error instanceof Error ? error.message : "Demo sign-in failed. Please try again.",
+      );
+    } finally {
       setIsSubmitting(null);
     }
   }
@@ -243,6 +336,42 @@ export function LoginForm() {
             )}
           </button>
         </form>
+
+        {demoAccounts.length > 0 && (
+          <div className="space-y-3 border-t border-stone-100 pt-5">
+            <p className="text-center text-xs font-semibold uppercase tracking-wide text-stone-500">
+              Or try a demo account
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {demoAccounts.map((account) => {
+                const isActive =
+                  isSubmitting ===
+                  (account.role === "user" ? "demo-user" : "demo-operator");
+                const Icon = account.role === "user" ? UserRound : Sprout;
+
+                return (
+                  <button
+                    key={account.role}
+                    type="button"
+                    disabled={isSubmitting !== null}
+                    onClick={() => void handleDemoLogin(account)}
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isActive ? (
+                      <LoaderCircle aria-hidden="true" size={17} className="animate-spin" />
+                    ) : (
+                      <Icon aria-hidden="true" size={17} />
+                    )}
+                    {account.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-center text-xs text-stone-500">
+              Development only. Demo accounts are created on first use.
+            </p>
+          </div>
+        )}
 
         <p className="text-center text-sm text-stone-600">
           New to KrishiHaat?{" "}

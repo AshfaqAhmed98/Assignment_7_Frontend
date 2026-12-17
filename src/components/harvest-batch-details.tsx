@@ -4,12 +4,12 @@ import {
   CheckCircle2,
   Leaf,
   MapPin,
-  PackageCheck,
   Sprout,
   Truck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { PreOrderForm } from "@/components/pre-order-form";
 import type { HarvestBatchDetails } from "@/lib/home-batches";
 
 type HarvestBatchDetailsViewProps = {
@@ -158,18 +158,7 @@ export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps)
               </div>
             </div>
 
-            <button
-              type="button"
-              disabled
-              className="mt-6 inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-bold text-white opacity-60"
-              aria-describedby="order-action-note"
-            >
-              <PackageCheck aria-hidden="true" size={17} />
-              {soldOut ? "Sold Out" : "Pre-ordering coming soon"}
-            </button>
-            <p id="order-action-note" className="mt-2 text-center text-xs text-stone-500">
-              Online ordering will be available soon.
-            </p>
+            <PreOrderForm batch={batch} />
           </section>
         </div>
 
