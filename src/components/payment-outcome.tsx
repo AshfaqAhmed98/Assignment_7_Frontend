@@ -1,5 +1,9 @@
+"use client";
+
 import { CircleX, Clock3 } from "lucide-react";
 import Link from "next/link";
+import { useEffect } from "react";
+import { toast } from "sonner";
 
 export function PaymentOutcome({
   kind,
@@ -26,6 +30,17 @@ export function PaymentOutcome({
     batchId && /^[a-f\d]{24}$/i.test(batchId)
       ? `/batches/${encodeURIComponent(batchId)}`
       : "/batches";
+
+  useEffect(() => {
+    const toastId = `payment-${kind}-${batchId ?? "unknown"}-${refundPending ? "refund" : "result"}`;
+    if (refundPending) {
+      toast.error(message, { id: toastId });
+    } else if (isCancelled) {
+      toast.info(message, { id: toastId });
+    } else {
+      toast.error(message, { id: toastId });
+    }
+  }, [batchId, isCancelled, kind, message, refundPending]);
 
   return (
     <main className="flex-1 bg-[#fbfaf5] px-5 py-16 sm:px-8 sm:py-24">

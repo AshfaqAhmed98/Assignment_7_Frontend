@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight, Bot, LoaderCircle, Send, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
 type Message = {
@@ -80,11 +81,12 @@ export function HarvestAssistant() {
         [...current, { role: "assistant" as const, text: answer }].slice(-8),
       );
     } catch (requestError: unknown) {
-      setError(
+      const message =
         requestError instanceof Error
           ? requestError.message
-          : "The Harvest Assistant could not answer right now. Please try again soon.",
-      );
+          : "The Harvest Assistant could not answer right now. Please try again soon.";
+      setError(message);
+      toast.error(message);
     } finally {
       setIsSending(false);
     }

@@ -57,6 +57,16 @@ const demoAccounts: DemoAccount[] =
           district: "Rajshahi",
           farmName: "Demo Green Farm",
         },
+        {
+          label: "Demo operator 2",
+          role: "operator",
+          name: "Nusrat Jahan",
+          email: "demo.operator2@example.com",
+          password: "KrishiDemo2026!",
+          phone: "+8801700000103",
+          district: "Bogura",
+          farmName: "Shobuj Krishi Group",
+        },
       ]
     : [];
 

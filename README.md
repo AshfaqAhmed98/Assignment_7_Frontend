@@ -13,7 +13,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_URL` to the backend origin. Next.js proxies `/api/auth/*` to that backend so authentication cookies remain first-party. Set the backend's `BETTER_AUTH_URL` and `CLIENT_URLS` to the frontend origin; Google OAuth's redirect URI must be `<frontend-origin>/api/auth/callback/google`. The `/login` page supports email/password and Google sign-in; after login it honors a safe `callbackUrl` query parameter or routes by role. Google OAuth credentials must be configured on the backend. The Better Auth client, including the Infra `dashClient()` plugin, is configured in `src/lib/auth-client.ts`.
 
-The homepage loads its latest in-stock open harvest cards from the backend's `GET /api/batches/featured` endpoint and uses Framer Motion for hero, card, and section reveals. It also includes the four-step ordering guide and farmer-benefit section.
+The homepage loads its latest in-stock open harvest cards from the backend's `GET /api/batches/featured` endpoint and uses Framer Motion for hero, card, and section reveals. It also includes the four-step ordering guide and farmer-benefit section. Public route transitions use the shared `src/app/loading.tsx` skeleton, with a separate dashboard skeleton at `src/app/dashboard/loading.tsx`.
 
 The `/batches` page lists every open batch from `GET /api/batches`, including sold-out batches with a disabled action. The homepage uses the featured endpoint for up to six in-stock open batches.
 
@@ -23,7 +23,9 @@ Batch cards link to `/batches/[id]`, which shows the harvest and operator detail
 
 Signed-in buyer accounts can open the pre-order form on a harvest details page. Orders are submitted through the same-origin `/api/orders` proxy, and the buyer is sent to SSLCommerz checkout after the backend validates the order. The payment gateway returns to `/payment/success`, `/payment/fail`, or `/payment/cancel`; successful payments show the buyer's confirmed order details and link to My Orders.
 
-In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production.
+In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production. The local-only backend seed script adds a second verified operator account for dashboard testing.
+
+The root `src/app/not-found.tsx` provides the custom farm-themed 404 page. Sonner toasts report authentication, dashboard API, batch and crop changes, and payment outcomes; data tables retain inline errors and friendly empty states.
 
 The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Admins can view marketplace analytics, manage crops and users, review all batches, and inspect transactions. Every signed-in role can update profile details at `/dashboard/profile`; email and role are read-only. Operator revenue and sold-kilogram totals use valid payment records.
 

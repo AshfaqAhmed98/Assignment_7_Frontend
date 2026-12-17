@@ -22,6 +22,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { getUserDashboardPath } from "@/lib/auth-redirect";
 import {
@@ -218,10 +219,13 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       if (error) {
         throw new Error(error.message || "Sign out failed.");
       }
+      toast.success("You have been signed out.");
       router.replace("/login");
       router.refresh();
     } catch (error: unknown) {
-      setAuthError(error instanceof Error ? error.message : "Sign out failed.");
+      const message = error instanceof Error ? error.message : "Sign out failed.";
+      setAuthError(message);
+      toast.error(message);
       setIsSigningOut(false);
     }
   }

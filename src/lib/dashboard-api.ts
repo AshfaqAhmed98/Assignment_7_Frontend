@@ -1,3 +1,5 @@
+import { toast } from "sonner";
+
 export type DashboardOverview = {
   totalOrders?: number;
   activeOrders?: number;
@@ -34,11 +36,19 @@ export async function fetchDashboardData<T>(
   path: string,
   signal?: AbortSignal,
 ): Promise<T> {
-  const response = await fetch(`/api/dashboard${path}`, {
-    credentials: "include",
-    cache: "no-store",
-    signal,
-  });
+  let response: Response;
+  try {
+    response = await fetch(`/api/dashboard${path}`, {
+      credentials: "include",
+      cache: "no-store",
+      signal,
+    });
+  } catch (error: unknown) {
+    if (!signal?.aborted) {
+      toast.error("Dashboard data could not be loaded. Check your connection and try again.");
+    }
+    throw error;
+  }
 
   let result: unknown = null;
   try {
@@ -55,6 +65,7 @@ export async function fetchDashboardData<T>(
       typeof result.message === "string"
         ? result.message
         : "Dashboard data could not be loaded.";
+    toast.error(message);
     throw new Error(message);
   }
 

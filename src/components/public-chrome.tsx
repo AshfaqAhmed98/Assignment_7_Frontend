@@ -38,6 +38,7 @@ export function PublicHeader() {
       if (error) {
         throw new Error(error.message || "Sign out failed.");
       }
+      toast.success("You have been signed out.");
       router.replace("/");
       router.refresh();
     } catch (error: unknown) {

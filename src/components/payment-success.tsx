@@ -3,6 +3,7 @@
 import { CheckCircle2, LoaderCircle, PackageCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { formatDashboardMoney } from "@/lib/dashboard-api";
 
 type PaidOrder = {
@@ -72,10 +73,13 @@ export function PaymentSuccess({ tranId }: { tranId: string }) {
           throw new Error("The payment has not been confirmed yet. Refresh this page shortly.");
         }
         setOrder(payload.order);
+        toast.success("Your payment was confirmed.", { id: `payment-success-${tranId}` });
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
-          setError(cause instanceof Error ? cause.message : "Order details could not be loaded.");
+          const message = cause instanceof Error ? cause.message : "Order details could not be loaded.";
+          setError(message);
+          toast.error(message, { id: `payment-result-error-${tranId}` });
         }
       });
 
@@ -93,7 +97,11 @@ export function PaymentSuccess({ tranId }: { tranId: string }) {
           <LoaderCircle aria-hidden="true" size={42} className="mx-auto animate-spin text-emerald-700" />
         )}
         <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-emerald-950">
-          {error ? "Payment received" : order ? "Payment received" : "Confirming your payment"}
+          {error
+            ? "Payment details unavailable"
+            : order
+              ? "Payment received"
+              : "Confirming your payment"}
         </h1>
         <p className="mt-3 leading-7 text-stone-600">
           {error
