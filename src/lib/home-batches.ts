@@ -14,7 +14,7 @@ type BatchResponse = {
   batches: OpenHarvestBatch[];
 };
 
-export async function getLatestOpenBatches(): Promise<{
+async function getBatches(path: string): Promise<{
   batches: OpenHarvestBatch[];
   error?: string;
 }> {
@@ -23,24 +23,32 @@ export async function getLatestOpenBatches(): Promise<{
   ).replace(/\/+$/, "");
 
   try {
-    const response = await fetch(`${backendOrigin}/api/batches`, {
+    const response = await fetch(`${backendOrigin}/api/batches${path}`, {
       cache: "no-store",
     });
 
     if (!response.ok) {
-      console.error(`Loading homepage batches failed with HTTP ${response.status}.`);
+      console.error(`Loading batches failed with HTTP ${response.status}.`);
       return { batches: [], error: "Harvests are temporarily unavailable. Please try again soon." };
     }
 
     const result = (await response.json()) as BatchResponse;
     if (!Array.isArray(result.batches)) {
-      console.error("Loading homepage batches returned an invalid response.");
+      console.error("Loading batches returned an invalid response.");
       return { batches: [], error: "Harvest data is currently unavailable." };
     }
 
     return { batches: result.batches };
   } catch (error: unknown) {
-    console.error("Loading homepage batches failed:", error);
+    console.error("Loading batches failed:", error);
     return { batches: [], error: "Could not load harvests right now. Please try again soon." };
   }
+}
+
+export function getLatestOpenBatches() {
+  return getBatches("/featured");
+}
+
+export function getOpenBatches() {
+  return getBatches("");
 }
