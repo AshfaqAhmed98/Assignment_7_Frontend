@@ -1,12 +1,20 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Sprout } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sprout,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CurrentYear } from "@/components/current-year";
 import { useSitePreferences } from "@/components/site-preferences-provider";
 
-type SocialIconName = "facebook" | "instagram" | "x";
+type SocialIconName = "facebook" | "instagram" | "whatsapp";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -25,23 +33,10 @@ const cropCategories = [
 ];
 
 const socialLinks = [
-  { label: "Facebook", href: "https://facebook.com/krishihaat", icon: "facebook" },
-  { label: "Instagram", href: "https://instagram.com/krishihaat", icon: "instagram" },
-  { label: "X", href: "https://x.com/krishihaat", icon: "x" },
+  { label: "Facebook", href: "https://www.facebook.com/ash.k.siam", icon: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com/ash_k_siam/", icon: "instagram" },
+  { label: "WhatsApp", href: "https://wa.me/8801866206500", icon: "whatsapp" },
 ] satisfies { label: string; href: string; icon: SocialIconName }[];
-
-function XIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="size-[17px]"
-    >
-      <path d="M18.9 1.2h3.7l-8.1 9.3L24 23h-7.4l-5.8-7.6L4.2 23H.5l8.7-9.9L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.6h2L6.5 3.3H4.3l13.3 17.5Z" />
-    </svg>
-  );
-}
 
 function SocialIcon({ icon }: { icon: SocialIconName }) {
   if (icon === "facebook") {
@@ -69,7 +64,7 @@ function SocialIcon({ icon }: { icon: SocialIconName }) {
     );
   }
 
-  return <XIcon />;
+  return <MessageCircle aria-hidden="true" size={17} />;
 }
 
 export function Footer() {
@@ -169,22 +164,22 @@ export function Footer() {
             </p>
             <address className="mt-4 grid gap-3 not-italic sm:grid-cols-2 lg:grid-cols-1">
               <a
-                href="mailto:hello@krishihaat.com"
+                href="mailto:ashkcm271@gmail.com"
                 className="inline-flex items-center gap-3 text-sm text-emerald-50/80 transition-colors hover:text-white"
               >
                 <span className="flex size-8 items-center justify-center rounded-full bg-white/[0.07] text-lime-200">
                   <Mail aria-hidden="true" size={15} />
                 </span>
-                hello@krishihaat.com
+                ashkcm271@gmail.com
               </a>
               <a
-                href="tel:+8801700000000"
+                href="tel:+8801866206500"
                 className="inline-flex items-center gap-3 text-sm text-emerald-50/80 transition-colors hover:text-white"
               >
                 <span className="flex size-8 items-center justify-center rounded-full bg-white/[0.07] text-lime-200">
                   <Phone aria-hidden="true" size={15} />
                 </span>
-                +880 1700-000000
+                +880 1866-206500
               </a>
               <p className="inline-flex items-center gap-3 text-sm text-emerald-50/80 sm:col-span-2 lg:col-span-1">
                 <span className="flex size-8 items-center justify-center rounded-full bg-white/[0.07] text-lime-200">

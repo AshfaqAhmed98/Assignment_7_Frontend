@@ -84,13 +84,13 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
   const sectionViewport = { once: true, amount: 0.18 };
 
   return (
-    <main className="flex-1 overflow-hidden bg-[#fbfaf5]">
+    <main className="flex-1 overflow-x-clip bg-[#fbfaf5]">
       <section className="relative isolate">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_35%,rgba(196,220,150,0.28),transparent_38%),linear-gradient(180deg,#fbfaf5_0%,#f4f5e9_100%)]"
         />
-        <div className="mx-auto grid min-h-[650px] max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:py-24">
+        <div className="mx-auto grid min-w-0 min-h-[650px] max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:py-24">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -100,7 +100,7 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                 transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
               },
             }}
-            className="max-w-2xl"
+            className="min-w-0 w-full max-w-2xl"
           >
             <motion.div
               variants={riseIn}
@@ -114,10 +114,10 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             <motion.h1
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeOut" }}
-              className="mt-7 max-w-[720px] text-[clamp(2.8rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950"
+              className="mt-7 w-full max-w-[720px] text-[clamp(2.2rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950"
             >
               {t("Pre-order this season's harvest,")}{" "}
-              <span className="relative inline-block text-emerald-700">
+              <span className="relative block max-w-full text-emerald-700">
                 {t("straight from the farmer.")}
                 <span
                   aria-hidden="true"

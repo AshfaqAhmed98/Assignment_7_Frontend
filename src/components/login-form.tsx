@@ -27,6 +27,7 @@ type LoginErrors = {
 };
 
 type DemoAccount = {
+  id: "demo-user" | "demo-operator" | "demo-operator-2";
   label: string;
   role: "user" | "operator";
   name: string;
@@ -41,6 +42,7 @@ const demoAccounts: DemoAccount[] =
   process.env.NODE_ENV === "development"
     ? [
         {
+          id: "demo-user",
           label: "Demo buyer",
           role: "user",
           name: "KrishiHaat Demo Buyer",
@@ -50,6 +52,7 @@ const demoAccounts: DemoAccount[] =
           district: "Dhaka",
         },
         {
+          id: "demo-operator",
           label: "Demo operator",
           role: "operator",
           name: "KrishiHaat Demo Operator",
@@ -60,6 +63,7 @@ const demoAccounts: DemoAccount[] =
           farmName: "Demo Green Farm",
         },
         {
+          id: "demo-operator-2",
           label: "Demo operator 2",
           role: "operator",
           name: "Nusrat Jahan",
@@ -83,7 +87,7 @@ export function LoginForm() {
   const [errors, setErrors] = useState<LoginErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState<
-    "email" | "google" | "demo-user" | "demo-operator" | null
+    "email" | "google" | DemoAccount["id"] | null
   >(null);
 
   useEffect(() => {
@@ -169,7 +173,7 @@ export function LoginForm() {
   }
 
   async function handleDemoLogin(account: DemoAccount) {
-    setIsSubmitting(account.role === "user" ? "demo-user" : "demo-operator");
+    setIsSubmitting(account.id);
     try {
       const signUpResponse = await fetch("/api/auth/sign-up/email", {
         method: "POST",
@@ -361,14 +365,12 @@ export function LoginForm() {
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {demoAccounts.map((account) => {
-                const isActive =
-                  isSubmitting ===
-                  (account.role === "user" ? "demo-user" : "demo-operator");
+                const isActive = isSubmitting === account.id;
                 const Icon = account.role === "user" ? UserRound : Sprout;
 
                 return (
                   <button
-                    key={account.role}
+                    key={account.id}
                     type="button"
                     disabled={isSubmitting !== null}
                     onClick={() => void handleDemoLogin(account)}

@@ -68,11 +68,6 @@ export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps)
                 <span className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-emerald-950">
                   {t(batch.category)}
                 </span>
-                {batch.isDemo && (
-                  <span className="rounded-full bg-amber-300 px-3 py-1.5 text-xs font-bold text-amber-950">
-                    {t("Demo harvest")}
-                  </span>
-                )}
               </div>
             </div>
           </div>
@@ -117,6 +112,7 @@ export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps)
                   {new Date(batch.harvestDate).toLocaleDateString(locale, {
                     day: "numeric",
                     month: "short",
+                    timeZone: "Asia/Dhaka",
                     year: "numeric",
                   })}
                 </p>
@@ -220,9 +216,7 @@ export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps)
           </div>
           <p className="mt-5 inline-flex items-center gap-2 text-xs text-stone-500">
             <CheckCircle2 aria-hidden="true" size={15} className="text-emerald-700" />
-            {batch.isDemo
-              ? t("Sample listing for demonstration.")
-              : t("Harvest details provided by the farm operator.")}
+            {t("Harvest details provided by the farm operator.")}
             <Truck aria-hidden="true" size={15} className="ml-1 text-emerald-700" />
           </p>
         </section>

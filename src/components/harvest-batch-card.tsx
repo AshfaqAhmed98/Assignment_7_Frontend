@@ -38,6 +38,7 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
             alt={`${batch.cropName} harvest at ${batch.farmName}`}
             fill
             unoptimized
+            loading={index === 0 ? "eager" : "lazy"}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 hover:scale-105"
           />
@@ -50,11 +51,6 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
           <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-emerald-900 shadow-sm">
             {t(batch.cropName)}
           </span>
-          {batch.isDemo && (
-            <span className="rounded-full bg-amber-300 px-3 py-1.5 text-xs font-bold text-amber-950 shadow-sm">
-              {t("Demo")}
-            </span>
-          )}
         </div>
         <span
           className={`absolute right-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm ${
@@ -80,6 +76,7 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
             {new Date(batch.harvestDate).toLocaleDateString(locale, {
               day: "numeric",
               month: "short",
+              timeZone: "Asia/Dhaka",
               year: "numeric",
             })}
           </span>
