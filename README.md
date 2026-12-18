@@ -17,7 +17,7 @@ The homepage loads its latest in-stock open harvest cards from the backend's `GE
 
 The `/batches` page lists open batches from `GET /api/batches` nine at a time, including sold-out batches with a disabled action. Search, category and district filters, sorting, and page number are stored in the URL and applied by the backend; changing a filter or sort returns to page one. The page loads category and district choices from `GET /api/batches/filters`. The homepage uses the featured endpoint for up to six in-stock open batches.
 
-The `/assistant` page is linked from the public navbar and gives signed-in buyers a Gemini-powered Harvest Assistant. The backend supplies current open batch data and keeps `GEMINI_API_KEY` server-side; configure it in `Backend/.env` to enable responses.
+The `/assistant` page is linked from the public navbar and gives signed-in buyers a Gemini-powered Harvest Assistant. The backend supplies current open batch data and keeps `GEMINI_API_KEY` server-side; configure it in `Backend/.env` to enable responses. Verified operators can also draft batch descriptions with Gemini in the batch form; generated text is editable and should be checked before saving.
 
 Batch cards link to `/batches/[id]`, which shows the harvest and operator details and uses Next.js `notFound()` when the backend returns 404.
 
@@ -25,9 +25,9 @@ Signed-in buyer accounts can open the pre-order form on a harvest details page. 
 
 In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production. The local-only backend seed script adds a second verified operator account for dashboard testing.
 
-The root `src/app/not-found.tsx` provides the custom farm-themed 404 page. Sonner toasts report authentication, dashboard API, batch and crop changes, and payment outcomes; data tables retain inline errors and friendly empty states.
+The root `src/app/not-found.tsx` provides the custom farm-themed 404 page. Sonner toasts report authentication, dashboard API, batch and crop changes, and payment outcomes; data tables retain inline errors and friendly empty states. Public navigation and dashboards include persistent Bangla/English and light/dark controls.
 
-The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, and see payment history. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Admins can view marketplace analytics, manage crops and users, review all batches, and inspect transactions. Every signed-in role can update profile details at `/dashboard/profile`; email and role are read-only. Operator revenue and sold-kilogram totals use valid payment records.
+The role-aware dashboard lives under `/dashboard`: buyers can review overview totals, filter their orders, see payment history, download PDF invoices for paid orders, and submit one rating/review after delivery. Operators can review batch and sales totals, manage their batches and orders, and create batches after verification. Admins can view marketplace analytics, manage crops and users, review all batches, and inspect transactions. Every signed-in role can update profile details at `/dashboard/profile`; email and role are read-only. Operator revenue and sold-kilogram totals use valid payment records. Batch cards show the farm's average rating from delivered orders.
 
 ## Checks
 

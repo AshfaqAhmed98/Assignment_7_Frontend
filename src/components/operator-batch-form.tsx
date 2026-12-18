@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowLeft, LoaderCircle, Sprout } from "lucide-react";
+import { ArrowLeft, LoaderCircle, Sparkles, Sprout } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { authenticatedFetch } from "@/lib/auth-token";
 import {
   notifyDashboardPathChange,
   useDashboardSession,
@@ -65,6 +66,7 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
   const [batch, setBatch] = useState<OperatorBatch | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isGeneratingDescription, setIsGeneratingDescription] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -106,6 +108,57 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
 
   function updateField(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
+  }
+
+  async function generateDescription() {
+    setIsGeneratingDescription(true);
+    setError("");
+    try {
+      const response = await authenticatedFetch("/api/ai/batch-description", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: values.title.trim(),
+          cropName: values.cropName,
+          district: values.district.trim(),
+          harvestDate: values.harvestDate,
+        }),
+      });
+      let payload: unknown = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+      if (!response.ok) {
+        const message =
+          typeof payload === "object" &&
+          payload !== null &&
+          "message" in payload &&
+          typeof payload.message === "string"
+            ? payload.message
+            : "A description could not be generated.";
+        throw new Error(message);
+      }
+      if (
+        typeof payload !== "object" ||
+        payload === null ||
+        !("description" in payload) ||
+        typeof payload.description !== "string" ||
+        !payload.description.trim()
+      ) {
+        throw new Error("The AI service returned an invalid description.");
+      }
+      updateField("description", payload.description);
+      toast.success("Draft description generated. Review it before saving.");
+    } catch (cause: unknown) {
+      const message = cause instanceof Error ? cause.message : "A description could not be generated.";
+      setError(message);
+      toast.error(message);
+    } finally {
+      setIsGeneratingDescription(false);
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -257,8 +310,31 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
               <input id="batch-title" required maxLength={120} value={values.title} onChange={(event) => updateField("title", event.target.value)} className={fieldClassName} placeholder="e.g. Fresh Rajshahi mangoes" />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="batch-description" className={labelClassName}>Description</label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor="batch-description" className={labelClassName}>Description</label>
+                <button
+                  type="button"
+                  onClick={() => void generateDescription()}
+                  disabled={
+                    isGeneratingDescription ||
+                    !session?.isVerified ||
+                    !values.title.trim() ||
+                    !values.cropName ||
+                    !values.district.trim() ||
+                    !values.harvestDate
+                  }
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-900 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isGeneratingDescription ? (
+                    <LoaderCircle aria-hidden="true" size={14} className="animate-spin" />
+                  ) : (
+                    <Sparkles aria-hidden="true" size={14} />
+                  )}
+                  {isGeneratingDescription ? "Generating…" : "Draft with Gemini"}
+                </button>
+              </div>
               <textarea id="batch-description" required maxLength={2000} rows={4} value={values.description} onChange={(event) => updateField("description", event.target.value)} className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="Describe the harvest, quality, and how it was grown." />
+              <p className="mt-1.5 text-xs text-stone-500">Gemini creates a draft from these listing details. Check it for accuracy before saving.</p>
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="batch-image" className={labelClassName}>Image URL</label>

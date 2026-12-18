@@ -15,6 +15,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { HarvestBatchCard } from "@/components/harvest-batch-card";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 import type { OpenHarvestBatch } from "@/lib/home-batches";
 
 const highlights = [
@@ -70,6 +71,7 @@ type HomePageProps = {
 };
 
 export function HomePage({ batches, batchesError }: HomePageProps) {
+  const { t } = useSitePreferences();
   const reduceMotion = useReducedMotion();
   const riseIn = {
     hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 24 },
@@ -102,7 +104,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm"
             >
               <Sprout aria-hidden="true" size={15} className="text-emerald-700" />
-              Fresh from Bangladesh
+              {t("Fresh from Bangladesh")}
             </motion.div>
 
             <motion.h1
@@ -110,9 +112,9 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeOut" }}
               className="mt-7 max-w-[720px] text-[clamp(2.8rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950"
             >
-              Pre-order this season&apos;s harvest,{" "}
+              {t("Pre-order this season's harvest,")}{" "}
               <span className="relative inline-block text-emerald-700">
-                straight from the farmer.
+                {t("straight from the farmer.")}
                 <span
                   aria-hidden="true"
                   className="absolute -bottom-2 left-0 h-2 w-[82%] rounded-full bg-lime-400/70"
@@ -125,8 +127,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
               className="mt-7 max-w-xl text-base leading-7 text-stone-600 sm:text-lg sm:leading-8"
             >
-              Know where your food comes from. Discover upcoming harvests, reserve fresh
-              produce directly from local farmers, and support the people who grow it.
+              {t("Know where your food comes from. Discover upcoming harvests, reserve fresh produce directly from local farmers, and support the people who grow it.")}
             </motion.p>
 
             <motion.div
@@ -138,7 +139,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                 href="/batches"
                 className="group kh-button-primary min-h-14 px-7 shadow-[0_12px_28px_-13px_rgba(6,78,59,0.75)]"
               >
-                Browse Harvests
+                {t("Browse Harvests")}
                 <ArrowRight
                   aria-hidden="true"
                   size={17}
@@ -150,7 +151,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                 className="kh-button-secondary min-h-14 bg-white/75 px-7 hover:bg-white focus-visible:outline-offset-4"
               >
                 <Leaf aria-hidden="true" size={16} className="text-emerald-700" />
-                Sell Your Harvest
+                {t("Sell Your Harvest")}
               </Link>
             </motion.div>
 
@@ -168,8 +169,8 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                       : "pr-4 sm:pr-6"
                   }
                 >
-                  <p className="text-sm font-extrabold text-emerald-950 sm:text-base">{value}</p>
-                  <p className="mt-1 text-[11px] leading-4 text-stone-500 sm:text-xs">{label}</p>
+                  <p className="text-sm font-extrabold text-emerald-950 sm:text-base">{t(value)}</p>
+                  <p className="mt-1 text-[11px] leading-4 text-stone-500 sm:text-xs">{t(label)}</p>
                 </div>
               ))}
             </motion.div>
@@ -207,7 +208,7 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                 <div className="relative flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-lime-100 backdrop-blur">
                     <span className="size-1.5 rounded-full bg-lime-300" />
-                    The season is growing
+                    {t("The season is growing")}
                   </span>
                   <MapPin aria-hidden="true" size={19} className="text-lime-100" />
                 </div>
@@ -223,9 +224,9 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                       <Sprout aria-hidden="true" size={48} strokeWidth={1.6} />
                     </div>
                     <p className="mt-5 text-lg font-extrabold tracking-tight sm:text-xl">
-                      Grown with care
+                      {t("Grown with care")}
                     </p>
-                    <p className="mt-1 text-xs text-emerald-50/70">Picked for your table</p>
+                    <p className="mt-1 text-xs text-emerald-50/70">{t("Picked for your table")}</p>
                   </div>
 
                   <span className="absolute left-[8%] top-[20%] text-3xl" aria-hidden="true">
@@ -251,9 +252,9 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                       <Leaf aria-hidden="true" size={21} />
                     </span>
                     <div>
-                      <p className="text-xs font-bold text-white sm:text-sm">From farm to home</p>
+                      <p className="text-xs font-bold text-white sm:text-sm">{t("From farm to home")}</p>
                       <p className="mt-1 text-[10px] text-emerald-50/70 sm:text-xs">
-                        A closer connection to your food
+                        {t("A closer connection to your food")}
                       </p>
                     </div>
                   </div>
@@ -280,23 +281,23 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
           >
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
-                Fresh opportunities
+                {t("Fresh opportunities")}
               </p>
               <h2
                 id="open-harvests-title"
                 className="kh-section-heading mt-3"
               >
-                Open harvest batches
+                {t("Open harvest batches")}
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-stone-600 sm:text-base">
-                Reserve what&apos;s growing now, directly from the farms bringing it to your table.
+                {t("Reserve what's growing now, directly from the farms bringing it to your table.")}
               </p>
             </div>
             <Link
               href="/batches"
               className="group inline-flex w-fit items-center gap-2 text-sm font-bold text-emerald-800 transition hover:text-emerald-950"
             >
-              Explore all harvests
+              {t("Explore all harvests")}
               <ArrowRight
                 aria-hidden="true"
                 size={16}
@@ -310,14 +311,14 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               role="status"
               className="mt-9 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-6 text-sm text-amber-950"
             >
-              {batchesError}
+              {t(batchesError)}
             </div>
           ) : batches.length === 0 ? (
             <div className="mt-9 rounded-2xl border border-dashed border-emerald-900/20 bg-[#fbfaf5] px-5 py-12 text-center">
               <Sprout aria-hidden="true" size={30} className="mx-auto text-emerald-700" />
-              <h3 className="mt-3 text-lg font-bold text-emerald-950">The next harvest is growing</h3>
+              <h3 className="mt-3 text-lg font-bold text-emerald-950">{t("The next harvest is growing")}</h3>
               <p className="mt-2 text-sm text-stone-600">
-                There are no open batches yet. Check back soon for fresh local produce.
+                {t("There are no open batches yet. Check back soon for fresh local produce.")}
               </p>
             </div>
           ) : (
@@ -355,16 +356,16 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
             className="mx-auto max-w-2xl text-center"
           >
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
-              Simple from start to finish
+              {t("Simple from start to finish")}
             </p>
             <h2
               id="how-it-works-title"
               className="kh-section-heading mt-3"
             >
-              How KrishiHaat works
+              {t("How KrishiHaat works")}
             </h2>
             <p className="mt-3 text-sm leading-6 text-stone-600 sm:text-base">
-              A straightforward way to plan for fresh food and support the people who grow it.
+              {t("A straightforward way to plan for fresh food and support the people who grow it.")}
             </p>
           </motion.div>
 
@@ -396,8 +397,8 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="mt-6 text-lg font-extrabold capitalize text-emerald-950">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-stone-600">{description}</p>
+                <h3 className="mt-6 text-lg font-extrabold capitalize text-emerald-950">{t(title)}</h3>
+                <p className="mt-2 text-sm leading-6 text-stone-600">{t(description)}</p>
                 {index < howItWorks.length - 1 && (
                   <ArrowRight
                     aria-hidden="true"
@@ -433,23 +434,22 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
             className="max-w-xl"
           >
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
-              A closer connection to your food
+              {t("A closer connection to your food")}
             </p>
             <h2
               id="buy-from-farmers-title"
               className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
             >
-              Good food begins with the people who grow it.
+              {t("Good food begins with the people who grow it.")}
             </h2>
             <p className="mt-4 text-sm leading-7 text-emerald-50/75 sm:text-base">
-              KrishiHaat brings farmers and buyers closer, making it easier to plan around the
-              season and know where your next harvest comes from.
+              {t("KrishiHaat brings farmers and buyers closer, making it easier to plan around the season and know where your next harvest comes from.")}
             </p>
             <Link
               href="/batches"
               className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-sm font-bold text-emerald-950 transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
             >
-              Find your next harvest
+              {t("Find your next harvest")}
               <ArrowRight
                 aria-hidden="true"
                 size={16}
@@ -480,8 +480,8 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
                 <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
                   <Icon aria-hidden="true" size={21} />
                 </span>
-                <h3 className="mt-5 text-base font-extrabold">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-emerald-50/70">{description}</p>
+                <h3 className="mt-5 text-base font-extrabold">{t(title)}</h3>
+                <p className="mt-2 text-sm leading-6 text-emerald-50/70">{t(description)}</p>
               </motion.article>
             ))}
           </motion.div>

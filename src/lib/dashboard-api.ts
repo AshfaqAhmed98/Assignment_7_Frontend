@@ -17,8 +17,13 @@ export type BuyerOrder = {
   harvestDate: string | null;
   quantityKg: number;
   totalAmount: number;
+  tranId: string;
   status: string;
   paymentStatus: string;
+  review: {
+    rating: number;
+    comment: string;
+  } | null;
   createdAt: string;
 };
 

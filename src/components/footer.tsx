@@ -1,7 +1,10 @@
+"use client";
+
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Sprout } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CurrentYear } from "@/components/current-year";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 
 type SocialIconName = "facebook" | "instagram" | "x";
 
@@ -70,6 +73,7 @@ function SocialIcon({ icon }: { icon: SocialIconName }) {
 }
 
 export function Footer() {
+  const { t } = useSitePreferences();
   return (
     <footer className="relative mt-auto overflow-hidden bg-[#062d21] text-emerald-50">
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-300 via-lime-300 to-emerald-400" />
@@ -91,13 +95,13 @@ export function Footer() {
             <div>
               <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-lime-200">
                 <span className="size-1.5 rounded-full bg-lime-300" />
-                Fresh from the source
+                {t("Fresh from the source")}
               </span>
               <h2 className="mt-2 max-w-xl text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                A better harvest starts with a closer connection.
+                {t("A better harvest starts with a closer connection.")}
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-50/65">
-                Meet the farmers behind your food and reserve what is coming into season.
+                {t("Meet the farmers behind your food and reserve what is coming into season.")}
               </p>
             </div>
           </div>
@@ -105,7 +109,7 @@ export function Footer() {
             href="/batches"
             className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime-300 px-5 py-3 text-sm font-bold text-emerald-950 shadow-[0_10px_28px_-15px_rgba(190,242,100,0.8)] transition-all hover:-translate-y-0.5 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
           >
-            Explore harvests
+            {t("Explore harvests")}
             <ArrowRight
               aria-hidden="true"
               size={17}
@@ -117,7 +121,7 @@ export function Footer() {
         <div className="grid gap-10 border-b border-white/10 py-12 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[1fr_1fr_1.15fr] lg:py-14">
           <nav aria-label="Footer quick links">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-lime-200">
-              Explore KrishiHaat
+              {t("Explore KrishiHaat")}
             </h2>
             <ul className="mt-5 space-y-3.5">
               {quickLinks.map(({ label, href }) => (
@@ -126,7 +130,7 @@ export function Footer() {
                     href={href}
                     className="group inline-flex items-center gap-1.5 text-sm text-emerald-50/70 transition-colors hover:text-white"
                   >
-                    {label}
+                    {t(label)}
                     <ArrowUpRight
                       aria-hidden="true"
                       size={13}
@@ -140,7 +144,7 @@ export function Footer() {
 
           <nav aria-label="Crop categories">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-lime-200">
-              Browse by crop
+              {t("Browse by crop")}
             </h2>
             <ul className="mt-5 flex max-w-sm flex-wrap gap-2">
               {cropCategories.map((category) => (
@@ -149,7 +153,7 @@ export function Footer() {
                     href={`/batches?category=${encodeURIComponent(category)}`}
                     className="inline-flex rounded-full border border-white/10 bg-white/[0.045] px-3.5 py-2 text-xs font-medium text-emerald-50/75 transition-all hover:border-lime-200/40 hover:bg-lime-200/10 hover:text-lime-100"
                   >
-                    {category}
+                    {t(category)}
                   </Link>
                 </li>
               ))}
@@ -158,10 +162,10 @@ export function Footer() {
 
           <div>
             <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-lime-200">
-              Get in touch
+              {t("Get in touch")}
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-6 text-emerald-50/65">
-              Questions about a harvest? We&apos;d love to hear from you.
+              {t("Questions about a harvest? We'd love to hear from you.")}
             </p>
             <address className="mt-4 grid gap-3 not-italic sm:grid-cols-2 lg:grid-cols-1">
               <a
@@ -212,13 +216,13 @@ export function Footer() {
                 © <CurrentYear /> KrishiHaat
               </p>
               <p className="mt-1 text-[11px] text-emerald-50/45">
-                Grown with care. Shared with trust.
+                {t("Grown with care. Shared with trust.")}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="mr-1 text-[11px] font-medium text-emerald-50/45">Follow along</span>
+            <span className="mr-1 text-[11px] font-medium text-emerald-50/45">{t("Follow along")}</span>
             {socialLinks.map(({ label, href, icon }) => (
               <a
                 key={label}

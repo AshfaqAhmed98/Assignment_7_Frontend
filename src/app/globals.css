@@ -146,3 +146,87 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-emerald-900/15 bg-white px-5 text-sm font-bold text-emerald-950 transition-all hover:border-emerald-800/35 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
+
+html.lang-bn body {
+  font-family: "Noto Sans Bengali", "Nirmala UI", sans-serif;
+}
+
+.dark body,
+.dark main {
+  background-color: #111a14;
+  color: #e5eee7;
+}
+
+.dark .kh-page-heading,
+.dark .kh-section-heading,
+.dark .kh-button-secondary {
+  color: #e5eee7;
+}
+
+.dark .kh-button-secondary {
+  border-color: #44564a;
+  background-color: #1d2b22;
+}
+
+.dark .kh-button-secondary:hover {
+  background-color: #293a2f;
+}
+
+.dark [class~="bg-white"],
+.dark [class~="bg-white/95"],
+.dark [class~="bg-white/75"],
+.dark [class~="bg-[#fbfaf5]"],
+.dark [class~="bg-[#fffdf8]"],
+.dark [class~="bg-[#f7f8f2]"],
+.dark [class~="bg-[#f4f5e9]"],
+.dark [class~="bg-stone-50"],
+.dark [class~="bg-stone-100"],
+.dark [class~="bg-emerald-50"],
+.dark [class~="bg-emerald-100"],
+.dark [class~="bg-lime-100"],
+.dark [class~="bg-amber-50"],
+.dark [class~="bg-red-50"] {
+  background-color: #1d2b22;
+}
+
+.dark [class~="bg-stone-200"] {
+  background-color: #35443a;
+}
+
+.dark [class~="text-stone-900"],
+.dark [class~="text-stone-800"],
+.dark [class~="text-stone-700"],
+.dark [class~="text-stone-600"],
+.dark [class~="text-emerald-950"],
+.dark [class~="text-emerald-900"],
+.dark [class~="text-emerald-800"],
+.dark [class~="text-emerald-700"] {
+  color: #dce9df;
+}
+
+.dark [class~="text-stone-500"],
+.dark [class~="text-stone-400"],
+.dark [class~="text-emerald-600"] {
+  color: #a9b9ae;
+}
+
+.dark [class~="text-amber-950"],
+.dark [class~="text-amber-900"],
+.dark [class~="text-red-800"] {
+  color: #f5d6a5;
+}
+
+.dark [class~="border-stone-100"],
+.dark [class~="border-stone-200"],
+.dark [class~="border-stone-300"],
+.dark [class~="border-emerald-950/10"],
+.dark [class~="border-emerald-900/10"],
+.dark [class~="border-emerald-900/15"] {
+  border-color: #39483e;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}

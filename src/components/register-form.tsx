@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { refreshAuthToken } from "@/lib/auth-token";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 
 const districtsByDivision = [
   {
@@ -147,6 +148,7 @@ function getPasswordError(password: string): string | undefined {
 }
 
 export function RegisterForm() {
+  const { t } = useSitePreferences();
   const router = useRouter();
   const [form, setForm] = useState(initialForm);
   const [accountType, setAccountType] = useState<AccountType>("user");
@@ -241,21 +243,21 @@ export function RegisterForm() {
           </span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime-200">
-              Join the harvest
+              {t("Join the harvest")}
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
-              Create your account
+              {t("Create your account")}
             </h1>
           </div>
         </div>
         <p className="relative mt-4 max-w-md text-sm leading-6 text-emerald-50/75">
-          Connect with local harvests as a buyer, or grow your farmer group with KrishiHaat.
+          {t("Connect with local harvests as a buyer, or grow your farmer group with KrishiHaat.")}
         </p>
       </div>
 
       <form className="space-y-5 px-5 py-6 sm:px-9 sm:py-8" noValidate onSubmit={handleSubmit}>
         <fieldset>
-          <legend className="text-sm font-semibold text-stone-900">I&apos;m joining as</legend>
+          <legend className="text-sm font-semibold text-stone-900">{t("I'm joining as")}</legend>
           <div className="mt-3 grid grid-cols-2 gap-3">
             {([
               {
@@ -287,8 +289,8 @@ export function RegisterForm() {
                   }`}
                 >
                   <span>
-                    <span className="block text-sm font-bold text-stone-900">{title}</span>
-                    <span className="mt-1 block text-xs text-stone-500">{subtitle}</span>
+                    <span className="block text-sm font-bold text-stone-900">{t(title)}</span>
+                    <span className="mt-1 block text-xs text-stone-500">{t(subtitle)}</span>
                   </span>
                   <span
                     className={`flex size-5 items-center justify-center rounded-full border ${
@@ -308,14 +310,14 @@ export function RegisterForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="register-name" className="mb-1.5 block text-sm font-medium text-stone-800">
-              Full name
+              {t("Full name")}
             </label>
             <input
               id="register-name"
               name="name"
               autoComplete="name"
               className={fieldClassName}
-              placeholder="Your full name"
+              placeholder={t("Your full name")}
               value={form.name}
               onChange={(event) => updateField("name", event.target.value)}
               aria-invalid={Boolean(errors.name)}
@@ -326,7 +328,7 @@ export function RegisterForm() {
 
           <div>
             <label htmlFor="register-email" className="mb-1.5 block text-sm font-medium text-stone-800">
-              Email address
+              {t("Email address")}
             </label>
             <input
               id="register-email"
@@ -346,7 +348,7 @@ export function RegisterForm() {
 
         <div>
           <label htmlFor="register-password" className="mb-1.5 block text-sm font-medium text-stone-800">
-            Password
+            {t("Password")}
           </label>
           <div className="relative">
             <input
@@ -355,7 +357,7 @@ export function RegisterForm() {
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               className={`${fieldClassName} pr-12`}
-              placeholder="Create a strong password"
+              placeholder={t("Create a strong password")}
               value={form.password}
               onChange={(event) => updateField("password", event.target.value)}
               aria-invalid={Boolean(errors.password)}
@@ -376,7 +378,7 @@ export function RegisterForm() {
             </p>
           ) : (
             <p id="password-hint" className="mt-1.5 text-xs text-stone-500">
-              At least 6 characters, with uppercase and lowercase letters.
+              {t("At least 6 characters, with uppercase and lowercase letters.")}
             </p>
           )}
         </div>
@@ -384,7 +386,7 @@ export function RegisterForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="register-phone" className="mb-1.5 block text-sm font-medium text-stone-800">
-              Phone number
+              {t("Phone number")}
             </label>
             <input
               id="register-phone"
@@ -403,7 +405,7 @@ export function RegisterForm() {
 
           <div>
             <label htmlFor="register-district" className="mb-1.5 block text-sm font-medium text-stone-800">
-              District
+              {t("District")}
             </label>
             <select
               id="register-district"
@@ -415,7 +417,7 @@ export function RegisterForm() {
               aria-invalid={Boolean(errors.district)}
               aria-describedby={errors.district ? "register-district-error" : undefined}
             >
-              <option value="">Select your district</option>
+              <option value="">{t("Select your district")}</option>
               {districtsByDivision.map(({ division, districts }) => (
                 <optgroup key={division} label={division}>
                   {districts.map((district) => (
@@ -433,7 +435,7 @@ export function RegisterForm() {
         {accountType === "operator" && (
           <div>
             <label htmlFor="register-farm-name" className="mb-1.5 block text-sm font-medium text-stone-800">
-              Farm / group name
+              {t("Farm / group name")}
             </label>
             <input
               id="register-farm-name"
@@ -462,11 +464,11 @@ export function RegisterForm() {
           {isSubmitting ? (
             <>
               <LoaderCircle aria-hidden="true" size={17} className="animate-spin" />
-              Creating your account...
+              {t("Creating your account...")}
             </>
           ) : (
             <>
-              Create account
+              {t("Create account")}
               <ArrowRight
                 aria-hidden="true"
                 size={17}
@@ -477,9 +479,9 @@ export function RegisterForm() {
         </button>
 
         <p className="text-center text-sm text-stone-500">
-          Already have an account?{" "}
+          {t("Already have an account?")}{" "}
           <Link href="/login" className="font-semibold text-emerald-800 hover:text-emerald-950">
-            Sign in
+            {t("Sign in")}
           </Link>
         </p>
         <Link
@@ -487,7 +489,7 @@ export function RegisterForm() {
           className="mx-auto inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 transition-colors hover:text-emerald-800"
         >
           <ArrowLeft aria-hidden="true" size={13} />
-          Back to KrishiHaat
+          {t("Back to KrishiHaat")}
         </Link>
       </form>
     </section>

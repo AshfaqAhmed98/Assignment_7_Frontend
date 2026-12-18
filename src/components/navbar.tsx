@@ -14,6 +14,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { SitePreferenceControls } from "@/components/site-preference-controls";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 
 export type UserRole = "user" | "operator" | "admin";
 
@@ -66,6 +68,7 @@ function getInitials(name: string) {
 
 export function Navbar(props: NavbarProps) {
   const { user } = props;
+  const { t } = useSitePreferences();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -97,7 +100,7 @@ export function Navbar(props: NavbarProps) {
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
             />
           )}
-          <span className={!mobile && active ? "relative z-10" : ""}>{label}</span>
+          <span className={!mobile && active ? "relative z-10" : ""}>{t(label)}</span>
           {mobile && active && <Leaf aria-hidden="true" size={16} className="text-emerald-700" />}
         </Link>
       );
@@ -141,7 +144,7 @@ export function Navbar(props: NavbarProps) {
               Krishi<span className="text-emerald-700">Haat</span>
             </span>
             <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.19em] text-stone-500 sm:block">
-              Grown with care
+              {t("Grown with care")}
             </span>
           </span>
         </Link>
@@ -153,7 +156,8 @@ export function Navbar(props: NavbarProps) {
           {renderPublicLinks()}
         </nav>
 
-        <div className="hidden min-w-[205px] items-center justify-end gap-2.5 lg:flex">
+        <div className="hidden min-w-[400px] items-center justify-end gap-2.5 lg:flex">
+          <SitePreferenceControls />
           {props.user === null ? (
             <>
               <Link
@@ -165,7 +169,7 @@ export function Navbar(props: NavbarProps) {
                     : "text-stone-700 hover:bg-stone-50 hover:text-emerald-800"
                 }`}
               >
-                Login
+                {t("Login")}
               </Link>
               <Link
                 href="/register"
@@ -174,7 +178,7 @@ export function Navbar(props: NavbarProps) {
                   pathname === "/register" ? "ring-2 ring-emerald-300 ring-offset-2" : ""
                 }`}
               >
-                Join KrishiHaat
+                {t("Join KrishiHaat")}
                 <ArrowRight
                   aria-hidden="true"
                   size={15}
@@ -185,7 +189,7 @@ export function Navbar(props: NavbarProps) {
           ) : (
             <details className="group relative">
               <summary
-                aria-label="Open profile menu"
+                aria-label={t("Open profile menu")}
                 className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-stone-200/80 bg-white p-1 pr-3 shadow-sm transition-all hover:border-emerald-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 [&::-webkit-details-marker]:hidden"
               >
                 {profileImage}
@@ -204,7 +208,7 @@ export function Navbar(props: NavbarProps) {
                     {props.user.name}
                   </p>
                   <span className="mt-1 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                    {roleLabels[props.user.role]}
+                    {t(roleLabels[props.user.role])}
                   </span>
                 </div>
                 <Link
@@ -215,7 +219,7 @@ export function Navbar(props: NavbarProps) {
                   className="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
                 >
                   <LayoutDashboard aria-hidden="true" size={17} />
-                  Dashboard
+                  {t("Dashboard")}
                 </Link>
                 <button
                   type="button"
@@ -223,7 +227,7 @@ export function Navbar(props: NavbarProps) {
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
                 >
                   <LogOut aria-hidden="true" size={17} />
-                  Logout
+                  {t("Logout")}
                 </button>
               </div>
             </details>
@@ -232,7 +236,7 @@ export function Navbar(props: NavbarProps) {
 
         <button
           type="button"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={t(mobileMenuOpen ? "Close navigation menu" : "Open navigation menu")}
           aria-expanded={mobileMenuOpen}
           aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
           onClick={() => setMobileMenuOpen((open) => !open)}
@@ -257,6 +261,9 @@ export function Navbar(props: NavbarProps) {
               className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6"
             >
               {renderPublicLinks(true)}
+              <div className="mt-3 border-t border-stone-100 pt-3">
+                <SitePreferenceControls compact />
+              </div>
               <div className="mt-4 border-t border-stone-100 pt-4">
                 {props.user === null ? (
                   <div className="grid grid-cols-2 gap-3">
@@ -270,7 +277,7 @@ export function Navbar(props: NavbarProps) {
                           : "border-stone-200 text-stone-700 hover:bg-stone-50"
                       }`}
                     >
-                      Login
+                      {t("Login")}
                     </Link>
                     <Link
                       href="/register"
@@ -280,7 +287,7 @@ export function Navbar(props: NavbarProps) {
                         pathname === "/register" ? "ring-2 ring-emerald-300 ring-offset-2" : ""
                       }`}
                     >
-                      Join KrishiHaat
+                      {t("Join KrishiHaat")}
                       <ArrowRight aria-hidden="true" size={15} />
                     </Link>
                   </div>
@@ -293,7 +300,7 @@ export function Navbar(props: NavbarProps) {
                           {props.user.name}
                         </p>
                         <span className="text-xs font-medium text-emerald-800">
-                          {roleLabels[props.user.role]}
+                          {t(roleLabels[props.user.role])}
                         </span>
                       </div>
                     </div>
@@ -312,7 +319,7 @@ export function Navbar(props: NavbarProps) {
                       ) : (
                         <Leaf aria-hidden="true" size={17} />
                       )}
-                      Dashboard
+                      {t("Dashboard")}
                     </Link>
                     <button
                       type="button"
@@ -323,7 +330,7 @@ export function Navbar(props: NavbarProps) {
                       className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
                     >
                       <LogOut aria-hidden="true" size={17} />
-                      Logout
+                      {t("Logout")}
                     </button>
                   </div>
                 )}

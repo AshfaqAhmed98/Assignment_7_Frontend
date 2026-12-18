@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/footer";
 import { PublicFooter, PublicHeader } from "@/components/public-chrome";
+import { SitePreferencesProvider } from "@/components/site-preferences-provider";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -26,22 +27,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Suspense
-          fallback={
-            <div className="h-[83px] shrink-0 border-b border-emerald-950/[0.08]" aria-hidden="true" />
-          }
-        >
-          <PublicHeader />
-        </Suspense>
-        {children}
-        <Suspense fallback={null}>
-          <PublicFooter>
-            <Footer />
-          </PublicFooter>
-        </Suspense>
-        <Toaster position="top-right" richColors />
+        <SitePreferencesProvider>
+          <Suspense
+            fallback={
+              <div className="h-[83px] shrink-0 border-b border-emerald-950/[0.08]" aria-hidden="true" />
+            }
+          >
+            <PublicHeader />
+          </Suspense>
+          {children}
+          <Suspense fallback={null}>
+            <PublicFooter>
+              <Footer />
+            </PublicFooter>
+          </Suspense>
+          <Toaster position="top-right" richColors />
+        </SitePreferencesProvider>
       </body>
     </html>
   );

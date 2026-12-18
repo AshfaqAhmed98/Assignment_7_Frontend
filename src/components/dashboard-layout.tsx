@@ -23,6 +23,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
+import { SitePreferenceControls } from "@/components/site-preference-controls";
 import { authClient } from "@/lib/auth-client";
 import { clearAuthToken } from "@/lib/auth-token";
 import { getUserDashboardPath } from "@/lib/auth-redirect";
@@ -386,6 +387,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
+            <SitePreferenceControls showLanguage={false} />
             <Link
               href="/"
               className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-stone-600 hover:bg-stone-50 hover:text-emerald-800 sm:inline-flex"

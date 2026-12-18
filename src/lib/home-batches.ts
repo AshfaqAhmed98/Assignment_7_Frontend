@@ -8,6 +8,10 @@ export type OpenHarvestBatch = {
   pricePerKg: number;
   availableKg: number;
   farmName: string;
+  rating: {
+    average: number;
+    count: number;
+  };
   isDemo?: boolean;
 };
 

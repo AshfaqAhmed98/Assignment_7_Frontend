@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Leaf, MapPin, Sprout } from "lucide-react";
+import { ArrowRight, CalendarDays, Leaf, MapPin, Sprout, Star } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 import type { OpenHarvestBatch } from "@/lib/home-batches";
 
 type HarvestBatchCardProps = {
@@ -12,6 +13,8 @@ type HarvestBatchCardProps = {
 };
 
 export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
+  const { language, t } = useSitePreferences();
+  const locale = language === "bn" ? "bn-BD" : "en-BD";
   const reduceMotion = useReducedMotion();
   const soldOut = batch.availableKg <= 0;
 
@@ -45,11 +48,11 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
         )}
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">
           <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-emerald-900 shadow-sm">
-            {batch.cropName}
+            {t(batch.cropName)}
           </span>
           {batch.isDemo && (
             <span className="rounded-full bg-amber-300 px-3 py-1.5 text-xs font-bold text-amber-950 shadow-sm">
-              Demo
+              {t("Demo")}
             </span>
           )}
         </div>
@@ -58,7 +61,7 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
             soldOut ? "bg-stone-800 text-white" : "bg-emerald-800 text-white"
           }`}
         >
-          {soldOut ? "Sold Out" : "Open"}
+          {soldOut ? t("Sold Out") : t("Open")}
         </span>
       </div>
 
@@ -74,7 +77,7 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
           <CalendarDays aria-hidden="true" size={15} className="shrink-0 text-emerald-700" />
           <span>
             Harvest{" "}
-            {new Date(batch.harvestDate).toLocaleDateString("en-BD", {
+            {new Date(batch.harvestDate).toLocaleDateString(locale, {
               day: "numeric",
               month: "short",
               year: "numeric",
@@ -85,25 +88,47 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
         <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#f7f8f2] p-3.5">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wide text-stone-500">
-              Price / kg
+              {t("Price / kg")}
             </p>
             <p className="mt-1 text-base font-extrabold text-emerald-950">
-              ৳{batch.pricePerKg.toLocaleString("en-BD")}
+              ৳{batch.pricePerKg.toLocaleString(locale)}
             </p>
           </div>
           <div className="border-l border-stone-200 pl-3">
             <p className="text-[10px] font-bold uppercase tracking-wide text-stone-500">
-              Available
+              {t("Available")}
             </p>
             <p className="mt-1 text-base font-extrabold text-emerald-950">
-              {batch.availableKg.toLocaleString("en-BD")} kg
+              {batch.availableKg.toLocaleString(locale)} kg
             </p>
           </div>
         </div>
 
         <div className="mt-4 flex items-center gap-2 text-sm text-stone-600">
           <Sprout aria-hidden="true" size={16} className="shrink-0 text-emerald-700" />
-          <span className="truncate">Farm: {batch.farmName}</span>
+          <span className="truncate">{t("Farm: {farmName}").replace("{farmName}", batch.farmName)}</span>
+        </div>
+        <div
+          className="mt-2 flex items-center gap-1.5 text-sm text-stone-600"
+          aria-label={
+            batch.rating.count > 0
+              ? t("Farm rating {rating} out of 5 from {count} reviews")
+                  .replace("{rating}", batch.rating.average.toFixed(1))
+                  .replace("{count}", String(batch.rating.count))
+              : t("The farm has no reviews yet")
+          }
+        >
+          <Star aria-hidden="true" size={15} className="fill-amber-400 text-amber-500" />
+          {batch.rating.count > 0 ? (
+            <span>
+              <strong className="font-bold text-stone-800">{batch.rating.average.toFixed(1)}</strong>
+              <span className="ml-1">
+                {t("({count} reviews)").replace("{count}", String(batch.rating.count))}
+              </span>
+            </span>
+          ) : (
+            <span>{t("No reviews yet")}</span>
+          )}
         </div>
 
         {soldOut ? (
@@ -112,14 +137,14 @@ export function HarvestBatchCard({ batch, index = 0 }: HarvestBatchCardProps) {
             disabled
             className="mt-auto inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-stone-200 bg-stone-100 px-4 py-2.5 text-sm font-bold text-stone-500"
           >
-            Sold Out
+            {t("Sold Out")}
           </button>
         ) : (
           <Link
             href={`/batches/${encodeURIComponent(batch.id)}`}
             className="group kh-button-secondary mt-auto"
           >
-            View Details
+            {t("View Details")}
             <ArrowRight
               aria-hidden="true"
               size={15}

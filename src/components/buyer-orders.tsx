@@ -10,6 +10,7 @@ import {
 } from "@/lib/dashboard-api";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
 import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
+import { OrderActions } from "@/components/order-actions";
 
 const filters = [
   { value: "all", label: "All" },
@@ -54,6 +55,12 @@ export function BuyerOrders() {
   const [orders, setOrders] = useState<BuyerOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+
+  function updateReview(orderId: string, review: NonNullable<BuyerOrder["review"]>) {
+    setOrders((current) =>
+      current.map((order) => order.id === orderId ? { ...order, review } : order),
+    );
+  }
 
   useEffect(() => {
     if (!sessionReady) return;
@@ -126,7 +133,7 @@ export function BuyerOrders() {
         <>
           <div className="hidden overflow-hidden rounded-2xl border border-stone-200 bg-white lg:block">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[980px] text-left text-sm">
+              <table className="w-full min-w-[1120px] text-left text-sm">
                 <thead className="bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
                   <tr>
                     <th scope="col" className="px-5 py-4 font-bold">Harvest</th>
@@ -135,6 +142,7 @@ export function BuyerOrders() {
                     <th scope="col" className="px-4 py-4 font-bold">Harvest date</th>
                     <th scope="col" className="px-4 py-4 font-bold">Order status</th>
                     <th scope="col" className="px-4 py-4 font-bold">Payment</th>
+                    <th scope="col" className="px-4 py-4 font-bold">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100">
@@ -154,6 +162,12 @@ export function BuyerOrders() {
                       <td className="px-4 py-4 text-stone-600">{formatDate(order.harvestDate)}</td>
                       <td className="px-4 py-4"><DashboardStatusBadge status={order.status} /></td>
                       <td className="px-4 py-4"><DashboardStatusBadge status={order.paymentStatus} /></td>
+                      <td className="px-4 py-4">
+                        <OrderActions
+                          order={order}
+                          onReviewed={(review) => updateReview(order.id, review)}
+                        />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -183,6 +197,12 @@ export function BuyerOrders() {
                 <div className="mt-3 flex flex-wrap gap-2">
                   <DashboardStatusBadge status={order.status} />
                   <DashboardStatusBadge status={order.paymentStatus} />
+                </div>
+                <div className="mt-3 border-t border-stone-100 pt-3">
+                  <OrderActions
+                    order={order}
+                    onReviewed={(review) => updateReview(order.id, review)}
+                  />
                 </div>
               </article>
             ))}

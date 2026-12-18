@@ -1,0 +1,352 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+
+export type SiteLanguage = "en" | "bn";
+export type SiteTheme = "light" | "dark";
+
+const translations: Record<string, string> = {
+  "Home": "হোম",
+  "Harvest Batches": "ফসলের ব্যাচ",
+  "Harvest Assistant": "ফসল সহায়ক",
+  "About": "পরিচিতি",
+  "Fruit": "ফল",
+  "Vegetable": "সবজি",
+  "Rice & Grain": "চাল ও শস্য",
+  "Fish": "মাছ",
+  "Honey & Dairy": "মধু ও দুগ্ধজাত",
+  "Spice": "মসলা",
+  "Login": "লগইন",
+  "Join KrishiHaat": "কৃষিহাটে যোগ দিন",
+  "Dashboard": "ড্যাশবোর্ড",
+  "Logout": "লগআউট",
+  "Operator": "পরিচালক",
+  "Admin": "অ্যাডমিন",
+  "Grown with care": "যত্নে উৎপাদিত",
+  "Switch to Bangla": "বাংলায় পরিবর্তন করুন",
+  "Switch to English": "ইংরেজিতে পরিবর্তন করুন",
+  "Switch to dark mode": "ডার্ক মোড চালু করুন",
+  "Switch to light mode": "লাইট মোড চালু করুন",
+  "Fresh from Bangladesh": "বাংলাদেশের সতেজ ফসল",
+  "Direct": "সরাসরি",
+  "Seasonal": "মৌসুমি",
+  "Local": "স্থানীয়",
+  "Pre-order this season's harvest,": "এই মৌসুমের ফসল আগেই অর্ডার করুন,",
+  "straight from the farmer.": "সরাসরি কৃষকের কাছ থেকে।",
+  "Know where your food comes from. Discover upcoming harvests, reserve fresh produce directly from local farmers, and support the people who grow it.": "আপনার খাবারের উৎস জানুন। আসন্ন ফসল দেখুন, স্থানীয় কৃষকের কাছ থেকে সতেজ পণ্য সংরক্ষণ করুন এবং যারা ফসল ফলান তাদের পাশে থাকুন।",
+  "Browse Harvests": "ফসল দেখুন",
+  "Sell Your Harvest": "আপনার ফসল বিক্রি করুন",
+  "from local farmers": "স্থানীয় কৃষকের কাছ থেকে",
+  "harvests, pre-ordered": "আগাম অর্ডারের ফসল",
+  "grown in Bangladesh": "বাংলাদেশে উৎপাদিত",
+  "The season is growing": "ফসলের মৌসুম চলছে",
+  "Picked for your table": "আপনার টেবিলের জন্য বাছাই করা",
+  "From farm to home": "খামার থেকে ঘরে",
+  "Fresh opportunities": "সতেজ সম্ভাবনা",
+  "Open harvest batches": "উন্মুক্ত ফসলের ব্যাচ",
+  "Reserve what's growing now, directly from the farms bringing it to your table.": "এখন যে ফসল বেড়ে উঠছে তা সরাসরি খামার থেকে আগাম সংরক্ষণ করুন।",
+  "Explore all harvests": "সব ফসল দেখুন",
+  "The next harvest is growing": "পরবর্তী ফসল বেড়ে উঠছে",
+  "There are no open batches yet. Check back soon for fresh local produce.": "এখনও কোনো ব্যাচ খোলা নেই। স্থানীয় সতেজ ফসলের জন্য পরে আবার দেখুন।",
+  "Simple from start to finish": "শুরু থেকে শেষ পর্যন্ত সহজ",
+  "How KrishiHaat works": "কৃষিহাট যেভাবে কাজ করে",
+  "A straightforward way to plan for fresh food and support the people who grow it.": "সতেজ খাবারের পরিকল্পনা এবং কৃষকের পাশে থাকার সহজ উপায়।",
+  "Choose a harvest": "ফসল বেছে নিন",
+  "Explore open batches and pick produce grown by local farmers.": "খোলা ব্যাচ দেখুন এবং স্থানীয় কৃষকের ফলানো পণ্য বেছে নিন।",
+  "Pre-order in kg": "কেজিতে আগাম অর্ডার",
+  "Choose the amount you need while the harvest is still growing.": "ফসল বেড়ে ওঠার সময়ই আপনার প্রয়োজনীয় পরিমাণ বেছে নিন।",
+  "Pay securely": "নিরাপদে পেমেন্ট করুন",
+  "Place your order with a clear price and a secure checkout.": "স্পষ্ট মূল্য ও নিরাপদ চেকআউটে অর্ডার সম্পন্ন করুন।",
+  "Get it delivered after harvest": "ফসল কাটার পর ডেলিভারি নিন",
+  "Your fresh produce is delivered after it has been harvested.": "ফসল কাটার পর আপনার সতেজ পণ্য পৌঁছে দেওয়া হবে।",
+  "A closer connection to your food": "আপনার খাবারের আরও কাছের সংযোগ",
+  "Good food begins with the people who grow it.": "ভালো খাবারের শুরু যারা তা ফলান তাদের হাত ধরে।",
+  "KrishiHaat brings farmers and buyers closer, making it easier to plan around the season and know where your next harvest comes from.": "কৃষিহাট কৃষক ও ক্রেতাকে কাছে আনে, মৌসুম অনুযায়ী পরিকল্পনা সহজ করে এবং আপনার পরবর্তী ফসলের উৎস জানায়।",
+  "Find your next harvest": "পরবর্তী ফসল খুঁজুন",
+  "Know its source": "উৎস জানুন",
+  "See the farm and district behind the food you bring home.": "আপনার ঘরে আনা খাবারের খামার ও জেলা সম্পর্কে জানুন।",
+  "Fresh by the season": "মৌসুমের সতেজতা",
+  "Choose produce based on upcoming local harvests.": "আসন্ন স্থানীয় ফসল অনুযায়ী পণ্য বেছে নিন।",
+  "Support local growers": "স্থানীয় কৃষকের পাশে থাকুন",
+  "Your pre-order helps farmers plan for a more confident harvest.": "আপনার আগাম অর্ডার কৃষককে আত্মবিশ্বাসের সঙ্গে ফসলের পরিকল্পনা করতে সাহায্য করে।",
+  "Straight from local farms": "সরাসরি স্থানীয় খামার থেকে",
+  "Harvest batches": "ফসলের ব্যাচ",
+  "Explore upcoming harvests, meet the farms behind them, and find fresh produce for your table.": "আসন্ন ফসল দেখুন, খামারগুলোর সঙ্গে পরিচিত হন এবং আপনার টেবিলের জন্য সতেজ পণ্য খুঁজুন।",
+  "Search and filter harvests": "ফসল খুঁজুন ও বাছাই করুন",
+  "Search by batch title or crop": "ব্যাচের নাম বা ফসল দিয়ে খুঁজুন",
+  "Search crops or harvests": "ফসল বা ব্যাচ খুঁজুন",
+  "All crop categories": "সব ফসলের ধরন",
+  "All districts": "সব জেলা",
+  "Sort harvest batches": "ফসলের ব্যাচ সাজান",
+  "Newest harvests": "নতুন ফসল",
+  "Price: Low to High": "দাম: কম থেকে বেশি",
+  "Price: High to Low": "দাম: বেশি থেকে কম",
+  "Harvest Date: Soonest": "ফসলের তারিখ: নিকটতম",
+  "Search": "খুঁজুন",
+  "Clear filters": "ফিল্টার মুছুন",
+  "No harvests match these filters": "এই ফিল্টারে কোনো ফসল পাওয়া যায়নি",
+  "No open harvests just yet": "এখনও কোনো ফসল খোলা হয়নি",
+  "Try another search or clear the filters to see all open harvests.": "অন্যভাবে খুঁজুন অথবা সব খোলা ফসল দেখতে ফিল্টার মুছুন।",
+  "Farmers are preparing for the next season. Please check back soon for fresh local harvests.": "কৃষকেরা পরবর্তী মৌসুমের প্রস্তুতি নিচ্ছেন। স্থানীয় সতেজ ফসলের জন্য পরে আবার দেখুন।",
+  "Return home": "হোমে ফিরুন",
+  "Showing {start}–{end} of {total} open harvests": "মোট {total}টি খোলা ফসলের মধ্যে {start}–{end} দেখানো হচ্ছে",
+  "Harvest batch pages": "ফসলের ব্যাচের পৃষ্ঠা",
+  "Page {page}": "পৃষ্ঠা {page}",
+  "Open profile menu": "প্রোফাইল মেনু খুলুন",
+  "Previous": "আগের",
+  "Next": "পরের",
+  "Sold Out": "বিক্রি শেষ",
+  "Sold out": "বিক্রি শেষ",
+  "Open": "খোলা",
+  "Demo": "ডেমো",
+  "Price / kg": "দাম / কেজি",
+  "Available": "মজুত",
+  "No reviews yet": "এখনও কোনো রিভিউ নেই",
+  "({count} reviews)": "({count}টি রিভিউ)",
+  "Farm: {farmName}": "খামার: {farmName}",
+  "Harvest {date}": "ফসল: {date}",
+  "View Details": "বিস্তারিত দেখুন",
+  "All harvests": "সব ফসল",
+  "Demo harvest": "ডেমো ফসল",
+  "Open for pre-order": "আগাম অর্ডারের জন্য খোলা",
+  "Price per kilogram": "প্রতি কেজির দাম",
+  "Harvest date": "ফসলের তারিখ",
+  "Harvest availability": "ফসলের মজুত",
+  "Harvest amount reserved": "সংরক্ষিত ফসলের পরিমাণ",
+  "{cropName} grown with care by {farmName}.": "{farmName}-এর যত্নে উৎপাদিত {cropName}।",
+  "{available} kg of {total} kg": "{total} কেজির মধ্যে {available} কেজি",
+  "{reserved} kg reserved so far": "এখন পর্যন্ত {reserved} কেজি সংরক্ষিত",
+  "Minimum order": "সর্বনিম্ন অর্ডার",
+  "Delivery charge": "ডেলিভারি চার্জ",
+  "Meet the grower": "কৃষকের সঙ্গে পরিচিত হোন",
+  "Farm and operator": "খামার ও পরিচালনাকারী",
+  "Farm": "খামার",
+  "District": "জেলা",
+  "Sample listing for demonstration.": "প্রদর্শনের জন্য নমুনা তালিকা।",
+  "Harvest details provided by the farm operator.": "ফসলের তথ্য খামার পরিচালনাকারী দিয়েছেন।",
+  "Gemini-powered buyer help": "জেমিনি-চালিত ক্রেতা সহায়তা",
+  "Ask about open harvests, quantities, districts, prices, or simple storage tips. Answers about availability use current KrishiHaat listings.": "খোলা ফসল, পরিমাণ, জেলা, দাম বা সংরক্ষণের সহজ উপায় জানতে চান। মজুতের উত্তর কৃষিহাটের বর্তমান তালিকা থেকে দেওয়া হয়।",
+  "Ask about this season's harvest": "এই মৌসুমের ফসল সম্পর্কে জানুন",
+  "A KrishiHaat buyer assistant": "কৃষিহাটের ক্রেতা সহায়ক",
+  "Checking your sign-in…": "আপনার সাইন-ইন যাচাই হচ্ছে…",
+  "Sign in as a buyer to chat": "চ্যাট করতে ক্রেতা হিসেবে সাইন-ইন করুন",
+  "The assistant uses current harvest listings to help with buyer questions.": "ক্রেতার প্রশ্নে সহায়তা করতে এই সহায়ক বর্তমান ফসলের তালিকা ব্যবহার করে।",
+  "Sign in": "সাইন-ইন",
+  "Hi! Tell me what you're looking for and I'll check the current open harvests for you.": "হ্যালো! আপনি কী খুঁজছেন বলুন, আমি বর্তমান খোলা ফসল দেখে জানাব।",
+  "AI suggestions are based on current listings. Confirm availability and details on the": "এআই পরামর্শ বর্তমান তালিকার ভিত্তিতে। মজুত ও বিস্তারিত নিশ্চিত করুন",
+  "harvest batches page": "ফসলের ব্যাচ পৃষ্ঠায়",
+  "Your farm's average rating": "আপনার খামারের গড় রেটিং",
+  "Log in to KrishiHaat": "কৃষিহাটে লগইন করুন",
+  "Welcome back": "আবার স্বাগতম",
+  "Sign in to manage your account and keep up with the harvest.": "অ্যাকাউন্ট পরিচালনা ও ফসলের খবর পেতে সাইন-ইন করুন।",
+  "Continue with Google": "গুগল দিয়ে চালিয়ে যান",
+  "or email": "অথবা ইমেইল",
+  "Password": "পাসওয়ার্ড",
+  "Enter your password": "আপনার পাসওয়ার্ড লিখুন",
+  "Log in": "লগইন",
+  "Or try a demo account": "ডেমো অ্যাকাউন্ট ব্যবহার করুন",
+  "Development only. Demo accounts are created on first use.": "শুধু ডেভেলপমেন্টে। প্রথমবার ব্যবহারে ডেমো অ্যাকাউন্ট তৈরি হবে।",
+  "New to KrishiHaat?": "কৃষিহাটে নতুন?",
+  "Create an account": "অ্যাকাউন্ট তৈরি করুন",
+  "Join the harvest": "ফসলের সঙ্গে যুক্ত হোন",
+  "Create your account": "আপনার অ্যাকাউন্ট তৈরি করুন",
+  "Connect with local harvests as a buyer, or grow your farmer group with KrishiHaat.": "ক্রেতা হিসেবে স্থানীয় ফসলের সঙ্গে যুক্ত হোন অথবা কৃষিহাটে আপনার কৃষক দলকে এগিয়ে নিন।",
+  "I'm joining as": "আমি যুক্ত হচ্ছি",
+  "User": "ব্যবহারকারী",
+  "Farmer group": "কৃষক দল",
+  "Full name": "পূর্ণ নাম",
+  "Your full name": "আপনার পূর্ণ নাম",
+  "Create a strong password": "শক্তিশালী পাসওয়ার্ড তৈরি করুন",
+  "At least 6 characters, with uppercase and lowercase letters.": "কমপক্ষে ৬ অক্ষর; বড় ও ছোট হাতের অক্ষর থাকতে হবে।",
+  "Phone number": "ফোন নম্বর",
+  "Select your district": "আপনার জেলা বেছে নিন",
+  "Farm / group name": "খামার / দলের নাম",
+  "Creating your account...": "অ্যাকাউন্ট তৈরি হচ্ছে...",
+  "Create account": "অ্যাকাউন্ট তৈরি করুন",
+  "Already have an account?": "আগে থেকেই অ্যাকাউন্ট আছে?",
+  "Back to KrishiHaat": "কৃষিহাটে ফিরে যান",
+  "Explore KrishiHaat": "কৃষিহাট ঘুরে দেখুন",
+  "Browse by crop": "ফসল অনুযায়ী দেখুন",
+  "Get in touch": "যোগাযোগ করুন",
+  "Questions about a harvest? We'd love to hear from you.": "ফসল সম্পর্কে প্রশ্ন আছে? আমাদের সঙ্গে যোগাযোগ করুন।",
+  "Fresh from the source": "সরাসরি উৎস থেকে সতেজ",
+  "A better harvest starts with a closer connection.": "আরও ভালো ফসলের শুরু আরও কাছের সংযোগে।",
+  "Meet the farmers behind your food and reserve what is coming into season.": "আপনার খাবারের পেছনের কৃষকদের সঙ্গে পরিচিত হোন এবং মৌসুমের ফসল সংরক্ষণ করুন।",
+  "Explore harvests": "ফসল দেখুন",
+  "Follow along": "আমাদের অনুসরণ করুন",
+  "Grown with care. Shared with trust.": "যত্নে উৎপাদিত, বিশ্বাসের সঙ্গে ভাগ করা।",
+  "I need 10 kg of mango around Dhaka.": "ঢাকার আশেপাশে ১০ কেজি আম চাই।",
+  "Which open harvests are available this month?": "এই মাসে কোন ফসলের ব্যাচ খোলা আছে?",
+  "How should I store fresh tomatoes?": "সতেজ টমেটো কীভাবে সংরক্ষণ করব?",
+  "Write a clear description for buyers.": "ক্রেতাদের জন্য একটি স্পষ্ট বিবরণ লিখুন।",
+  "Checking current harvests…": "বর্তমান ফসল দেখা হচ্ছে…",
+  "Ask the Harvest Assistant": "ফসল সহায়ককে জিজ্ঞাসা করুন",
+  "What are you looking for?": "আপনি কী খুঁজছেন?",
+  "Send question": "প্রশ্ন পাঠান",
+  "Farm rating {rating} out of 5 from {count} reviews": "{count}টি রিভিউ থেকে খামারের রেটিং ৫-এর মধ্যে {rating}",
+  "{rating} / 5 farm rating ({count} reviews)": "খামারের রেটিং {rating} / ৫ ({count}টি রিভিউ)",
+  "The farm has no reviews yet": "খামারের এখনও কোনো রিভিউ নেই",
+  "Search filters": "অনুসন্ধানের ফিল্টার",
+  "Filter by crop category": "ফসলের ধরন অনুযায়ী বাছুন",
+  "Filter by district": "জেলা অনুযায়ী বাছুন",
+  "View harvest details": "ফসলের বিস্তারিত দেখুন",
+  "No harvests": "কোনো ফসল নেই",
+  "Enter a valid email address.": "সঠিক ইমেইল ঠিকানা লিখুন।",
+  "Enter your password.": "আপনার পাসওয়ার্ড লিখুন।",
+  "Hide password": "পাসওয়ার্ড লুকান",
+  "Show password": "পাসওয়ার্ড দেখান",
+  "Demo buyer": "ডেমো ক্রেতা",
+  "Demo operator": "ডেমো পরিচালনাকারী",
+  "Demo operator 2": "ডেমো পরিচালনাকারী ২",
+  "Enter your full name.": "আপনার পূর্ণ নাম লিখুন।",
+  "Use at least 6 characters.": "কমপক্ষে ৬টি অক্ষর ব্যবহার করুন।",
+  "Add at least one uppercase letter.": "অন্তত একটি বড় হাতের অক্ষর দিন।",
+  "Add at least one lowercase letter.": "অন্তত একটি ছোট হাতের অক্ষর দিন।",
+  "Choose your district.": "আপনার জেলা বেছে নিন।",
+  "Enter your farm or group name.": "আপনার খামার বা দলের নাম লিখুন।",
+  "Buyer": "ক্রেতা",
+  "Select an active crop": "সক্রিয় ফসল বেছে নিন",
+  "Choose your district": "আপনার জেলা বেছে নিন",
+  "Email address": "ইমেইল ঠিকানা",
+  "Phone": "ফোন",
+  "Name": "নাম",
+  "Pre-order Now": "এখনই আগাম অর্ডার করুন",
+  "Quantity (kg)": "পরিমাণ (কেজি)",
+  "Total to pay": "মোট পরিশোধ",
+  "Continue to SSLCommerz": "SSLCommerz-এ চালিয়ে যান",
+  "Cancel": "বাতিল",
+  "Submit review": "রিভিউ জমা দিন",
+  "Rate this harvest": "এই ফসলের রেটিং দিন",
+  "Short review": "সংক্ষিপ্ত রিভিউ",
+  "Invoice PDF": "ইনভয়েস PDF",
+  "About KrishiHaat": "কৃষিহাট সম্পর্কে",
+  "Harvests are temporarily unavailable. Please try again soon.": "ফসলের তালিকা আপাতত পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।",
+  "Could not load harvests right now. Please try again soon.": "এখন ফসলের তালিকা লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
+  "Harvest data is currently unavailable.": "ফসলের তথ্য আপাতত পাওয়া যাচ্ছে না।",
+  "Harvest filters are temporarily unavailable.": "ফসলের ফিল্টার আপাতত পাওয়া যাচ্ছে না।",
+  "Could not load harvest filters right now.": "এখন ফসলের ফিল্টার লোড করা যায়নি।",
+  "Checking your account...": "আপনার অ্যাকাউন্ট যাচাই হচ্ছে...",
+  "We couldn't verify your account. Refresh the page and try again.": "আপনার অ্যাকাউন্ট যাচাই করা যায়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",
+  "Pre-orders are available to buyer accounts only.": "শুধু ক্রেতা অ্যাকাউন্ট থেকে আগাম অর্ডার করা যায়।",
+  "Buyer and delivery details": "ক্রেতা ও ডেলিভারির তথ্য",
+  "Delivery District": "ডেলিভারির জেলা",
+  "Delivery Address": "ডেলিভারির ঠিকানা",
+  "House, road, area, and any delivery instructions": "বাড়ি, সড়ক, এলাকা ও ডেলিভারি নির্দেশনা",
+  "Enter a whole number of kilograms.": "কেজির পূর্ণ সংখ্যা লিখুন।",
+  "The minimum order is {kg} kg.": "সর্বনিম্ন অর্ডার {kg} কেজি।",
+  "Only {kg} kg are available.": "মাত্র {kg} কেজি মজুত আছে।",
+  "{kg} kg available · minimum {minimum} kg": "{kg} কেজি মজুত · সর্বনিম্ন {minimum} কেজি",
+  "Harvest subtotal": "ফসলের উপমোট",
+  "Starting secure payment...": "নিরাপদ পেমেন্ট শুরু হচ্ছে...",
+  "Log in to pre-order": "আগাম অর্ডার করতে লগইন করুন",
+  "SSLCommerz": "SSLCommerz",
+  "Payment": "পেমেন্ট",
+  "Cucumber": "শসা",
+  "Mango": "আম",
+  "Tomato": "টমেটো",
+  "Potato": "আলু",
+  "Rice": "ধান",
+  "Banana": "কলা",
+  "Pineapple": "আনারস",
+  "Honey": "মধু",
+};
+
+type SitePreferences = {
+  language: SiteLanguage;
+  theme: SiteTheme;
+  setLanguage: (language: SiteLanguage) => void;
+  toggleLanguage: () => void;
+  toggleTheme: () => void;
+  t: (text: string) => string;
+};
+
+const SitePreferencesContext = createContext<SitePreferences | null>(null);
+
+function subscribeToPreferences(onChange: () => void) {
+  window.addEventListener("krishihaat-preferences-change", onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("krishihaat-preferences-change", onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function getStoredLanguage(): SiteLanguage {
+  return window.localStorage.getItem("krishihaat-language") === "bn" ? "bn" : "en";
+}
+
+function getStoredTheme(): SiteTheme {
+  return window.localStorage.getItem("krishihaat-theme") === "dark" ? "dark" : "light";
+}
+
+export function SitePreferencesProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(
+    subscribeToPreferences,
+    getStoredLanguage,
+    (): SiteLanguage => "en",
+  );
+  const theme = useSyncExternalStore(
+    subscribeToPreferences,
+    getStoredTheme,
+    (): SiteTheme => "light",
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.classList.toggle("lang-bn", language === "bn");
+  }, [language]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
+
+  const setLanguage = useCallback((next: SiteLanguage) => {
+    window.localStorage.setItem("krishihaat-language", next);
+    window.dispatchEvent(new Event("krishihaat-preferences-change"));
+  }, []);
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === "en" ? "bn" : "en");
+  }, [language, setLanguage]);
+
+  const toggleTheme = useCallback(() => {
+    const next = theme === "light" ? "dark" : "light";
+    window.localStorage.setItem("krishihaat-theme", next);
+    window.dispatchEvent(new Event("krishihaat-preferences-change"));
+  }, [theme]);
+
+  const value = useMemo<SitePreferences>(
+    () => ({
+      language,
+      theme,
+      setLanguage,
+      toggleLanguage,
+      toggleTheme,
+      t: (text) => language === "bn" ? translations[text] ?? text : text,
+    }),
+    [language, setLanguage, theme, toggleLanguage, toggleTheme],
+  );
+
+  return (
+    <SitePreferencesContext.Provider value={value}>
+      {children}
+    </SitePreferencesContext.Provider>
+  );
+}
+
+export function useSitePreferences() {
+  const value = useContext(SitePreferencesContext);
+  if (!value) {
+    throw new Error("useSitePreferences must be used within SitePreferencesProvider.");
+  }
+  return value;
+}

@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { refreshAuthToken } from "@/lib/auth-token";
 import { getSafeReturnTo, getUserDashboardPath } from "@/lib/auth-redirect";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 
 const fieldClassName =
   "h-12 w-full rounded-xl border border-stone-200 bg-white px-3.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 hover:border-stone-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
@@ -72,6 +73,7 @@ const demoAccounts: DemoAccount[] =
     : [];
 
 export function LoginForm() {
+  const { t } = useSitePreferences();
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") ?? undefined;
@@ -234,15 +236,15 @@ export function LoginForm() {
           </span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime-200">
-              Welcome back
+              {t("Welcome back")}
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
-              Log in to KrishiHaat
+              {t("Log in to KrishiHaat")}
             </h1>
           </div>
         </div>
         <p className="relative mt-4 max-w-md text-sm leading-6 text-emerald-50/75">
-          Sign in to manage your account and keep up with the harvest.
+          {t("Sign in to manage your account and keep up with the harvest.")}
         </p>
       </div>
 
@@ -258,19 +260,19 @@ export function LoginForm() {
           ) : (
             <span aria-hidden="true" className="font-bold text-blue-600">G</span>
           )}
-          Continue with Google
+          {t("Continue with Google")}
         </button>
 
         <div className="flex items-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-stone-200" />
-          <span className="text-xs font-medium uppercase tracking-wide text-stone-400">or email</span>
+          <span className="text-xs font-medium uppercase tracking-wide text-stone-400">{t("or email")}</span>
           <span className="h-px flex-1 bg-stone-200" />
         </div>
 
         <form className="space-y-4" noValidate onSubmit={handleEmailSubmit}>
           <div>
             <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-stone-800">
-              Email address
+              {t("Email address")}
             </label>
             <input
               id="login-email"
@@ -297,7 +299,7 @@ export function LoginForm() {
 
           <div>
             <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-stone-800">
-              Password
+              {t("Password")}
             </label>
             <div className="relative">
               <input
@@ -314,12 +316,12 @@ export function LoginForm() {
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={errors.password ? "login-password-error" : undefined}
                 className={`${fieldClassName} pr-12 ${passwordErrorClass}`}
-                placeholder="Enter your password"
+                placeholder={t("Enter your password")}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={t(showPassword ? "Hide password" : "Show password")}
                 className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-stone-500 transition hover:text-emerald-800"
               >
                 {showPassword ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
@@ -341,7 +343,7 @@ export function LoginForm() {
               <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
             ) : (
               <>
-                Log in
+                {t("Log in")}
                 <ArrowRight
                   aria-hidden="true"
                   size={16}
@@ -355,7 +357,7 @@ export function LoginForm() {
         {demoAccounts.length > 0 && (
           <div className="space-y-3 border-t border-stone-100 pt-5">
             <p className="text-center text-xs font-semibold uppercase tracking-wide text-stone-500">
-              Or try a demo account
+              {t("Or try a demo account")}
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {demoAccounts.map((account) => {
@@ -377,21 +379,21 @@ export function LoginForm() {
                     ) : (
                       <Icon aria-hidden="true" size={17} />
                     )}
-                    {account.label}
+                    {t(account.label)}
                   </button>
                 );
               })}
             </div>
             <p className="text-center text-xs text-stone-500">
-              Development only. Demo accounts are created on first use.
+              {t("Development only. Demo accounts are created on first use.")}
             </p>
           </div>
         )}
 
         <p className="text-center text-sm text-stone-600">
-          New to KrishiHaat?{" "}
+          {t("New to KrishiHaat?")}{" "}
           <Link href="/register" className="font-semibold text-emerald-800 hover:text-emerald-950">
-            Create an account
+            {t("Create an account")}
           </Link>
         </p>
       </div>

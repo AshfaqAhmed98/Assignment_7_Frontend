@@ -6,6 +6,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authenticatedFetch } from "@/lib/auth-token";
 import { authClient } from "@/lib/auth-client";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 
 type PreOrderBatch = {
   id: string;
@@ -46,8 +47,8 @@ function readProfileString(user: unknown, key: string): string {
   return user[key].trim();
 }
 
-function formatTaka(amount: number): string {
-  return `৳${amount.toLocaleString("en-BD", {
+function formatTaka(amount: number, language: "en" | "bn"): string {
+  return `৳${amount.toLocaleString(language === "bn" ? "bn-BD" : "en-BD", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -65,6 +66,7 @@ function isCreateOrderResponse(value: unknown): value is {
 }
 
 export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
+  const { language, t } = useSitePreferences();
   const [profile, setProfile] = useState<BuyerProfile | null>(null);
   const [authState, setAuthState] = useState<"loading" | "guest" | "ready" | "error">("loading");
   const [isExpanded, setIsExpanded] = useState(false);
@@ -133,15 +135,15 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
 
   function validateQuantity(): boolean {
     if (!isWholeQuantity) {
-      setQuantityError("Enter a whole number of kilograms.");
+      setQuantityError(t("Enter a whole number of kilograms."));
       return false;
     }
     if (quantity < batch.minimumOrderKg) {
-      setQuantityError(`The minimum order is ${batch.minimumOrderKg} kg.`);
+      setQuantityError(t("The minimum order is {kg} kg.").replace("{kg}", String(batch.minimumOrderKg)));
       return false;
     }
     if (quantity > batch.availableKg) {
-      setQuantityError(`Only ${batch.availableKg} kg are available.`);
+      setQuantityError(t("Only {kg} kg are available.").replace("{kg}", String(batch.availableKg)));
       return false;
     }
     setQuantityError("");
@@ -209,7 +211,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         disabled
         className="mt-6 inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center rounded-xl bg-stone-200 px-5 text-sm font-bold text-stone-500"
       >
-        Sold Out
+        {t("Sold Out")}
       </button>
     );
   }
@@ -218,7 +220,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
     return (
       <div className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-50 text-sm font-semibold text-emerald-800">
         <LoaderCircle aria-hidden="true" size={17} className="animate-spin" />
-        Checking your account...
+        {t("Checking your account...")}
       </div>
     );
   }
@@ -226,7 +228,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
   if (authState === "error") {
     return (
       <p className="mt-6 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-        We couldn&apos;t verify your account. Refresh the page and try again.
+        {t("We couldn't verify your account. Refresh the page and try again.")}
       </p>
     );
   }
@@ -237,7 +239,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         href={`/login?callbackUrl=${encodeURIComponent(`/batches/${batch.id}`)}`}
         className="kh-button-primary mt-6 w-full"
       >
-        Log in to pre-order <ArrowRight aria-hidden="true" size={17} />
+        {t("Log in to pre-order")} <ArrowRight aria-hidden="true" size={17} />
       </Link>
     );
   }
@@ -245,7 +247,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
   if (profile?.role !== "user") {
     return (
       <p className="mt-6 rounded-xl bg-stone-50 p-4 text-sm leading-6 text-stone-600">
-        Pre-orders are available to buyer accounts only.
+        {t("Pre-orders are available to buyer accounts only.")}
       </p>
     );
   }
@@ -258,7 +260,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         className="kh-button-primary mt-6 w-full"
       >
         <ShoppingBasket aria-hidden="true" size={18} />
-        Pre-order Now
+        {t("Pre-order Now")}
       </button>
     );
   }
@@ -267,13 +269,13 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
     <form className="mt-6 space-y-4 border-t border-stone-100 pt-6" onSubmit={handleSubmit}>
       <div className="flex items-center gap-2 text-sm font-bold text-emerald-950">
         <LockKeyhole aria-hidden="true" size={16} className="text-emerald-700" />
-        Buyer and delivery details
+        {t("Buyer and delivery details")}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="order-buyer-name" className="mb-1.5 block text-sm font-medium text-stone-800">
-            Name
+            {t("Name")}
           </label>
           <input
             id="order-buyer-name"
@@ -284,7 +286,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         </div>
         <div>
           <label htmlFor="order-buyer-email" className="mb-1.5 block text-sm font-medium text-stone-800">
-            Email
+            {t("Email address")}
           </label>
           <input
             id="order-buyer-email"
@@ -298,7 +300,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
 
       <div>
         <label htmlFor="order-phone" className="mb-1.5 block text-sm font-medium text-stone-800">
-          Phone
+          {t("Phone")}
         </label>
         <input
           id="order-phone"
@@ -316,7 +318,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
 
       <div>
         <label htmlFor="order-district" className="mb-1.5 block text-sm font-medium text-stone-800">
-          Delivery District
+          {t("Delivery District")}
         </label>
         <input
           id="order-district"
@@ -332,7 +334,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
 
       <div>
         <label htmlFor="order-address" className="mb-1.5 block text-sm font-medium text-stone-800">
-          Delivery Address
+          {t("Delivery Address")}
         </label>
         <textarea
           id="order-address"
@@ -344,13 +346,13 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
           value={fields.deliveryAddress}
           onChange={(event) => updateField("deliveryAddress", event.target.value)}
           className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 hover:border-stone-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
-          placeholder="House, road, area, and any delivery instructions"
+          placeholder={t("House, road, area, and any delivery instructions")}
         />
       </div>
 
       <div>
         <label htmlFor="order-quantity" className="mb-1.5 block text-sm font-medium text-stone-800">
-          Quantity (kg)
+          {t("Quantity (kg)")}
         </label>
         <input
           id="order-quantity"
@@ -372,7 +374,9 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
           </p>
         ) : (
           <p id="order-quantity-help" className="mt-1.5 text-xs text-stone-500">
-            {batch.availableKg} kg available · minimum {batch.minimumOrderKg} kg
+            {t("{kg} kg available · minimum {minimum} kg")
+              .replace("{kg}", String(batch.availableKg))
+              .replace("{minimum}", String(batch.minimumOrderKg))}
           </p>
         )}
       </div>
@@ -384,18 +388,18 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         <div className="flex justify-between gap-3 text-stone-600">
           <span>
             {hasPreviewQuantity
-              ? `${fields.quantityKg} kg × ${formatTaka(batch.pricePerKg)}`
-              : "Harvest subtotal"}
+              ? `${fields.quantityKg} kg × ${formatTaka(batch.pricePerKg, language)}`
+              : t("Harvest subtotal")}
           </span>
-          <span>{formatTaka(subtotal)}</span>
+          <span>{formatTaka(subtotal, language)}</span>
         </div>
         <div className="flex justify-between gap-3 text-stone-600">
-          <span>Delivery charge</span>
-          <span>{formatTaka(batch.deliveryCharge)}</span>
+          <span>{t("Delivery charge")}</span>
+          <span>{formatTaka(batch.deliveryCharge, language)}</span>
         </div>
         <div className="flex justify-between gap-3 border-t border-stone-200 pt-2 font-extrabold text-emerald-950">
-          <span>Total to pay</span>
-          <span>{formatTaka(total)}</span>
+          <span>{t("Total to pay")}</span>
+          <span>{formatTaka(total, language)}</span>
         </div>
       </section>
 
@@ -407,11 +411,11 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         {isSubmitting ? (
           <>
             <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
-            Starting secure payment...
+            {t("Starting secure payment...")}
           </>
         ) : (
           <>
-            Continue to SSLCommerz <ArrowRight aria-hidden="true" size={17} />
+            {t("Continue to SSLCommerz")} <ArrowRight aria-hidden="true" size={17} />
           </>
         )}
       </button>

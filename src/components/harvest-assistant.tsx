@@ -6,6 +6,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { authenticatedFetch } from "@/lib/auth-token";
 import { authClient } from "@/lib/auth-client";
+import { useSitePreferences } from "@/components/site-preferences-provider";
 
 type Message = {
   role: "user" | "assistant";
@@ -35,6 +36,7 @@ function getAnswer(payload: unknown): string | null {
 }
 
 export function HarvestAssistant() {
+  const { t } = useSitePreferences();
   const { data: session, isPending } = authClient.useSession();
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
@@ -99,14 +101,13 @@ export function HarvestAssistant() {
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-emerald-900 shadow-sm">
             <Sparkles aria-hidden="true" size={15} />
-            Gemini-powered buyer help
+            {t("Gemini-powered buyer help")}
           </span>
           <h1 className="kh-page-heading mt-5">
-            Harvest Assistant
+            {t("Harvest Assistant")}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">
-            Ask about open harvests, quantities, districts, prices, or simple storage tips. Answers
-            about availability use current KrishiHaat listings.
+            {t("Ask about open harvests, quantities, districts, prices, or simple storage tips. Answers about availability use current KrishiHaat listings.")}
           </p>
         </header>
 
@@ -119,8 +120,8 @@ export function HarvestAssistant() {
               <Bot aria-hidden="true" size={23} />
             </span>
             <div>
-              <h2 className="font-bold text-emerald-950">Ask about this season&apos;s harvest</h2>
-              <p className="text-xs text-stone-500">A KrishiHaat buyer assistant</p>
+              <h2 className="font-bold text-emerald-950">{t("Ask about this season's harvest")}</h2>
+              <p className="text-xs text-stone-500">{t("A KrishiHaat buyer assistant")}</p>
             </div>
           </div>
 
@@ -128,19 +129,19 @@ export function HarvestAssistant() {
             {isPending ? (
               <div className="flex items-center justify-center gap-2 py-16 text-sm text-stone-600">
                 <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
-                Checking your sign-in…
+                {t("Checking your sign-in…")}
               </div>
             ) : !session ? (
               <div className="mx-auto max-w-md py-12 text-center">
-                <h3 className="text-lg font-bold text-emerald-950">Sign in as a buyer to chat</h3>
+                <h3 className="text-lg font-bold text-emerald-950">{t("Sign in as a buyer to chat")}</h3>
                 <p className="mt-2 text-sm leading-6 text-stone-600">
-                  The assistant uses current harvest listings to help with buyer questions.
+                  {t("The assistant uses current harvest listings to help with buyer questions.")}
                 </p>
                 <Link
                   href="/login?callbackUrl=%2Fassistant"
                   className="kh-button-primary mt-5"
                 >
-                  Sign in
+                  {t("Sign in")}
                   <ArrowRight aria-hidden="true" size={16} />
                 </Link>
               </div>
@@ -149,8 +150,7 @@ export function HarvestAssistant() {
                 {messages.length === 0 ? (
                   <div className="max-w-2xl">
                     <div className="rounded-2xl rounded-tl-md bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-950">
-                      Hi! Tell me what you&apos;re looking for and I&apos;ll check the current open
-                      harvests for you.
+                      {t("Hi! Tell me what you're looking for and I'll check the current open harvests for you.")}
                     </div>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {suggestedQuestions.map((suggestion) => (
@@ -160,7 +160,7 @@ export function HarvestAssistant() {
                           onClick={() => setQuestion(suggestion)}
                           className="rounded-full border border-emerald-900/15 bg-white px-3 py-2 text-left text-xs font-medium text-emerald-900 transition hover:border-emerald-700 hover:bg-emerald-50"
                         >
-                          {suggestion}
+                          {t(suggestion)}
                         </button>
                       ))}
                     </div>
@@ -187,7 +187,7 @@ export function HarvestAssistant() {
                 {isSending && (
                   <div className="flex items-center gap-2 text-sm text-stone-500" role="status">
                     <LoaderCircle aria-hidden="true" size={17} className="animate-spin" />
-                    Checking current harvests…
+                    {t("Checking current harvests…")}
                   </div>
                 )}
               </>
@@ -206,7 +206,7 @@ export function HarvestAssistant() {
           {session && !isPending && (
             <form onSubmit={handleSubmit} className="border-t border-stone-100 bg-[#fffdf8] p-4 sm:p-5">
               <label htmlFor="assistant-question" className="sr-only">
-                Ask the Harvest Assistant
+                {t("Ask the Harvest Assistant")}
               </label>
               <div className="flex items-end gap-3">
                 <textarea
@@ -215,7 +215,7 @@ export function HarvestAssistant() {
                   onChange={(event) => setQuestion(event.target.value)}
                   maxLength={500}
                   rows={2}
-                  placeholder="What are you looking for?"
+                  placeholder={t("What are you looking for?")}
                   className="min-h-12 flex-1 resize-y rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm leading-6 text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-700/15"
                   disabled={isSending}
                 />
@@ -223,7 +223,7 @@ export function HarvestAssistant() {
                   type="submit"
                   disabled={isSending || question.trim().length < 1}
                   className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-800 text-white shadow-sm transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:bg-stone-300"
-                  aria-label="Send question"
+                  aria-label={t("Send question")}
                 >
                   {isSending ? (
                     <LoaderCircle aria-hidden="true" size={19} className="animate-spin" />
@@ -238,9 +238,9 @@ export function HarvestAssistant() {
         </section>
 
         <p className="mt-5 text-center text-xs leading-5 text-stone-500">
-          AI suggestions are based on current listings. Confirm availability and details on the{" "}
+          {t("AI suggestions are based on current listings. Confirm availability and details on the")}{" "}
           <Link href="/batches" className="font-semibold text-emerald-800 underline underline-offset-2">
-            harvest batches page
+            {t("harvest batches page")}
           </Link>
           .
         </p>
