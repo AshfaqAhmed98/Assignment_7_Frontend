@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Footer } from "@/components/footer";
+import { PageTransition } from "@/components/page-transition";
 import { PublicFooter, PublicHeader } from "@/components/public-chrome";
 import { SitePreferencesProvider } from "@/components/site-preferences-provider";
 import { Toaster } from "sonner";
@@ -38,7 +39,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             <PublicHeader />
           </Suspense>
-          {children}
+          <Suspense
+            fallback={
+              <main
+                role="status"
+                aria-label="Loading page"
+                className="min-h-[65vh] flex-1 animate-pulse bg-[#fbfaf5]"
+              />
+            }
+          >
+            <PageTransition>{children}</PageTransition>
+          </Suspense>
           <Suspense fallback={null}>
             <PublicFooter>
               <Footer />
