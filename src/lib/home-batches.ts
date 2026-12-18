@@ -23,6 +23,17 @@ export type HarvestBatchDetails = OpenHarvestBatch & {
 
 type BatchResponse = {
   batches: OpenHarvestBatch[];
+  total?: number;
+  page?: number;
+  totalPages?: number;
+};
+
+export type PaginatedOpenBatches = {
+  batches: OpenHarvestBatch[];
+  total: number;
+  page: number;
+  totalPages: number;
+  error?: string;
 };
 
 export type BatchFilterOptions = {
@@ -36,6 +47,9 @@ function getBackendOrigin(): string {
 
 async function getBatches(path: string): Promise<{
   batches: OpenHarvestBatch[];
+  total?: number;
+  page?: number;
+  totalPages?: number;
   error?: string;
 }> {
   try {
@@ -54,7 +68,12 @@ async function getBatches(path: string): Promise<{
       return { batches: [], error: "Harvest data is currently unavailable." };
     }
 
-    return { batches: result.batches };
+    return {
+      batches: result.batches,
+      total: result.total,
+      page: result.page,
+      totalPages: result.totalPages,
+    };
   } catch (error: unknown) {
     console.error("Loading batches failed:", error);
     return { batches: [], error: "Could not load harvests right now. Please try again soon." };
@@ -69,9 +88,37 @@ export function getOpenBatches() {
   return getBatches("");
 }
 
-export function getFilteredOpenBatches(searchParams: URLSearchParams) {
+export async function getFilteredOpenBatches(
+  searchParams: URLSearchParams,
+): Promise<PaginatedOpenBatches> {
   const query = searchParams.toString();
-  return getBatches(query ? `?${query}` : "");
+  const result = await getBatches(query ? `?${query}` : "");
+  if (result.error) {
+    return { batches: [], total: 0, page: 1, totalPages: 0, error: result.error };
+  }
+  if (
+    typeof result.total !== "number" ||
+    !Number.isInteger(result.total) ||
+    typeof result.page !== "number" ||
+    !Number.isInteger(result.page) ||
+    typeof result.totalPages !== "number" ||
+    !Number.isInteger(result.totalPages)
+  ) {
+    console.error("Loading paginated batches returned an invalid response.");
+    return {
+      batches: [],
+      total: 0,
+      page: 1,
+      totalPages: 0,
+      error: "Harvest data is currently unavailable.",
+    };
+  }
+  return {
+    batches: result.batches,
+    total: result.total,
+    page: result.page,
+    totalPages: result.totalPages,
+  };
 }
 
 export async function getBatchFilterOptions(): Promise<{

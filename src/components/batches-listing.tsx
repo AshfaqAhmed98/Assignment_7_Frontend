@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Search, Sprout, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Search, Sprout, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -19,7 +19,22 @@ type BatchesListingProps = {
     district: string;
     sort: string;
   };
+  total: number;
+  page: number;
+  totalPages: number;
 };
+
+function getVisiblePages(page: number, totalPages: number): Array<number | "ellipsis"> {
+  const pages = [...new Set([1, page - 1, page, page + 1, totalPages])]
+    .filter((value) => value >= 1 && value <= totalPages)
+    .sort((left, right) => left - right);
+  const items: Array<number | "ellipsis"> = [];
+  for (const [index, value] of pages.entries()) {
+    if (index > 0 && value - pages[index - 1] > 1) items.push("ellipsis");
+    items.push(value);
+  }
+  return items;
+}
 
 export function BatchesListing({
   batches,
@@ -27,6 +42,9 @@ export function BatchesListing({
   filterOptions,
   filterError,
   selectedFilters,
+  total,
+  page,
+  totalPages,
 }: BatchesListingProps) {
   const reduceMotion = useReducedMotion();
   const router = useRouter();
@@ -34,6 +52,9 @@ export function BatchesListing({
 
   function navigateWithFilters(updates: Record<string, string>) {
     const params = new URLSearchParams(searchParams.toString());
+    if (Object.keys(updates).some((key) => key !== "page")) {
+      params.set("page", "1");
+    }
     for (const [key, value] of Object.entries(updates)) {
       if (value) params.set(key, value);
       else params.delete(key);
@@ -168,16 +189,21 @@ export function BatchesListing({
               <Sprout aria-hidden="true" size={28} />
             </span>
             <h2 className="mt-5 text-xl font-extrabold text-emerald-950">
-              No open harvests just yet
+            {selectedFilters.search || selectedFilters.category || selectedFilters.district
+              ? "No harvests match these filters"
+              : "No open harvests just yet"}
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-600">
-              Farmers are preparing for the next season. Please check back soon for fresh local
-              harvests.
+            {selectedFilters.search || selectedFilters.category || selectedFilters.district
+              ? "Try another search or clear the filters to see all open harvests."
+              : "Farmers are preparing for the next season. Please check back soon for fresh local harvests."}
             </p>
-            <Link
-              href="/"
-              className="group kh-button-primary mt-6"
-            >
+            {selectedFilters.search || selectedFilters.category || selectedFilters.district ? (
+            <Link href="/batches" className="kh-button-primary mt-6">
+              Clear filters <X aria-hidden="true" size={15} />
+            </Link>
+            ) : (
+            <Link href="/" className="group kh-button-primary mt-6">
               Return home
               <ArrowRight
                 aria-hidden="true"
@@ -185,17 +211,63 @@ export function BatchesListing({
                 className="transition-transform group-hover:translate-x-0.5"
               />
             </Link>
+            )}
           </div>
         ) : (
           <>
             <p className="mt-8 text-sm font-semibold text-stone-600" aria-live="polite">
-              {batches.length} {batches.length === 1 ? "open harvest" : "open harvests"}
+            Showing {(page - 1) * 9 + 1}–{Math.min(page * 9, total)} of {total} open harvests
             </p>
             <div className="mt-4 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {batches.map((batch, index) => (
                 <HarvestBatchCard key={batch.id} batch={batch} index={index} />
               ))}
             </div>
+            {totalPages > 1 && (
+            <nav
+              aria-label="Harvest batch pages"
+              className="mt-9 flex flex-wrap items-center justify-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => navigateWithFilters({ page: String(page - 1) })}
+                disabled={page <= 1}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-sm font-semibold text-stone-700 transition hover:border-emerald-300 hover:text-emerald-900 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <ArrowLeft aria-hidden="true" size={15} /> Previous
+              </button>
+              {getVisiblePages(page, totalPages).map((item, index) =>
+                item === "ellipsis" ? (
+                  <span key={`ellipsis-${index}`} aria-hidden="true" className="px-1 text-stone-400">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => navigateWithFilters({ page: String(item) })}
+                    aria-label={`Go to page ${item}`}
+                    aria-current={page === item ? "page" : undefined}
+                    className={`flex size-10 items-center justify-center rounded-xl border text-sm font-bold transition ${
+                      page === item
+                        ? "border-emerald-800 bg-emerald-800 text-white"
+                        : "border-stone-200 bg-white text-stone-700 hover:border-emerald-300 hover:text-emerald-900"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ),
+              )}
+              <button
+                type="button"
+                onClick={() => navigateWithFilters({ page: String(page + 1) })}
+                disabled={page >= totalPages}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-sm font-semibold text-stone-700 transition hover:border-emerald-300 hover:text-emerald-900 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                Next <ArrowRight aria-hidden="true" size={15} />
+              </button>
+            </nav>
+            )}
           </>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BatchesListing } from "@/components/batches-listing";
 import {
@@ -11,6 +12,7 @@ type BatchesSearchParams = {
   category?: string | string[];
   district?: string | string[];
   sort?: string | string[];
+  page?: string | string[];
 };
 
 function firstValue(value: string | string[] | undefined): string | undefined {
@@ -29,17 +31,27 @@ async function BatchesContent({
   const category = firstValue(params.category);
   const district = firstValue(params.district);
   const sort = firstValue(params.sort);
+  const requestedPage = firstValue(params.page);
   if (search) query.set("search", search);
   if (category) query.set("category", category);
   if (district) query.set("district", district);
   if (sort === "price-asc" || sort === "price-desc" || sort === "harvest-date-asc") {
     query.set("sort", sort);
   }
+  if (requestedPage && /^[1-9]\d*$/.test(requestedPage)) {
+    query.set("page", requestedPage);
+  }
+  query.set("limit", "9");
 
   const [batchResult, filterResult] = await Promise.all([
     getFilteredOpenBatches(query),
     getBatchFilterOptions(),
   ]);
+  const pageParam = query.get("page");
+  if (pageParam && Number(pageParam) !== batchResult.page && !batchResult.error) {
+    query.set("page", String(batchResult.page));
+    redirect(`/batches?${query.toString()}`);
+  }
   const selectedFilters = {
     search: search ?? "",
     category: category ?? "",
@@ -53,6 +65,9 @@ async function BatchesContent({
       filterOptions={filterResult.filters}
       filterError={filterResult.error}
       selectedFilters={selectedFilters}
+      total={batchResult.total}
+      page={batchResult.page}
+      totalPages={batchResult.totalPages}
     />
   );
 }

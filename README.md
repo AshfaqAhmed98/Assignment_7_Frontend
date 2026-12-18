@@ -15,7 +15,7 @@ Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_URL` to the backend
 
 The homepage loads its latest in-stock open harvest cards from the backend's `GET /api/batches/featured` endpoint and uses Framer Motion for hero, card, and section reveals. It also includes the four-step ordering guide and farmer-benefit section. Public route transitions use the shared `src/app/loading.tsx` skeleton, with a separate dashboard skeleton at `src/app/dashboard/loading.tsx`.
 
-The `/batches` page lists every open batch from `GET /api/batches`, including sold-out batches with a disabled action. Search, category and district filters, and sorting are stored in the URL and applied by the backend; the page loads category and district choices from `GET /api/batches/filters`. The homepage uses the featured endpoint for up to six in-stock open batches.
+The `/batches` page lists open batches from `GET /api/batches` nine at a time, including sold-out batches with a disabled action. Search, category and district filters, sorting, and page number are stored in the URL and applied by the backend; changing a filter or sort returns to page one. The page loads category and district choices from `GET /api/batches/filters`. The homepage uses the featured endpoint for up to six in-stock open batches.
 
 The `/assistant` page is linked from the public navbar and gives signed-in buyers a Gemini-powered Harvest Assistant. The backend supplies current open batch data and keeps `GEMINI_API_KEY` server-side; configure it in `Backend/.env` to enable responses.
 
