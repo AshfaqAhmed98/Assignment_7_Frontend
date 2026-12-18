@@ -9,6 +9,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = prefersReducedMotion === true;
 
+  if (pathname.startsWith("/dashboard")) {
+    return <>{children}</>;
+  }
+
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
