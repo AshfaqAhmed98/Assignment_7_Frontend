@@ -13,9 +13,11 @@ import {
   Truck,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { HarvestBatchCard } from "@/components/harvest-batch-card";
 import { useSitePreferences } from "@/components/site-preferences-provider";
+import type { ActiveCrop } from "@/lib/crops";
 import type { OpenHarvestBatch } from "@/lib/home-batches";
 
 const highlights = [
@@ -68,9 +70,11 @@ const farmerBenefits = [
 type HomePageProps = {
   batches: OpenHarvestBatch[];
   batchesError?: string;
+  crops: ActiveCrop[];
+  cropsError?: string;
 };
 
-export function HomePage({ batches, batchesError }: HomePageProps) {
+export function HomePage({ batches, batchesError, crops, cropsError }: HomePageProps) {
   const { t } = useSitePreferences();
   const reduceMotion = useReducedMotion();
   const riseIn = {
@@ -263,6 +267,108 @@ export function HomePage({ batches, batchesError }: HomePageProps) {
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="seasonal-crops-title"
+        className="bg-[#f4f5e9] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={sectionViewport}
+            variants={riseIn}
+            transition={{ duration: reduceMotion ? 0 : 0.55 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
+              {t("Grown across Bangladesh")}
+            </p>
+            <h2 id="seasonal-crops-title" className="kh-section-heading mt-3">
+              {t("Crops in season")}
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-stone-600 sm:text-base">
+              {t("Explore the crops local growers bring to KrishiHaat.")}
+            </p>
+          </motion.div>
+
+          {cropsError ? (
+            <div
+              role="status"
+              className="mt-9 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-6 text-sm text-amber-950"
+            >
+              {t(cropsError)}
+            </div>
+          ) : crops.length === 0 ? (
+            <div className="mt-9 rounded-2xl border border-dashed border-emerald-900/20 bg-white px-5 py-12 text-center">
+              <Sprout aria-hidden="true" size={30} className="mx-auto text-emerald-700" />
+              <h3 className="mt-3 text-lg font-bold text-emerald-950">
+                {t("Crops are being added")}
+              </h3>
+              <p className="mt-2 text-sm text-stone-600">
+                {t("Please check back soon to explore local produce.")}
+              </p>
+            </div>
+          ) : (
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={sectionViewport}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: reduceMotion ? 0 : 0.07 },
+                },
+              }}
+              className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {crops.map((crop) => (
+                <motion.article
+                  key={crop.id}
+                  variants={riseIn}
+                  transition={{ duration: reduceMotion ? 0 : 0.4, ease: "easeOut" }}
+                  whileHover={reduceMotion ? undefined : { y: -4 }}
+                  className="overflow-hidden rounded-[22px] border border-emerald-950/10 bg-white shadow-[0_12px_34px_-28px_rgba(20,68,43,0.5)]"
+                >
+                  <Link
+                    href={`/batches?search=${encodeURIComponent(crop.name)}`}
+                    className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-emerald-700"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-emerald-50">
+                      <Image
+                        src={crop.imageUrl}
+                        alt={t(crop.name)}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-emerald-900 shadow-sm">
+                        {t(crop.category)}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 items-center justify-between gap-3 p-4">
+                      <div className="min-w-0">
+                        <h3 className="truncate font-extrabold text-emerald-950">
+                          {t(crop.name)}
+                        </h3>
+                        <p className="mt-1 truncate text-sm text-stone-600">
+                          {t("Season: {season}").replace("{season}", t(crop.season))}
+                        </p>
+                      </div>
+                      <ArrowRight
+                        aria-hidden="true"
+                        size={18}
+                        className="shrink-0 text-emerald-700 transition-transform group-hover:translate-x-1"
+                      />
+                    </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </motion.div>
+          )}
         </div>
       </section>
 

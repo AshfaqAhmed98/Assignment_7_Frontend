@@ -2,11 +2,22 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { HomePage } from "@/components/home-page";
 import { getLatestOpenBatches } from "@/lib/home-batches";
+import { getActiveCrops } from "@/lib/crops";
 
 async function HomeContent() {
   await connection();
-  const { batches, error } = await getLatestOpenBatches();
-  return <HomePage batches={batches} batchesError={error} />;
+  const [batchResult, cropResult] = await Promise.all([
+    getLatestOpenBatches(),
+    getActiveCrops(),
+  ]);
+  return (
+    <HomePage
+      batches={batchResult.batches}
+      batchesError={batchResult.error}
+      crops={cropResult.crops}
+      cropsError={cropResult.error}
+    />
+  );
 }
 
 function HomeFallback() {
