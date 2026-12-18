@@ -1,18 +1,52 @@
 "use client";
 
-import { ArrowRight, Sprout } from "lucide-react";
+import { ArrowRight, Search, Sprout, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { FormEvent } from "react";
 import { HarvestBatchCard } from "@/components/harvest-batch-card";
-import type { OpenHarvestBatch } from "@/lib/home-batches";
+import type { BatchFilterOptions, OpenHarvestBatch } from "@/lib/home-batches";
 
 type BatchesListingProps = {
   batches: OpenHarvestBatch[];
   error?: string;
+  filterOptions: BatchFilterOptions;
+  filterError?: string;
+  selectedFilters: {
+    search: string;
+    category: string;
+    district: string;
+    sort: string;
+  };
 };
 
-export function BatchesListing({ batches, error }: BatchesListingProps) {
+export function BatchesListing({
+  batches,
+  error,
+  filterOptions,
+  filterError,
+  selectedFilters,
+}: BatchesListingProps) {
   const reduceMotion = useReducedMotion();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  function navigateWithFilters(updates: Record<string, string>) {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(updates)) {
+      if (value) params.set(key, value);
+      else params.delete(key);
+    }
+    const query = params.toString();
+    router.push(query ? `/batches?${query}` : "/batches", { scroll: false });
+  }
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    navigateWithFilters({ search: String(formData.get("search") ?? "").trim() });
+  }
 
   return (
     <main className="min-h-[65vh] flex-1 bg-[#fbfaf5] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
@@ -35,6 +69,91 @@ export function BatchesListing({ batches, error }: BatchesListingProps) {
             table.
           </p>
         </motion.header>
+
+        <section
+          aria-label="Search and filter harvests"
+          className="mx-auto mt-10 max-w-5xl rounded-3xl border border-emerald-950/10 bg-white p-4 shadow-sm sm:p-5"
+        >
+          <form onSubmit={submitSearch} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))_auto]">
+            <label className="relative block">
+              <span className="sr-only">Search by batch title or crop</span>
+              <Search
+                aria-hidden="true"
+                size={18}
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"
+              />
+              <input
+                key={selectedFilters.search}
+                name="search"
+                type="search"
+                defaultValue={selectedFilters.search}
+                placeholder="Search crops or harvests"
+                maxLength={100}
+                className="h-12 w-full rounded-xl border border-stone-200 bg-[#fbfaf5] pl-10 pr-3 text-sm text-stone-800 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+              />
+            </label>
+
+            <label className="block">
+              <span className="sr-only">Filter by crop category</span>
+              <select
+                value={selectedFilters.category}
+                onChange={(event) => navigateWithFilters({ category: event.target.value })}
+                className="h-12 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+              >
+                <option value="">All crop categories</option>
+                {filterOptions.categories.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="block">
+              <span className="sr-only">Filter by district</span>
+              <select
+                value={selectedFilters.district}
+                onChange={(event) => navigateWithFilters({ district: event.target.value })}
+                className="h-12 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+              >
+                <option value="">All districts</option>
+                {filterOptions.districts.map((district) => (
+                  <option key={district} value={district}>{district}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="block">
+              <span className="sr-only">Sort harvest batches</span>
+              <select
+                value={selectedFilters.sort}
+                onChange={(event) => navigateWithFilters({ sort: event.target.value })}
+                className="h-12 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10"
+              >
+                <option value="">Newest harvests</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="harvest-date-asc">Harvest Date: Soonest</option>
+              </select>
+            </label>
+
+            <button type="submit" className="kh-button-primary h-12 w-full px-5 md:w-auto">
+              Search
+            </button>
+          </form>
+
+          {filterError && (
+            <p role="status" className="mt-3 text-xs text-amber-800">{filterError}</p>
+          )}
+          {(selectedFilters.search || selectedFilters.category || selectedFilters.district || selectedFilters.sort) && (
+            <div className="mt-3 flex justify-end">
+              <Link
+                href="/batches"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-emerald-800 transition hover:bg-emerald-50"
+              >
+                <X aria-hidden="true" size={14} /> Clear filters
+              </Link>
+            </div>
+          )}
+        </section>
 
         {error ? (
           <div
@@ -69,7 +188,7 @@ export function BatchesListing({ batches, error }: BatchesListingProps) {
           </div>
         ) : (
           <>
-            <p className="mt-10 text-sm font-semibold text-stone-600" aria-live="polite">
+            <p className="mt-8 text-sm font-semibold text-stone-600" aria-live="polite">
               {batches.length} {batches.length === 1 ? "open harvest" : "open harvests"}
             </p>
             <div className="mt-4 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

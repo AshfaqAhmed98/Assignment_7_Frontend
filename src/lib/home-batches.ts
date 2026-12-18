@@ -25,16 +25,21 @@ type BatchResponse = {
   batches: OpenHarvestBatch[];
 };
 
+export type BatchFilterOptions = {
+  categories: string[];
+  districts: string[];
+};
+
+function getBackendOrigin(): string {
+  return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
+}
+
 async function getBatches(path: string): Promise<{
   batches: OpenHarvestBatch[];
   error?: string;
 }> {
-  const backendOrigin = (
-    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
-  ).replace(/\/+$/, "");
-
   try {
-    const response = await fetch(`${backendOrigin}/api/batches${path}`, {
+    const response = await fetch(`${getBackendOrigin()}/api/batches${path}`, {
       cache: "no-store",
     });
 
@@ -64,13 +69,51 @@ export function getOpenBatches() {
   return getBatches("");
 }
 
-export async function getBatchDetails(id: string): Promise<HarvestBatchDetails | null> {
-  const backendOrigin = (
-    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
-  ).replace(/\/+$/, "");
+export function getFilteredOpenBatches(searchParams: URLSearchParams) {
+  const query = searchParams.toString();
+  return getBatches(query ? `?${query}` : "");
+}
 
+export async function getBatchFilterOptions(): Promise<{
+  filters: BatchFilterOptions;
+  error?: string;
+}> {
+  try {
+    const response = await fetch(`${getBackendOrigin()}/api/batches/filters`, {
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      console.error(`Loading batch filter options failed with HTTP ${response.status}.`);
+      return {
+        filters: { categories: [], districts: [] },
+        error: "Harvest filters are temporarily unavailable.",
+      };
+    }
+
+    const result = (await response.json()) as { filters?: BatchFilterOptions };
+    if (
+      !Array.isArray(result.filters?.categories) ||
+      !Array.isArray(result.filters?.districts)
+    ) {
+      console.error("Loading batch filter options returned an invalid response.");
+      return {
+        filters: { categories: [], districts: [] },
+        error: "Harvest filters are currently unavailable.",
+      };
+    }
+    return { filters: result.filters };
+  } catch (error: unknown) {
+    console.error("Loading batch filter options failed:", error);
+    return {
+      filters: { categories: [], districts: [] },
+      error: "Could not load harvest filters right now.",
+    };
+  }
+}
+
+export async function getBatchDetails(id: string): Promise<HarvestBatchDetails | null> {
   const response = await fetch(
-    `${backendOrigin}/api/batches/${encodeURIComponent(id)}`,
+    `${getBackendOrigin()}/api/batches/${encodeURIComponent(id)}`,
     { cache: "no-store" },
   );
 
