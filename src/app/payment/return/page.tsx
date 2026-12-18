@@ -6,7 +6,7 @@ import { CheckCircle2, CircleX, Clock3 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Payment status | KrishiHaat",
-  description: "Your SSLCommerz checkout result.",
+  description: "Your checkout result.",
 };
 
 type PaymentReturnProps = {

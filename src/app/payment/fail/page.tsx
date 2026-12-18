@@ -5,7 +5,7 @@ import { PaymentOutcome } from "@/components/payment-outcome";
 
 export const metadata: Metadata = {
   title: "Payment not completed | KrishiHaat",
-  description: "Your SSLCommerz checkout was not completed.",
+  description: "Your payment was not completed.",
 };
 
 async function PaymentFailContent({

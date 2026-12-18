@@ -5,7 +5,7 @@ import { PaymentSuccess } from "@/components/payment-success";
 
 export const metadata: Metadata = {
   title: "Payment result | KrishiHaat",
-  description: "Your SSLCommerz payment result and order status.",
+  description: "Your payment result and order status.",
 };
 
 async function PaymentSuccessContent({

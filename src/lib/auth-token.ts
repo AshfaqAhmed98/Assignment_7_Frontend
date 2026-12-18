@@ -26,11 +26,12 @@ export function clearAuthToken(): void {
   tokenExpiresAt = 0;
 }
 
-export async function refreshAuthToken(): Promise<string> {
+export async function refreshAuthToken(signal?: AbortSignal): Promise<string> {
   clearAuthToken();
   const response = await fetch("/api/auth/token", {
     credentials: "include",
     cache: "no-store",
+    signal,
   });
 
   let payload: unknown = null;
@@ -58,16 +59,16 @@ export async function refreshAuthToken(): Promise<string> {
   return cachedToken;
 }
 
-async function getAuthToken(): Promise<string> {
+async function getAuthToken(signal?: AbortSignal): Promise<string> {
   if (cachedToken && Date.now() < tokenExpiresAt) return cachedToken;
-  return refreshAuthToken();
+  return refreshAuthToken(signal);
 }
 
 export async function authenticatedFetch(
   input: RequestInfo | URL,
   init: RequestInit = {},
 ): Promise<Response> {
-  const token = await getAuthToken();
+  const token = await getAuthToken(init.signal ?? undefined);
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${token}`);
   return fetch(input, {

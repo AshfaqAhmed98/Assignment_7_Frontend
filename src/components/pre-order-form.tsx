@@ -33,6 +33,8 @@ type FormFields = {
   quantityKg: string;
 };
 
+type PaymentProvider = "sslcommerz" | "stripe";
+
 const fieldClassName =
   "h-12 w-full rounded-xl border border-stone-200 bg-white px-3.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 hover:border-stone-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
 
@@ -57,11 +59,13 @@ function formatTaka(amount: number, language: "en" | "bn"): string {
 function isCreateOrderResponse(value: unknown): value is {
   paymentUrl: string;
   tranId: string;
+  paymentProvider: PaymentProvider;
 } {
   return (
     isRecord(value) &&
     typeof value.paymentUrl === "string" &&
-    typeof value.tranId === "string"
+    typeof value.tranId === "string" &&
+    (value.paymentProvider === "sslcommerz" || value.paymentProvider === "stripe")
   );
 }
 
@@ -71,6 +75,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
   const [authState, setAuthState] = useState<"loading" | "guest" | "ready" | "error">("loading");
   const [isExpanded, setIsExpanded] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [paymentProvider, setPaymentProvider] = useState<PaymentProvider>("sslcommerz");
   const [fields, setFields] = useState<FormFields>({
     phone: "",
     deliveryDistrict: "",
@@ -166,6 +171,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
           phone: fields.phone.trim(),
           deliveryDistrict: fields.deliveryDistrict.trim(),
           deliveryAddress: fields.deliveryAddress.trim(),
+          paymentProvider,
         }),
       });
 
@@ -188,9 +194,12 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
       }
 
       const paymentUrl = new URL(payload.paymentUrl);
+      const allowedHosts = payload.paymentProvider === "stripe"
+        ? ["checkout.stripe.com"]
+        : ["sandbox.sslcommerz.com", "securepay.sslcommerz.com"];
       if (
         paymentUrl.protocol !== "https:" ||
-        !["sandbox.sslcommerz.com", "securepay.sslcommerz.com"].includes(paymentUrl.hostname)
+        !allowedHosts.includes(paymentUrl.hostname)
       ) {
         throw new Error("The payment service returned an unsafe checkout link.");
       }
@@ -381,6 +390,54 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         )}
       </div>
 
+      <fieldset className="space-y-2">
+        <legend className="mb-2 text-sm font-semibold text-stone-800">
+          {t("Payment method")}
+        </legend>
+        <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${
+          paymentProvider === "sslcommerz"
+            ? "border-emerald-700 bg-emerald-50"
+            : "border-stone-200 bg-white"
+        }`}>
+          <input
+            type="radio"
+            name="paymentProvider"
+            value="sslcommerz"
+            checked={paymentProvider === "sslcommerz"}
+            onChange={() => setPaymentProvider("sslcommerz")}
+            className="mt-1 accent-emerald-800"
+          />
+          <span>
+            <span className="block text-sm font-bold text-stone-800">SSLCommerz</span>
+            <span className="mt-0.5 block text-xs text-stone-500">
+              {t("Pay using SSLCommerz")}
+            </span>
+          </span>
+        </label>
+        <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${
+          paymentProvider === "stripe"
+            ? "border-indigo-600 bg-indigo-50"
+            : "border-stone-200 bg-white"
+        }`}>
+          <input
+            type="radio"
+            name="paymentProvider"
+            value="stripe"
+            checked={paymentProvider === "stripe"}
+            onChange={() => setPaymentProvider("stripe")}
+            className="mt-1 accent-indigo-700"
+          />
+          <span>
+            <span className="block text-sm font-bold text-stone-800">
+              {t("Stripe (test mode)")}
+            </span>
+            <span className="mt-0.5 block text-xs text-stone-500">
+              {t("Pay by card using Stripe test checkout")}
+            </span>
+          </span>
+        </label>
+      </fieldset>
+
       <section
         aria-label="Live price summary"
         className="space-y-2 rounded-2xl bg-[#f7f8f2] p-4 text-sm"
@@ -415,7 +472,8 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
           </>
         ) : (
           <>
-            {t("Continue to SSLCommerz")} <ArrowRight aria-hidden="true" size={17} />
+            {t(paymentProvider === "stripe" ? "Continue with Stripe (test mode)" : "Continue to SSLCommerz")}
+            <ArrowRight aria-hidden="true" size={17} />
           </>
         )}
       </button>

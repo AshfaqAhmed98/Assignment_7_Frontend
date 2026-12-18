@@ -67,7 +67,7 @@ export function BuyerPayments() {
         <div className="rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-14 text-center">
           <ReceiptText aria-hidden="true" size={34} className="mx-auto text-stone-400" />
           <h3 className="mt-3 font-bold text-emerald-950">No payments yet</h3>
-          <p className="mt-1 text-sm text-stone-500">Your SSLCommerz transactions will appear here.</p>
+          <p className="mt-1 text-sm text-stone-500">Your payment transactions will appear here.</p>
         </div>
       ) : (
         <>

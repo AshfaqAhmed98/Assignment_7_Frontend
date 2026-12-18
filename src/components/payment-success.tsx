@@ -49,12 +49,17 @@ export function PaymentSuccess({
   const [error, setError] = useState(
     tranId ? "" : "The transaction reference is missing.",
   );
+  const [attempt, setAttempt] = useState(0);
   const hasRefundPending = refundPending || order?.paymentStatus === "refund_pending";
 
   useEffect(() => {
     if (!tranId) return;
 
     const controller = new AbortController();
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setError("Your payment may be complete, but order confirmation is taking longer than expected. Check My Orders or retry.");
+    }, 15_000);
     void authenticatedFetch(`/api/orders/${encodeURIComponent(tranId)}`, {
       credentials: "include",
       cache: "no-store",
@@ -98,10 +103,21 @@ export function PaymentSuccess({
             toast.error(message, { id: `payment-result-error-${tranId}` });
           }
         }
+      })
+      .finally(() => {
+        window.clearTimeout(timeout);
       });
 
-    return () => controller.abort();
-  }, [refundPending, tranId]);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [attempt, refundPending, tranId]);
+
+  function retryOrderLookup() {
+    setError("");
+    setAttempt((current) => current + 1);
+  }
 
   return (
     <main className="flex-1 bg-[#fbfaf5] px-5 py-16 sm:px-8 sm:py-24">
@@ -156,6 +172,11 @@ export function PaymentSuccess({
         )}
 
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          {error && tranId && (
+            <button type="button" onClick={retryOrderLookup} className="kh-button-secondary">
+              Retry confirmation
+            </button>
+          )}
           <Link
             href="/dashboard/user/orders"
             className="kh-button-primary"
