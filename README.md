@@ -21,7 +21,7 @@ The `/assistant` page is linked from the public navbar and gives signed-in buyer
 
 Batch cards link to `/batches/[id]`, which shows the harvest and operator details and uses Next.js `notFound()` when the backend returns 404.
 
-Signed-in buyer accounts can open the pre-order form on a harvest details page. Orders are submitted through the same-origin `/api/orders` proxy, and the buyer is sent to SSLCommerz checkout after the backend validates the order. The payment gateway returns to `/payment/success`, `/payment/fail`, or `/payment/cancel`; successful payments show the buyer's confirmed order details and link to My Orders.
+Signed-in buyer accounts can open the pre-order form on a harvest details page. Orders are submitted through the same-origin `/api/orders` proxy, and the buyer is sent to SSLCommerz checkout after the backend validates the order. The payment gateway returns to `/payment/success`, `/payment/fail`, or `/payment/cancel`; successful payments show the buyer's confirmed order details and link to My Orders. If a valid payment arrives after the batch sells out, the success result page explains that the order was cancelled and a refund is pending.
 
 In development, the login page offers one-click demo buyer and operator accounts. Each account is created through the normal sign-up endpoint on first use and then signed in; the demo buttons are not rendered in production. The local-only backend seed script adds a second verified operator account for dashboard testing.
 

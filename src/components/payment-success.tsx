@@ -1,23 +1,23 @@
 "use client";
 
-import { CheckCircle2, LoaderCircle, PackageCheck } from "lucide-react";
+import { CheckCircle2, CircleAlert, LoaderCircle, PackageCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { authenticatedFetch } from "@/lib/auth-token";
 import { formatDashboardMoney } from "@/lib/dashboard-api";
 
-type PaidOrder = {
+type PaymentOrder = {
   batchId: string;
   batchTitle: string;
   quantityKg: number;
   totalAmount: number;
   tranId: string;
   status: string;
-  paymentStatus: string;
+  paymentStatus: "paid" | "refund_pending";
 };
 
-function isPaidOrder(value: unknown): value is { order: PaidOrder } {
+function isPaymentOrder(value: unknown): value is { order: PaymentOrder } {
   if (typeof value !== "object" || value === null || !("order" in value)) return false;
   const order = value.order;
   return (
@@ -34,15 +34,22 @@ function isPaidOrder(value: unknown): value is { order: PaidOrder } {
     "tranId" in order &&
     typeof order.tranId === "string" &&
     "paymentStatus" in order &&
-    order.paymentStatus === "paid"
+    (order.paymentStatus === "paid" || order.paymentStatus === "refund_pending")
   );
 }
 
-export function PaymentSuccess({ tranId }: { tranId: string }) {
-  const [order, setOrder] = useState<PaidOrder | null>(null);
+export function PaymentSuccess({
+  tranId,
+  refundPending = false,
+}: {
+  tranId: string;
+  refundPending?: boolean;
+}) {
+  const [order, setOrder] = useState<PaymentOrder | null>(null);
   const [error, setError] = useState(
     tranId ? "" : "The transaction reference is missing.",
   );
+  const hasRefundPending = refundPending || order?.paymentStatus === "refund_pending";
 
   useEffect(() => {
     if (!tranId) return;
@@ -70,27 +77,38 @@ export function PaymentSuccess({ tranId }: { tranId: string }) {
               : "Order details could not be loaded.";
           throw new Error(message);
         }
-        if (!isPaidOrder(payload)) {
-          throw new Error("The payment has not been confirmed yet. Refresh this page shortly.");
+        if (!isPaymentOrder(payload)) {
+          throw new Error("The payment result is not available yet. Refresh this page shortly.");
         }
         setOrder(payload.order);
-        toast.success("Your payment was confirmed.", { id: `payment-success-${tranId}` });
+        if (payload.order.paymentStatus === "refund_pending") {
+          toast.error(
+            "Your payment was validated, but the batch sold out. A refund is pending.",
+            { id: `payment-refund-pending-${tranId}` },
+          );
+        } else {
+          toast.success("Your payment was confirmed.", { id: `payment-success-${tranId}` });
+        }
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
           const message = cause instanceof Error ? cause.message : "Order details could not be loaded.";
           setError(message);
-          toast.error(message, { id: `payment-result-error-${tranId}` });
+          if (!refundPending) {
+            toast.error(message, { id: `payment-result-error-${tranId}` });
+          }
         }
       });
 
     return () => controller.abort();
-  }, [tranId]);
+  }, [refundPending, tranId]);
 
   return (
     <main className="flex-1 bg-[#fbfaf5] px-5 py-16 sm:px-8 sm:py-24">
       <section className="mx-auto max-w-xl rounded-[28px] border border-stone-200 bg-white p-7 text-center shadow-[0_24px_70px_-45px_rgba(27,65,41,0.3)] sm:p-10">
-        {error ? (
+        {hasRefundPending ? (
+          <CircleAlert aria-hidden="true" size={52} className="mx-auto text-violet-700" />
+        ) : error ? (
           <PackageCheck aria-hidden="true" size={52} className="mx-auto text-amber-600" />
         ) : order ? (
           <CheckCircle2 aria-hidden="true" size={52} className="mx-auto text-emerald-700" />
@@ -98,14 +116,18 @@ export function PaymentSuccess({ tranId }: { tranId: string }) {
           <LoaderCircle aria-hidden="true" size={42} className="mx-auto animate-spin text-emerald-700" />
         )}
         <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-emerald-950">
-          {error
+          {hasRefundPending
+            ? "Refund pending"
+            : error
             ? "Payment details unavailable"
             : order
               ? "Payment received"
               : "Confirming your payment"}
         </h1>
         <p className="mt-3 leading-7 text-stone-600">
-          {error
+          {hasRefundPending
+            ? "Your payment was validated, but another buyer took the remaining stock. Your order is cancelled and a refund is pending."
+            : error
             ? error
             : order
               ? "Your pre-order is confirmed. The farm will prepare your harvest."

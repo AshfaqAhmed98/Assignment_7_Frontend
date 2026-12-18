@@ -4,16 +4,21 @@ import { Suspense } from "react";
 import { PaymentSuccess } from "@/components/payment-success";
 
 export const metadata: Metadata = {
-  title: "Payment successful | KrishiHaat",
-  description: "Your SSLCommerz payment is confirmed.",
+  title: "Payment result | KrishiHaat",
+  description: "Your SSLCommerz payment result and order status.",
 };
 
 async function PaymentSuccessContent({
   searchParams,
 }: PageProps<"/payment/success">) {
   await connection();
-  const { tranId } = await searchParams;
-  return <PaymentSuccess tranId={typeof tranId === "string" ? tranId : ""} />;
+  const { tranId, reason } = await searchParams;
+  return (
+    <PaymentSuccess
+      tranId={typeof tranId === "string" ? tranId : ""}
+      refundPending={reason === "refund_pending"}
+    />
+  );
 }
 
 export default function PaymentSuccessPage(props: PageProps<"/payment/success">) {
