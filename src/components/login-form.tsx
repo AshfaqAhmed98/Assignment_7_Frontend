@@ -14,6 +14,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { refreshAuthToken } from "@/lib/auth-token";
 import { getSafeReturnTo, getUserDashboardPath } from "@/lib/auth-redirect";
 
 const fieldClassName =
@@ -126,6 +127,7 @@ export function LoginForm() {
         return;
       }
 
+      await refreshAuthToken();
       toast.success("Welcome back.");
       router.replace(
         getSafeReturnTo(callbackUrl) ?? getUserDashboardPath(session.user),
@@ -199,6 +201,7 @@ export function LoginForm() {
         throw new Error("Demo sign-in succeeded, but we couldn't load your session.");
       }
 
+      await refreshAuthToken();
       toast.success(`Signed in as ${account.label.toLowerCase()}.`);
       router.replace(
         getSafeReturnTo(callbackUrl) ?? getUserDashboardPath(session.user),

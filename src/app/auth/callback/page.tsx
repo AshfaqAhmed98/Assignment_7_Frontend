@@ -5,6 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { refreshAuthToken } from "@/lib/auth-token";
 import { getUserDashboardPath } from "@/lib/auth-redirect";
 
 export default function AuthCallbackPage() {
@@ -19,6 +20,7 @@ export default function AuthCallbackPage() {
         if (error || !session?.user) {
           throw new Error("We couldn't load your signed-in session.");
         }
+        await refreshAuthToken();
         if (!active) return;
 
         router.replace(getUserDashboardPath(session.user));

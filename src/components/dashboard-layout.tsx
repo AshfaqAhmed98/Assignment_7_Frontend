@@ -24,6 +24,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { clearAuthToken } from "@/lib/auth-token";
 import { getUserDashboardPath } from "@/lib/auth-redirect";
 import {
   DashboardSessionProvider,
@@ -219,6 +220,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       if (error) {
         throw new Error(error.message || "Sign out failed.");
       }
+      clearAuthToken();
       toast.success("You have been signed out.");
       router.replace("/login");
       router.refresh();

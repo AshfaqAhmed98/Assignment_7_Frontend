@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { refreshAuthToken } from "@/lib/auth-token";
 
 const districtsByDivision = [
   {
@@ -214,6 +215,7 @@ export function RegisterForm() {
         );
       }
 
+      await refreshAuthToken();
       toast.success("Your KrishiHaat account is ready.");
       router.replace(dashboardPaths[accountType]);
       router.refresh();

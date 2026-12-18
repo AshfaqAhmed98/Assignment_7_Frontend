@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { authenticatedFetch } from "@/lib/auth-token";
 
 export type DashboardOverview = {
   totalOrders?: number;
@@ -38,7 +39,7 @@ export async function fetchDashboardData<T>(
 ): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api/dashboard${path}`, {
+    response = await authenticatedFetch(`/api/dashboard${path}`, {
       credentials: "include",
       cache: "no-store",
       signal,
@@ -77,7 +78,7 @@ export async function mutateDashboardData<T>(
   method: "POST" | "PATCH" | "DELETE",
   body?: unknown,
 ): Promise<T> {
-  const response = await fetch(`/api/dashboard${path}`, {
+  const response = await authenticatedFetch(`/api/dashboard${path}`, {
     method,
     credentials: "include",
     cache: "no-store",

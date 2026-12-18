@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { ArrowRight, Bot, LoaderCircle, Send, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { authenticatedFetch } from "@/lib/auth-token";
 import { authClient } from "@/lib/auth-client";
 
 type Message = {
@@ -52,7 +53,7 @@ export function HarvestAssistant() {
     setIsSending(true);
 
     try {
-      const response = await fetch("/api/ai/harvest-assistant", {
+      const response = await authenticatedFetch("/api/ai/harvest-assistant", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

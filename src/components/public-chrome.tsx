@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Navbar, type NavbarUser, type UserRole } from "@/components/navbar";
 import { authClient } from "@/lib/auth-client";
+import { clearAuthToken } from "@/lib/auth-token";
 
 function isNavbarRole(role: unknown): role is UserRole {
   return role === "user" || role === "operator" || role === "admin";
@@ -38,6 +39,7 @@ export function PublicHeader() {
       if (error) {
         throw new Error(error.message || "Sign out failed.");
       }
+      clearAuthToken();
       toast.success("You have been signed out.");
       router.replace("/");
       router.refresh();

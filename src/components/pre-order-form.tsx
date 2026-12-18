@@ -4,6 +4,7 @@ import { ArrowRight, LoaderCircle, LockKeyhole, ShoppingBasket } from "lucide-re
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { authenticatedFetch } from "@/lib/auth-token";
 import { authClient } from "@/lib/auth-client";
 
 type PreOrderBatch = {
@@ -153,7 +154,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/orders", {
+      const response = await authenticatedFetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

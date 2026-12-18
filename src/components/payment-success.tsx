@@ -4,6 +4,7 @@ import { CheckCircle2, LoaderCircle, PackageCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { authenticatedFetch } from "@/lib/auth-token";
 import { formatDashboardMoney } from "@/lib/dashboard-api";
 
 type PaidOrder = {
@@ -47,7 +48,7 @@ export function PaymentSuccess({ tranId }: { tranId: string }) {
     if (!tranId) return;
 
     const controller = new AbortController();
-    void fetch(`/api/orders/${encodeURIComponent(tranId)}`, {
+    void authenticatedFetch(`/api/orders/${encodeURIComponent(tranId)}`, {
       credentials: "include",
       cache: "no-store",
       signal: controller.signal,
