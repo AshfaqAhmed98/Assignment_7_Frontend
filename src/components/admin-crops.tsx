@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatAdminStatus, type AdminCrop, type AdminCropInput } from "@/lib/admin-dashboard";
 
@@ -211,11 +212,7 @@ export function AdminCrops() {
                     <td className="px-4 py-3.5 text-stone-700">{crop.category}</td>
                     <td className="px-4 py-3.5 text-stone-700">{crop.season}</td>
                     <td className="px-4 py-3.5">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${
-                        crop.status === "active" ? "bg-emerald-50 text-emerald-800" : "bg-stone-100 text-stone-600"
-                      }`}>
-                        {formatAdminStatus(crop.status)}
-                      </span>
+                      <DashboardStatusBadge status={crop.status} label={formatAdminStatus(crop.status)} />
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex flex-wrap gap-2">

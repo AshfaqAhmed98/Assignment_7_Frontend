@@ -390,28 +390,34 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
             >
               <Home size={16} aria-hidden="true" /> Home
             </Link>
-            {profile.image ? (
-              <Image
-                src={profile.image}
-                alt=""
-                width={40}
-                height={40}
-                unoptimized
-                className="size-10 rounded-full object-cover"
-              />
-            ) : (
-              <span className="flex size-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-900">
-                {getInitials(profile.name)}
+            <Link
+              href="/dashboard/profile"
+              aria-label={`View ${profile.name}'s profile`}
+              className="flex min-w-0 items-center gap-2 rounded-full p-1.5 pr-2 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              {profile.image ? (
+                <Image
+                  src={profile.image}
+                  alt=""
+                  width={40}
+                  height={40}
+                  unoptimized
+                  className="size-10 shrink-0 rounded-full object-cover"
+                />
+              ) : (
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-900">
+                  {getInitials(profile.name)}
+                </span>
+              )}
+              <span className="min-w-0">
+                <span className="block max-w-24 truncate text-xs font-bold text-stone-900 sm:max-w-40 sm:text-sm">
+                  {profile.name}
+                </span>
+                <span className="block text-[10px] font-medium text-stone-500 sm:text-xs">
+                  {roleLabel}
+                </span>
               </span>
-            )}
-            <div className="min-w-0">
-              <p className="max-w-24 truncate text-xs font-bold text-stone-900 sm:max-w-40 sm:text-sm">
-                {profile.name}
-              </p>
-              <p className="text-[10px] font-medium text-stone-500 sm:text-xs">
-                {roleLabel}
-              </p>
-            </div>
+            </Link>
             <button
               type="button"
               onClick={() => void handleSignOut()}
@@ -429,7 +435,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-7 sm:py-8">
+        <main className="min-w-0 w-full flex-1 px-4 py-6 sm:px-7 sm:py-8">
           <DashboardSessionProvider value={profile}>{children}</DashboardSessionProvider>
         </main>
       </div>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatAdminDate, formatAdminStatus, type AdminUser } from "@/lib/admin-dashboard";
 
@@ -151,11 +152,12 @@ export function AdminUsers() {
                     <td className="px-4 py-3.5 text-stone-700">{formatAdminDate(user.joinedAt)}</td>
                     <td className="px-4 py-3.5">
                       {user.role === "operator" ? (
-                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
-                          user.isVerified ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"
-                        }`}>
+                        <span className="inline-flex items-center gap-1.5">
                           {user.isVerified && <ShieldCheck size={13} aria-hidden="true" />}
-                          {user.isVerified ? "Verified" : "Waiting"}
+                          <DashboardStatusBadge
+                            status={user.isVerified ? "active" : "pending"}
+                            label={user.isVerified ? "Verified" : "Waiting"}
+                          />
                         </span>
                       ) : <span className="text-stone-400">—</span>}
                     </td>

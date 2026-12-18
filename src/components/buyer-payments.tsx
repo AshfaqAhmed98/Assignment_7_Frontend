@@ -8,18 +8,7 @@ import {
   type BuyerPayment,
 } from "@/lib/dashboard-api";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
-
-const paymentStatusClasses: Record<string, string> = {
-  PENDING: "bg-amber-50 text-amber-800 ring-amber-200",
-  VALID: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  FAILED: "bg-red-50 text-red-800 ring-red-200",
-  CANCELLED: "bg-stone-100 text-stone-700 ring-stone-200",
-  REFUND_PENDING: "bg-violet-50 text-violet-800 ring-violet-200",
-};
-
-const paymentStatusLabels: Record<string, string> = {
-  REFUND_PENDING: "Refund Pending",
-};
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 
 function formatDate(value: string): string {
   const date = new Date(value);
@@ -32,18 +21,6 @@ function formatDate(value: string): string {
         hour: "numeric",
         minute: "2-digit",
       });
-}
-
-function PaymentStatusBadge({ status }: { status: string }) {
-  return (
-    <span
-      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${
-        paymentStatusClasses[status] ?? "bg-stone-50 text-stone-700 ring-stone-200"
-      }`}
-    >
-      {paymentStatusLabels[status] ?? status}
-    </span>
-  );
 }
 
 export function BuyerPayments() {
@@ -119,7 +96,7 @@ export function BuyerPayments() {
                       </td>
                       <td className="px-4 py-4 font-mono text-xs text-stone-600">{payment.tranId}</td>
                       <td className="px-4 py-4 text-stone-600">{payment.method}</td>
-                      <td className="px-4 py-4"><PaymentStatusBadge status={payment.status} /></td>
+                      <td className="px-4 py-4"><DashboardStatusBadge status={payment.status} /></td>
                       <td className="px-4 py-4 text-stone-600">{formatDate(payment.createdAt)}</td>
                     </tr>
                   ))}
@@ -141,7 +118,7 @@ export function BuyerPayments() {
                       <p className="mt-0.5 text-xs text-stone-500">{payment.cropName}</p>
                     </div>
                   </div>
-                  <PaymentStatusBadge status={payment.status} />
+                  <DashboardStatusBadge status={payment.status} />
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3 border-t border-stone-100 pt-3">
                   <div>

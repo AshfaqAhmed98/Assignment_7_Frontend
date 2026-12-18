@@ -3,6 +3,7 @@
 import { LoaderCircle, ReceiptText } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, formatDashboardMoney } from "@/lib/dashboard-api";
 import { formatAdminDate, formatAdminStatus, type AdminTransaction } from "@/lib/admin-dashboard";
 
@@ -14,14 +15,6 @@ const filters = [
   { value: "CANCELLED", label: "Cancelled" },
   { value: "REFUND_PENDING", label: "Refund Pending" },
 ] as const;
-
-const statusClass: Record<string, string> = {
-  VALID: "bg-emerald-50 text-emerald-800",
-  PENDING: "bg-amber-50 text-amber-800",
-  FAILED: "bg-red-50 text-red-800",
-  CANCELLED: "bg-stone-100 text-stone-700",
-  REFUND_PENDING: "bg-violet-50 text-violet-800",
-};
 
 type TransactionsResponse = {
   transactions: AdminTransaction[];
@@ -131,9 +124,7 @@ export function AdminTransactions() {
                     <td className="px-4 py-3.5 font-bold text-emerald-950">{formatDashboardMoney(transaction.amount)}</td>
                     <td className="px-4 py-3.5 text-stone-700">{transaction.method}</td>
                     <td className="px-4 py-3.5">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusClass[transaction.status] ?? "bg-stone-100 text-stone-700"}`}>
-                        {formatAdminStatus(transaction.status)}
-                      </span>
+                      <DashboardStatusBadge status={transaction.status} label={formatAdminStatus(transaction.status)} />
                     </td>
                     <td className="px-4 py-3.5 text-stone-600">{formatAdminDate(transaction.createdAt)}</td>
                   </tr>

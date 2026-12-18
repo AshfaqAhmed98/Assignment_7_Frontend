@@ -4,10 +4,10 @@ import { ArrowLeft, ClipboardList, LoaderCircle, PackageOpen, Phone } from "luci
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, formatDashboardMoney } from "@/lib/dashboard-api";
 import {
   formatOperatorDate,
-  formatOperatorStatus,
   type OperatorBatch,
   type OperatorBatchOrder,
   type OperatorBatchOrdersSummary,
@@ -18,32 +18,6 @@ type OrdersResponse = {
   summary: OperatorBatchOrdersSummary;
   orders: OperatorBatchOrder[];
 };
-
-const orderStatusClasses: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-800 ring-amber-200",
-  confirmed: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  dispatched: "bg-sky-50 text-sky-800 ring-sky-200",
-  delivered: "bg-green-50 text-green-800 ring-green-200",
-  cancelled: "bg-stone-100 text-stone-700 ring-stone-200",
-  failed: "bg-red-50 text-red-800 ring-red-200",
-};
-
-const paymentStatusClasses: Record<string, string> = {
-  unpaid: "bg-amber-50 text-amber-800 ring-amber-200",
-  paid: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  refund_pending: "bg-violet-50 text-violet-800 ring-violet-200",
-  failed: "bg-red-50 text-red-800 ring-red-200",
-  cancelled: "bg-stone-100 text-stone-700 ring-stone-200",
-};
-
-function DetailStatus({ status, kind }: { status: string; kind: "order" | "payment" }) {
-  const classes = kind === "order" ? orderStatusClasses[status] : paymentStatusClasses[status];
-  return (
-    <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${classes ?? "bg-stone-50 text-stone-700 ring-stone-200"}`}>
-      {formatOperatorStatus(status)}
-    </span>
-  );
-}
 
 export function OperatorBatchOrders({ batchId }: { batchId: string }) {
   const sessionReady = useDashboardSessionReady();
@@ -177,8 +151,8 @@ export function OperatorBatchOrders({ batchId }: { batchId: string }) {
                       </td>
                       <td className="px-4 py-4 font-semibold text-stone-700">{order.quantityKg} kg</td>
                       <td className="px-4 py-4 font-bold text-emerald-950">{formatDashboardMoney(order.totalAmount)}</td>
-                      <td className="px-4 py-4"><DetailStatus status={order.status} kind="order" /></td>
-                      <td className="px-4 py-4"><DetailStatus status={order.paymentStatus} kind="payment" /></td>
+                      <td className="px-4 py-4"><DashboardStatusBadge status={order.status} /></td>
+                      <td className="px-4 py-4"><DashboardStatusBadge status={order.paymentStatus} /></td>
                       <td className="px-4 py-4 text-stone-600">{formatOperatorDate(order.createdAt)}</td>
                     </tr>
                   ))}
@@ -205,8 +179,8 @@ export function OperatorBatchOrders({ batchId }: { batchId: string }) {
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-900">{order.quantityKg} kg</span>
-                  <DetailStatus status={order.status} kind="order" />
-                  <DetailStatus status={order.paymentStatus} kind="payment" />
+                  <DashboardStatusBadge status={order.status} />
+                  <DashboardStatusBadge status={order.paymentStatus} />
                 </div>
                 <p className="mt-3 text-xs text-stone-500">Ordered {formatOperatorDate(order.createdAt)}</p>
               </article>

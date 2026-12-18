@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, formatDashboardMoney, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatOperatorDate, formatOperatorStatus, type OperatorBatch } from "@/lib/operator-dashboard";
 
@@ -24,23 +25,6 @@ type Confirmation = {
   batch: OperatorBatch;
   action: "delete" | "cancel";
 };
-
-const statusClasses: Record<string, string> = {
-  open: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  closed: "bg-amber-50 text-amber-800 ring-amber-200",
-  completed: "bg-sky-50 text-sky-800 ring-sky-200",
-  dispatched: "bg-violet-50 text-violet-800 ring-violet-200",
-  delivered: "bg-green-50 text-green-800 ring-green-200",
-  cancelled: "bg-stone-100 text-stone-700 ring-stone-200",
-};
-
-function BatchStatus({ status }: { status: string }) {
-  return (
-    <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${statusClasses[status] ?? "bg-stone-50 text-stone-700 ring-stone-200"}`}>
-      {formatOperatorStatus(status)}
-    </span>
-  );
-}
 
 function soldProgress(batch: OperatorBatch): string {
   return `${batch.soldKg.toLocaleString("en-BD")} / ${batch.totalKg.toLocaleString("en-BD")} kg sold`;
@@ -191,7 +175,7 @@ export function OperatorBatches() {
                       </td>
                       <td className="px-4 py-4 font-bold text-emerald-950">{formatDashboardMoney(batch.pricePerKg)}/kg</td>
                       <td className="px-4 py-4 text-stone-600">{formatOperatorDate(batch.harvestDate)}</td>
-                      <td className="px-4 py-4"><BatchStatus status={batch.status} /></td>
+                      <td className="px-4 py-4"><DashboardStatusBadge status={batch.status} /></td>
                       <td className="px-4 py-4">
                         <BatchActions batch={batch} isBusy={isWorking} onConfirm={setConfirmation} onAction={(action) => void applyAction(action, batch)} />
                       </td>
@@ -213,7 +197,7 @@ export function OperatorBatches() {
                     <p className="mt-1 text-xs text-stone-500">{batch.cropName} · {batch.category} · {batch.district}</p>
                     </div>
                   </div>
-                  <BatchStatus status={batch.status} />
+                  <DashboardStatusBadge status={batch.status} />
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3 border-t border-stone-100 pt-3">
                   <div>

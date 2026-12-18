@@ -9,6 +9,7 @@ import {
   type BuyerOrder,
 } from "@/lib/dashboard-api";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 
 const filters = [
   { value: "all", label: "All" },
@@ -19,47 +20,12 @@ const filters = [
   { value: "failed", label: "Failed" },
 ] as const;
 
-const orderStatusClasses: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-800 ring-amber-200",
-  confirmed: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  dispatched: "bg-sky-50 text-sky-800 ring-sky-200",
-  delivered: "bg-green-50 text-green-800 ring-green-200",
-  cancelled: "bg-stone-100 text-stone-700 ring-stone-200",
-  failed: "bg-red-50 text-red-800 ring-red-200",
-};
-
-const paymentStatusClasses: Record<string, string> = {
-  unpaid: "bg-amber-50 text-amber-800 ring-amber-200",
-  paid: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  refund_pending: "bg-violet-50 text-violet-800 ring-violet-200",
-  failed: "bg-red-50 text-red-800 ring-red-200",
-  cancelled: "bg-stone-100 text-stone-700 ring-stone-200",
-};
-
-function formatStatus(status: string): string {
-  return status.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
 function formatDate(value: string | null): string {
   if (!value) return "Not set";
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? "Not set"
     : date.toLocaleDateString("en-BD", { day: "numeric", month: "short", year: "numeric" });
-}
-
-function StatusBadge({ status, kind }: { status: string; kind: "order" | "payment" }) {
-  const classes =
-    kind === "order" ? orderStatusClasses[status] : paymentStatusClasses[status];
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold capitalize ring-1 ring-inset ${
-        classes ?? "bg-stone-50 text-stone-700 ring-stone-200"
-      }`}
-    >
-      {formatStatus(status)}
-    </span>
-  );
 }
 
 function OrderImage({ order }: { order: BuyerOrder }) {
@@ -186,8 +152,8 @@ export function BuyerOrders() {
                       <td className="px-4 py-4 font-semibold text-stone-700">{order.quantityKg} kg</td>
                       <td className="px-4 py-4 font-bold text-emerald-950">{formatDashboardMoney(order.totalAmount)}</td>
                       <td className="px-4 py-4 text-stone-600">{formatDate(order.harvestDate)}</td>
-                      <td className="px-4 py-4"><StatusBadge status={order.status} kind="order" /></td>
-                      <td className="px-4 py-4"><StatusBadge status={order.paymentStatus} kind="payment" /></td>
+                      <td className="px-4 py-4"><DashboardStatusBadge status={order.status} /></td>
+                      <td className="px-4 py-4"><DashboardStatusBadge status={order.paymentStatus} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -215,8 +181,8 @@ export function BuyerOrders() {
                   </p>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <StatusBadge status={order.status} kind="order" />
-                  <StatusBadge status={order.paymentStatus} kind="payment" />
+                  <DashboardStatusBadge status={order.status} />
+                  <DashboardStatusBadge status={order.paymentStatus} />
                 </div>
               </article>
             ))}

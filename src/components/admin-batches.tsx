@@ -3,6 +3,7 @@
 import { LoaderCircle, PackageOpen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData } from "@/lib/dashboard-api";
 import { formatAdminDate, formatAdminStatus, type AdminBatch } from "@/lib/admin-dashboard";
 
@@ -15,15 +16,6 @@ const filters = [
   { value: "delivered", label: "Delivered" },
   { value: "cancelled", label: "Cancelled" },
 ] as const;
-
-const statusClass: Record<string, string> = {
-  open: "bg-emerald-50 text-emerald-800",
-  closed: "bg-amber-50 text-amber-800",
-  completed: "bg-sky-50 text-sky-800",
-  dispatched: "bg-violet-50 text-violet-800",
-  delivered: "bg-green-50 text-green-800",
-  cancelled: "bg-stone-100 text-stone-700",
-};
 
 export function AdminBatches() {
   const sessionReady = useDashboardSessionReady();
@@ -125,9 +117,7 @@ export function AdminBatches() {
                       {batch.soldKg.toLocaleString("en-BD")} / {batch.totalKg.toLocaleString("en-BD")} kg
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusClass[batch.status] ?? "bg-stone-100 text-stone-700"}`}>
-                        {formatAdminStatus(batch.status)}
-                      </span>
+                      <DashboardStatusBadge status={batch.status} label={formatAdminStatus(batch.status)} />
                     </td>
                   </tr>
                 ))}
