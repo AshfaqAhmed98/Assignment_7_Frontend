@@ -101,7 +101,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     typeof window === "undefined" ? "" : window.location.pathname,
   );
   const [profile, setProfile] = useState<DashboardProfile | null>(null);
-  const [validatedPath, setValidatedPath] = useState("");
   const [authError, setAuthError] = useState("");
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -147,7 +146,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           image: data.user.image ?? null,
         });
         setAuthError("");
-        setValidatedPath(pathname);
       })
       .catch(() => {
         if (active) setAuthError("We couldn't verify your session. Refresh and try again.");
@@ -159,10 +157,16 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   }, [pathname, router]);
 
   useEffect(() => {
-    const handlePopState = () => setPathname(window.location.pathname);
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+      setIsMobileOpen(false);
+    };
     const handleDashboardPathChange = (event: Event) => {
       const path = (event as CustomEvent<unknown>).detail;
-      if (typeof path === "string") setPathname(path);
+      if (typeof path === "string") {
+        setPathname(path);
+        setIsMobileOpen(false);
+      }
     };
     const handleProfileChange = (event: Event) => {
       const value = (event as CustomEvent<unknown>).detail;
@@ -200,6 +204,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         destination.pathname.startsWith("/dashboard/")
       ) {
         setPathname(destination.pathname);
+        setIsMobileOpen(false);
       }
     };
     window.addEventListener("popstate", handlePopState);
@@ -233,7 +238,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     }
   }
 
-  if (!profile || validatedPath !== pathname) {
+  if (!profile) {
     return (
       <DashboardSessionProvider value={null}>
         <div className="relative flex min-h-screen flex-1 bg-[#fbfaf5]">
