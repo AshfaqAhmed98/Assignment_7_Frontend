@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowDownRight,
   ArrowRight,
   CheckCircle2,
   CreditCard,
@@ -15,6 +14,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { HarvestBatchCard } from "@/components/harvest-batch-card";
 import { useSitePreferences } from "@/components/site-preferences-provider";
 import type { ActiveCrop } from "@/lib/crops";
@@ -67,6 +67,27 @@ const farmerBenefits = [
   },
 ];
 
+const heroStorySteps = [
+  {
+    label: "The season is growing",
+    title: "Grown with care",
+    description: "Picked for your table",
+    icon: Sprout,
+  },
+  {
+    label: "Fresh opportunities",
+    title: "Explore harvests",
+    description: "Open harvest batches",
+    icon: ShoppingBasket,
+  },
+  {
+    label: "Know its source",
+    title: "From farm to home",
+    description: "A closer connection to your food",
+    icon: Truck,
+  },
+];
+
 type HomePageProps = {
   batches: OpenHarvestBatch[];
   batchesError?: string;
@@ -77,11 +98,19 @@ type HomePageProps = {
 export function HomePage({ batches, batchesError, crops, cropsError }: HomePageProps) {
   const { t } = useSitePreferences();
   const reduceMotion = useReducedMotion();
+  const [heroStepIndex, setHeroStepIndex] = useState(0);
+  const activeHeroStep = heroStorySteps[heroStepIndex];
   const riseIn = {
     hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 24 },
     visible: { opacity: 1, y: 0 },
   };
   const sectionViewport = { once: true, amount: 0.18 };
+
+  function moveHeroStep(direction: -1 | 1) {
+    setHeroStepIndex(
+      (current) => (current + direction + heroStorySteps.length) % heroStorySteps.length,
+    );
+  }
 
   return (
     <main className="kh-home-page flex-1 overflow-x-clip bg-[#fbfaf5] dark:bg-[#111812]">
@@ -212,25 +241,37 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                 <div className="relative flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-lime-100 backdrop-blur">
                     <span className="size-1.5 rounded-full bg-lime-300" />
-                    {t("The season is growing")}
+                    {t(activeHeroStep.label)}
                   </span>
                   <MapPin aria-hidden="true" size={19} className="text-lime-100" />
                 </div>
 
-                <div className="relative flex flex-1 items-center justify-center py-8">
+                <div className="relative flex flex-1 flex-col items-center justify-center py-6">
                   <div
                     aria-hidden="true"
                     className="absolute size-[230px] rounded-full bg-lime-200/10 blur-2xl sm:size-[300px]"
                   />
                   <div className="relative flex size-52 flex-col items-center justify-center rounded-full border border-lime-100/25 bg-gradient-to-br from-lime-100/20 to-emerald-950/40 shadow-[inset_0_0_55px_rgba(211,244,154,0.08),0_25px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:size-64">
                     <div className="absolute inset-4 rounded-full border border-dashed border-lime-100/20" />
-                    <div className="flex size-20 items-center justify-center rounded-[28px] bg-lime-300 text-emerald-950 shadow-lg sm:size-24">
-                      <Sprout aria-hidden="true" size={48} strokeWidth={1.6} />
-                    </div>
-                    <p className="mt-5 text-lg font-extrabold tracking-tight sm:text-xl">
-                      {t("Grown with care")}
-                    </p>
-                    <p className="mt-1 text-xs text-emerald-50/70">{t("Picked for your table")}</p>
+                    <motion.div
+                      key={activeHeroStep.title}
+                      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                      aria-live="polite"
+                      aria-atomic="true"
+                      className="relative z-10 flex flex-col items-center px-5 text-center"
+                    >
+                      <div className="flex size-20 items-center justify-center rounded-[28px] bg-lime-300 text-emerald-950 shadow-lg sm:size-24">
+                        <activeHeroStep.icon aria-hidden="true" size={48} strokeWidth={1.6} />
+                      </div>
+                      <p className="mt-5 text-base font-extrabold tracking-tight sm:text-xl">
+                        {t(activeHeroStep.title)}
+                      </p>
+                      <p className="mt-1 text-[10px] leading-4 text-emerald-50/75 sm:text-xs">
+                        {t(activeHeroStep.description)}
+                      </p>
+                    </motion.div>
                   </div>
 
                   <span className="absolute left-[8%] top-[20%] text-3xl" aria-hidden="true">
@@ -248,9 +289,49 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                   >
                     ✧
                   </span>
+                  <div
+                    role="group"
+                    aria-label={t("Farm-to-home story steps")}
+                    className="relative z-10 mt-3 flex items-center gap-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => moveHeroStep(-1)}
+                      aria-label={t("Previous story step")}
+                      className="flex size-8 items-center justify-center rounded-full bg-white/10 text-lime-100 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200"
+                    >
+                      <ArrowRight aria-hidden="true" size={15} className="rotate-180" />
+                    </button>
+                    <div className="flex items-center gap-1.5">
+                      {heroStorySteps.map((step, index) => (
+                        <button
+                          key={step.title}
+                          type="button"
+                          onClick={() => setHeroStepIndex(index)}
+                          aria-label={`${t("Show story step")} ${index + 1}`}
+                          aria-pressed={heroStepIndex === index}
+                          className={`h-2 rounded-full transition-all ${
+                            heroStepIndex === index ? "w-5 bg-lime-300" : "w-2 bg-white/40 hover:bg-white/70"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => moveHeroStep(1)}
+                      aria-label={t("Next story step")}
+                      className="flex size-8 items-center justify-center rounded-full bg-white/10 text-lime-100 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200"
+                    >
+                      <ArrowRight aria-hidden="true" size={15} />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="relative flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-md sm:p-5">
+                <Link
+                  href="/batches"
+                  aria-label={t("Explore harvests")}
+                  className="group relative flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200 sm:p-5"
+                >
                   <div className="flex items-center gap-3">
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-emerald-950">
                       <Leaf aria-hidden="true" size={21} />
@@ -262,8 +343,12 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                       </p>
                     </div>
                   </div>
-                  <ArrowDownRight aria-hidden="true" size={19} className="shrink-0 text-lime-200" />
-                </div>
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={19}
+                    className="shrink-0 text-lime-200 transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
               </div>
             </div>
           </motion.div>
