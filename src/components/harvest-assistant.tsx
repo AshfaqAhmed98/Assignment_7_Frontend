@@ -54,10 +54,14 @@ export function HarvestAssistant() {
     setError(null);
     setIsSending(true);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 30_000);
+
     try {
       const response = await authenticatedFetch("/api/ai/harvest-assistant", {
         method: "POST",
         credentials: "include",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: nextMessages }),
       });
@@ -84,6 +88,12 @@ export function HarvestAssistant() {
         [...current, { role: "assistant" as const, text: answer }].slice(-8),
       );
     } catch (requestError: unknown) {
+      if (requestError instanceof DOMException && requestError.name === "AbortError") {
+        const message = "The Harvest Assistant took too long to respond. Please try again.";
+        setError(message);
+        toast.error(message);
+        return;
+      }
       const message =
         requestError instanceof Error
           ? requestError.message
@@ -91,6 +101,7 @@ export function HarvestAssistant() {
       setError(message);
       toast.error(message);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsSending(false);
     }
   }

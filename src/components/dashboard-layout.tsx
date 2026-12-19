@@ -129,7 +129,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         const requestedRole = pathname.split("/")[2];
         if (requestedRole !== role && pathname !== "/dashboard/profile") {
           const dashboardPath = getUserDashboardPath({ role });
-          setPathname(dashboardPath);
           router.replace(dashboardPath);
           return;
         }

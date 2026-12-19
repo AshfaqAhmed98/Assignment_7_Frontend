@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useSyncExternalStore,
+  useState,
   type ReactNode,
 } from "react";
 
@@ -331,34 +331,36 @@ type SitePreferences = {
 
 const SitePreferencesContext = createContext<SitePreferences | null>(null);
 
-function subscribeToPreferences(onChange: () => void) {
-  window.addEventListener("krishihaat-preferences-change", onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener("krishihaat-preferences-change", onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
-function getStoredLanguage(): SiteLanguage {
-  return window.localStorage.getItem("krishihaat-language") === "bn" ? "bn" : "en";
-}
-
-function getStoredTheme(): SiteTheme {
-  return window.localStorage.getItem("krishihaat-theme") === "dark" ? "dark" : "light";
-}
-
 export function SitePreferencesProvider({ children }: { children: ReactNode }) {
-  const language = useSyncExternalStore(
-    subscribeToPreferences,
-    getStoredLanguage,
-    (): SiteLanguage => "en",
-  );
-  const theme = useSyncExternalStore(
-    subscribeToPreferences,
-    getStoredTheme,
-    (): SiteTheme => "light",
-  );
+  const [language, setLanguageState] = useState<SiteLanguage>("en");
+  const [theme, setThemeState] = useState<SiteTheme>("light");
+
+  useEffect(() => {
+    const readPreferences = () => {
+      setLanguageState(
+        window.localStorage.getItem("krishihaat-language") === "bn" ? "bn" : "en",
+      );
+      const storedTheme = window.localStorage.getItem("krishihaat-theme");
+      setThemeState(
+        storedTheme === "dark" || storedTheme === "light"
+          ? storedTheme
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light",
+      );
+    };
+
+    readPreferences();
+    window.addEventListener("krishihaat-preferences-change", readPreferences);
+    window.addEventListener("storage", readPreferences);
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    mediaQuery.addEventListener("change", readPreferences);
+    return () => {
+      window.removeEventListener("krishihaat-preferences-change", readPreferences);
+      window.removeEventListener("storage", readPreferences);
+      mediaQuery.removeEventListener("change", readPreferences);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -368,9 +370,11 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   const setLanguage = useCallback((next: SiteLanguage) => {
+    setLanguageState(next);
     window.localStorage.setItem("krishihaat-language", next);
     window.dispatchEvent(new Event("krishihaat-preferences-change"));
   }, []);
@@ -381,6 +385,7 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const next = theme === "light" ? "dark" : "light";
+    setThemeState(next);
     window.localStorage.setItem("krishihaat-theme", next);
     window.dispatchEvent(new Event("krishihaat-preferences-change"));
   }, [theme]);
