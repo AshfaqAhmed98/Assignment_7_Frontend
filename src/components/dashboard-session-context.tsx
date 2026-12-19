@@ -16,12 +16,6 @@ export type DashboardUser = {
 
 const DashboardSessionContext = createContext<DashboardUser | null>(null);
 
-export function notifyDashboardPathChange(pathname: string): void {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("dashboard-path-change", { detail: pathname }));
-  }
-}
-
 export function notifyDashboardProfileChange(
   profile: Pick<DashboardUser, "name" | "phone" | "district" | "address" | "farmName" | "image">,
 ): void {

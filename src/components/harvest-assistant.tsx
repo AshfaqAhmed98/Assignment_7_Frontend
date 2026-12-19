@@ -233,7 +233,7 @@ export function HarvestAssistant() {
                 <button
                   type="submit"
                   disabled={isSending || question.trim().length < 1}
-                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-800 text-white shadow-sm transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:bg-stone-300"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-800 text-white shadow-sm transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:bg-stone-300 dark:disabled:bg-[#46564c] dark:disabled:text-[#edf4ef]"
                   aria-label={t("Send question")}
                 >
                   {isSending ? (

@@ -12,28 +12,28 @@ const cards = [
     key: "totalUsers",
     hint: "All registered marketplace accounts",
     icon: UsersRound,
-    tone: "bg-sky-50 text-sky-800",
+    tone: "bg-sky-50 text-sky-800 kh-dashboard-stat-icon--sky",
   },
   {
     label: "Total Operators",
     key: "totalOperators",
     hint: "Registered operator accounts",
     icon: ChartNoAxesColumnIncreasing,
-    tone: "bg-emerald-50 text-emerald-800",
+    tone: "bg-emerald-50 text-emerald-800 kh-dashboard-stat-icon--emerald",
   },
   {
     label: "Total Batches",
     key: "totalBatches",
     hint: "All harvest listings",
     icon: Boxes,
-    tone: "bg-lime-50 text-lime-900",
+    tone: "bg-lime-50 text-lime-900 kh-dashboard-stat-icon--lime",
   },
   {
     label: "Total Revenue",
     key: "totalRevenue",
     hint: "Valid payments",
     icon: Wallet,
-    tone: "bg-amber-50 text-amber-800",
+    tone: "bg-amber-50 text-amber-800 kh-dashboard-stat-icon--amber",
   },
 ] as const;
 
@@ -96,7 +96,7 @@ export function AdminOverview() {
                     : overview[key].toLocaleString("en-BD")}
                 </p>
               </div>
-              <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
+              <span className={`kh-dashboard-stat-icon flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
                 <Icon size={20} aria-hidden="true" />
               </span>
             </div>

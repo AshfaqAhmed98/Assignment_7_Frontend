@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { SitePreferenceControls } from "@/components/site-preference-controls";
@@ -97,14 +97,13 @@ function isActivePath(pathname: string, href: string): boolean {
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [pathname, setPathname] = useState(() =>
-    typeof window === "undefined" ? "" : window.location.pathname,
-  );
+  const pathname = usePathname();
   const [profile, setProfile] = useState<DashboardProfile | null>(null);
   const [authError, setAuthError] = useState("");
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const isMobileOpen = mobileMenuPath === pathname;
 
   useEffect(() => {
     let active = true;
@@ -156,17 +155,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   }, [pathname, router]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setPathname(window.location.pathname);
-      setIsMobileOpen(false);
-    };
-    const handleDashboardPathChange = (event: Event) => {
-      const path = (event as CustomEvent<unknown>).detail;
-      if (typeof path === "string") {
-        setPathname(path);
-        setIsMobileOpen(false);
-      }
-    };
     const handleProfileChange = (event: Event) => {
       const value = (event as CustomEvent<unknown>).detail;
       if (typeof value !== "object" || value === null) return;
@@ -181,40 +169,12 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       }
       setProfile((current) => current ? { ...current, ...update } : current);
     };
-    const handleNavigationClick = (event: MouseEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
-
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const anchor = target.closest("a[href]");
-      if (!(anchor instanceof HTMLAnchorElement) || anchor.target === "_blank") return;
-      const destination = new URL(anchor.href, window.location.href);
-      if (
-        destination.origin === window.location.origin &&
-        destination.pathname.startsWith("/dashboard/")
-      ) {
-        setPathname(destination.pathname);
-        setIsMobileOpen(false);
-      }
-    };
+    const handlePopState = () => setMobileMenuPath(null);
     window.addEventListener("popstate", handlePopState);
-    window.addEventListener("dashboard-path-change", handleDashboardPathChange);
     window.addEventListener("dashboard-profile-change", handleProfileChange);
-    document.addEventListener("click", handleNavigationClick, true);
     return () => {
       window.removeEventListener("popstate", handlePopState);
-      window.removeEventListener("dashboard-path-change", handleDashboardPathChange);
       window.removeEventListener("dashboard-profile-change", handleProfileChange);
-      document.removeEventListener("click", handleNavigationClick, true);
     };
   }, []);
 
@@ -306,7 +266,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         </button>
         <button
           type="button"
-          onClick={() => setIsMobileOpen(false)}
+          onClick={() => setMobileMenuPath(null)}
           aria-label="Close dashboard menu"
           className="flex size-9 items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 lg:hidden"
         >
@@ -323,8 +283,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               href={href}
               aria-current={active ? "page" : undefined}
               onClick={() => {
-                setIsMobileOpen(false);
-                setPathname(href);
+                setMobileMenuPath(null);
               }}
               title={isCollapsed ? label : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${
@@ -344,7 +303,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         <Link
           href="/"
           onClick={() => {
-            setIsMobileOpen(false);
+            setMobileMenuPath(null);
           }}
           title={isCollapsed ? "Back to Home" : undefined}
           className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-stone-600 hover:bg-stone-50 hover:text-emerald-800 ${
@@ -366,7 +325,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           <button
             type="button"
             aria-label="Close dashboard menu"
-            onClick={() => setIsMobileOpen(false)}
+            onClick={() => setMobileMenuPath(null)}
             className="absolute inset-0 bg-stone-950/35"
           />
           <div className="relative h-full w-[min(84vw,300px)] shadow-2xl">{sidebar}</div>
@@ -378,7 +337,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setIsMobileOpen(true)}
+              onClick={() => setMobileMenuPath(pathname)}
               aria-label="Open dashboard menu"
               className="flex size-10 items-center justify-center rounded-xl border border-stone-200 text-stone-700 lg:hidden"
             >

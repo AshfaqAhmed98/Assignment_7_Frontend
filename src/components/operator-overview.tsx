@@ -15,28 +15,28 @@ const cards = [
     key: "totalBatches",
     hint: "All harvest batches you have listed",
     icon: Leaf,
-    tone: "bg-sky-50 text-sky-800",
+    tone: "bg-sky-50 text-sky-800 kh-dashboard-stat-icon--sky",
   },
   {
     label: "Open Batches",
     key: "openBatches",
     hint: "Currently available to buyers",
     icon: Activity,
-    tone: "bg-emerald-50 text-emerald-800",
+    tone: "bg-emerald-50 text-emerald-800 kh-dashboard-stat-icon--emerald",
   },
   {
     label: "Total Kg Sold",
     key: "totalKgSold",
     hint: "Quantity sold across your batches",
     icon: PackagePlus,
-    tone: "bg-lime-50 text-lime-900",
+    tone: "bg-lime-50 text-lime-900 kh-dashboard-stat-icon--lime",
   },
   {
     label: "Total Revenue",
     key: "totalRevenue",
     hint: "Revenue from your harvest orders",
     icon: Wallet,
-    tone: "bg-amber-50 text-amber-800",
+    tone: "bg-amber-50 text-amber-800 kh-dashboard-stat-icon--amber",
   },
 ] as const;
 
@@ -130,7 +130,7 @@ export function OperatorOverview() {
                   <p className="text-sm font-semibold text-stone-500">{label}</p>
                   <p className="mt-3 text-2xl font-extrabold tracking-tight text-emerald-950">{value}</p>
                 </div>
-                <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
+                <span className={`kh-dashboard-stat-icon flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
                   <Icon size={20} aria-hidden="true" />
                 </span>
               </div>

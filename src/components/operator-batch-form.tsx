@@ -7,7 +7,6 @@ import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authenticatedFetch } from "@/lib/auth-token";
 import {
-  notifyDashboardPathChange,
   useDashboardSession,
 } from "@/components/dashboard-session-context";
 import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
@@ -216,7 +215,6 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
         payload,
       );
       toast.success(batchId ? "Batch updated successfully." : "Batch created successfully.");
-      notifyDashboardPathChange("/dashboard/operator/my-batches");
       router.push("/dashboard/operator/my-batches");
     } catch (cause: unknown) {
       const message = cause instanceof Error ? cause.message : "The batch could not be saved.";
