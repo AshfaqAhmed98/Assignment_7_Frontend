@@ -108,7 +108,7 @@ export function AboutPage() {
               {["Seasonal produce", "Clear batch details", "Local farm operators"].map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-950/10 bg-white/70 px-3.5 py-2 text-xs font-semibold text-emerald-950"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-950/10 bg-white/70 px-3.5 py-2 text-xs font-semibold text-emerald-950 dark:border-[#35443a] dark:bg-[#263329] dark:text-[#dce9df]"
                 >
                   <Check aria-hidden="true" size={14} className="text-emerald-700" />
                   {t(item)}
