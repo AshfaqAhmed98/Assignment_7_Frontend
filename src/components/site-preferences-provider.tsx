@@ -334,6 +334,7 @@ const SitePreferencesContext = createContext<SitePreferences | null>(null);
 export function SitePreferencesProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<SiteLanguage>("en");
   const [theme, setThemeState] = useState<SiteTheme>("light");
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
     const readPreferences = () => {
@@ -350,12 +351,16 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
       );
     };
 
-    readPreferences();
+    const mountedFrame = window.requestAnimationFrame(() => {
+      readPreferences();
+      setHasMounted(true);
+    });
     window.addEventListener("krishihaat-preferences-change", readPreferences);
     window.addEventListener("storage", readPreferences);
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     mediaQuery.addEventListener("change", readPreferences);
     return () => {
+      window.cancelAnimationFrame(mountedFrame);
       window.removeEventListener("krishihaat-preferences-change", readPreferences);
       window.removeEventListener("storage", readPreferences);
       mediaQuery.removeEventListener("change", readPreferences);
@@ -397,9 +402,9 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
       setLanguage,
       toggleLanguage,
       toggleTheme,
-      t: (text) => language === "bn" ? translations[text] ?? text : text,
+      t: (text) => hasMounted && language === "bn" ? translations[text] ?? text : text,
     }),
-    [language, setLanguage, theme, toggleLanguage, toggleTheme],
+    [language, setLanguage, theme, toggleLanguage, toggleTheme, hasMounted],
   );
 
   return (

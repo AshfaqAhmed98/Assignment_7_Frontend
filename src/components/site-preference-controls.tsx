@@ -1,12 +1,8 @@
 "use client";
 
 import { Languages, Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { useSitePreferences } from "@/components/site-preferences-provider";
-
-const subscribeToMounted = () => () => {};
-const getMountedSnapshot = () => true;
-const getServerMountedSnapshot = () => false;
 
 export function SitePreferenceControls({
   compact = false,
@@ -16,11 +12,12 @@ export function SitePreferenceControls({
   showLanguage?: boolean;
 }) {
   const { language, theme, toggleLanguage, toggleTheme, t } = useSitePreferences();
-  const hasMounted = useSyncExternalStore(
-    subscribeToMounted,
-    getMountedSnapshot,
-    getServerMountedSnapshot,
-  );
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setHasMounted(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div className={`flex items-center gap-1.5 ${compact ? "w-full" : ""}`}>

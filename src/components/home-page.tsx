@@ -84,8 +84,8 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
   const sectionViewport = { once: true, amount: 0.18 };
 
   return (
-    <main className="flex-1 overflow-x-clip bg-[#fbfaf5]">
-      <section className="relative isolate">
+    <main className="kh-home-page flex-1 overflow-x-clip bg-[#fbfaf5]">
+      <section className="kh-hero relative isolate">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_35%,rgba(196,220,150,0.28),transparent_38%),linear-gradient(180deg,#fbfaf5_0%,#f4f5e9_100%)]"
@@ -114,10 +114,10 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             <motion.h1
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeOut" }}
-              className="mt-7 w-full max-w-[720px] text-[clamp(2.2rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950"
+              className="mt-7 w-full max-w-[720px] text-[clamp(2.2rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950 dark:text-[#f2f7f3]"
             >
               {t("Pre-order this season's harvest,")}{" "}
-              <span className="relative block max-w-full text-emerald-700">
+              <span className="relative block max-w-full text-emerald-700 dark:text-[#86efac]">
                 {t("straight from the farmer.")}
                 <span
                   aria-hidden="true"
@@ -129,7 +129,7 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             <motion.p
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
-              className="mt-7 max-w-xl text-base leading-7 text-stone-600 sm:text-lg sm:leading-8"
+              className="mt-7 max-w-xl text-base leading-7 text-stone-600 dark:text-[#b8c6bc] sm:text-lg sm:leading-8"
             >
               {t("Know where your food comes from. Discover upcoming harvests, reserve fresh produce directly from local farmers, and support the people who grow it.")}
             </motion.p>

@@ -289,3 +289,45 @@ html.lang-bn body {
 .dark [class~="bg-[#fffdf8]"] {
   transition: background-color 180ms ease, border-color 180ms ease;
 }
+
+.dark .kh-home-page,
+.dark .kh-dashboard-shell,
+.dark .kh-dashboard-shell main {
+  background: var(--kh-page-background) !important;
+  color: var(--kh-text-primary);
+}
+
+.dark .kh-hero {
+  background:
+    radial-gradient(ellipse at 78% 35%, rgba(68, 104, 78, 0.22), transparent 38%),
+    linear-gradient(180deg, #111812 0%, #161f18 100%);
+}
+
+.dark .kh-hero h1 + p,
+.dark .kh-dashboard-shell p {
+  color: var(--kh-text-secondary);
+}
+
+.dark .kh-hero [class~="text-emerald-950"],
+.dark .kh-dashboard-shell [class~="text-emerald-950"] {
+  color: #edf4ef !important;
+}
+
+.dark .kh-hero [class~="text-emerald-900"],
+.dark .kh-hero [class~="text-emerald-800"],
+.dark .kh-hero [class~="text-emerald-700"] {
+  color: #86efac !important;
+}
+
+.dark .kh-dashboard-sidebar,
+.dark .kh-dashboard-header {
+  background: var(--kh-surface) !important;
+  border-color: var(--kh-border) !important;
+  color: var(--kh-text-primary);
+}
+
+.dark .kh-dashboard-sidebar [class~="text-stone-600"],
+.dark .kh-dashboard-header [class~="text-stone-600"],
+.dark .kh-dashboard-header [class~="text-stone-500"] {
+  color: var(--kh-text-secondary) !important;
+}

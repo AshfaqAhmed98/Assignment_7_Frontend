@@ -276,7 +276,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         : buyerNavigation;
   const sidebar = (
     <aside
-      className={`flex h-full flex-col border-r border-emerald-950/10 bg-white transition-[width] duration-200 ${
+      className={`kh-dashboard-sidebar flex h-full flex-col border-r border-emerald-950/10 bg-white transition-[width] duration-200 ${
         isCollapsed ? "w-[76px]" : "w-[260px]"
       }`}
     >
@@ -355,7 +355,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen flex-1 bg-[#fbfaf5]">
+    <div className="kh-dashboard-shell flex min-h-screen flex-1 bg-[#fbfaf5]">
       <div className="hidden shrink-0 lg:block">{sidebar}</div>
       {isMobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
@@ -370,7 +370,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-emerald-950/10 bg-white/95 px-4 backdrop-blur sm:px-7">
+        <header className="kh-dashboard-header sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-emerald-950/10 bg-white/95 px-4 backdrop-blur sm:px-7">
           <div className="flex items-center gap-3">
             <button
               type="button"
