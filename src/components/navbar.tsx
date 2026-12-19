@@ -133,14 +133,16 @@ export function Navbar(props: NavbarProps) {
           aria-label="KrishiHaat home"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <Image
-            src="/krishihaat-logo.svg"
-            alt=""
-            width={48}
-            height={48}
-            priority
-            className="size-12 shrink-0 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
-          />
+          <span className="relative flex size-16 shrink-0 items-center justify-center rounded-[18px] border border-emerald-950/10 bg-white p-2 shadow-[0_10px_28px_-16px_rgba(0,0,0,0.85)] ring-2 ring-white/90 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 dark:border-white/30 dark:bg-[#fffef8] dark:ring-white/25">
+            <Image
+              src="/krishihaat-logo.svg"
+              alt=""
+              fill
+              sizes="48px"
+              priority
+              className="object-contain p-1"
+            />
+          </span>
           <span className="flex flex-col">
             <span className="text-[20px] font-extrabold leading-tight tracking-[-0.045em] text-emerald-950 dark:text-[#edf4ef] sm:text-[22px]">
               Krishi<span className="text-emerald-700 dark:text-[#86efac]">Haat</span>
