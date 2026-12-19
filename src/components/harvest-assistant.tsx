@@ -124,7 +124,7 @@ export function HarvestAssistant() {
 
         <section
           aria-label="Harvest Assistant chat"
-          className="mt-8 overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white shadow-[0_24px_70px_-42px_rgba(18,68,46,0.45)]"
+          className="mt-8 overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white shadow-[0_24px_70px_-42px_rgba(18,68,46,0.45)] dark:border-[#35443a] dark:bg-[#182019]"
         >
           <div className="flex items-center gap-3 border-b border-stone-100 bg-[#fffdf8] px-5 py-4 sm:px-7">
             <span className="flex size-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">

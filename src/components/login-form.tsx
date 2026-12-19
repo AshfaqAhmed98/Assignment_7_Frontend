@@ -228,7 +228,7 @@ export function LoginForm() {
     : "";
 
   return (
-    <section className="w-full max-w-[520px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)]">
+    <section className="w-full max-w-[520px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)] dark:border-[#35443a] dark:bg-[#182019]">
       <div className="relative overflow-hidden bg-[#073d2c] px-6 py-7 text-white sm:px-9 sm:py-8">
         <div
           aria-hidden="true"
