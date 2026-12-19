@@ -51,6 +51,14 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+  --kh-page-background: #fbfaf5;
+  --kh-surface: #ffffff;
+  --kh-surface-soft: #fffdf8;
+  --kh-text-primary: #17211a;
+  --kh-text-secondary: #57534e;
+  --kh-border: #e7e5e4;
+  --kh-accent: #166534;
+  --kh-accent-soft: #ecfdf5;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -86,6 +94,14 @@
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
+  --kh-page-background: #111812;
+  --kh-surface: #182019;
+  --kh-surface-soft: #1d281f;
+  --kh-text-primary: #edf4ef;
+  --kh-text-secondary: #b8c6bc;
+  --kh-border: #35443a;
+  --kh-accent: #86efac;
+  --kh-accent-soft: #203428;
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -130,12 +146,18 @@
 }
 
 @layer components {
+  .kh-page {
+    background: var(--kh-page-background);
+  }
+
   .kh-page-heading {
-    @apply text-4xl font-extrabold tracking-tight text-emerald-950 sm:text-5xl;
+    @apply text-4xl font-extrabold tracking-tight sm:text-5xl;
+    color: var(--kh-text-primary);
   }
 
   .kh-section-heading {
-    @apply text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl;
+    @apply text-3xl font-extrabold tracking-tight sm:text-4xl;
+    color: var(--kh-text-primary);
   }
 
   .kh-button-primary {
@@ -153,14 +175,12 @@ html.lang-bn body {
 
 .dark body,
 .dark main {
-  background-color: #111a14;
-  color: #e5eee7;
+  background-color: var(--kh-page-background);
+  color: var(--kh-text-primary);
 }
 
-.dark .kh-page-heading,
-.dark .kh-section-heading,
 .dark .kh-button-secondary {
-  color: #e5eee7;
+  color: var(--kh-text-primary);
 }
 
 .dark .kh-button-secondary {
