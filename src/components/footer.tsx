@@ -84,8 +84,8 @@ export function Footer() {
       <div className="relative mx-auto max-w-[1440px] px-5 pb-7 pt-10 sm:px-8 sm:pt-14 lg:px-10">
         <div className="grid gap-7 rounded-[28px] border border-white/10 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-5 shadow-[0_24px_70px_-45px_rgba(0,0,0,0.8)] sm:p-7 md:grid-cols-[1fr_auto] md:items-center md:gap-8 md:p-8">
           <div className="flex items-start gap-4 sm:items-center">
-            <span className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950 shadow-[0_8px_24px_-12px_rgba(190,242,100,0.8)] sm:flex">
-              <Sprout aria-hidden="true" size={23} />
+            <span className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-lime-300 text-[#063c2d] shadow-[0_8px_24px_-12px_rgba(190,242,100,0.8)] sm:flex">
+              <Sprout aria-hidden="true" size={23} strokeWidth={2.2} />
             </span>
             <div>
               <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-lime-200">
@@ -102,13 +102,13 @@ export function Footer() {
           </div>
           <Link
             href="/batches"
-            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime-300 px-5 py-3 text-sm font-bold text-emerald-950 shadow-[0_10px_28px_-15px_rgba(190,242,100,0.8)] transition-all hover:-translate-y-0.5 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-lime-300 px-5 py-3 text-sm font-bold !text-[#063c2d] shadow-[0_10px_28px_-15px_rgba(190,242,100,0.8)] transition-all hover:-translate-y-0.5 hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
           >
             {t("Explore harvests")}
             <ArrowRight
               aria-hidden="true"
               size={17}
-              className="transition-transform group-hover:translate-x-0.5"
+              className="text-[#063c2d] transition-transform group-hover:translate-x-0.5"
             />
           </Link>
         </div>

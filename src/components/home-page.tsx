@@ -553,13 +553,13 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             </p>
             <Link
               href="/batches"
-              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-sm font-bold text-emerald-950 transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-sm font-bold !text-[#063c2d] transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
             >
               {t("Find your next harvest")}
               <ArrowRight
                 aria-hidden="true"
                 size={16}
-                className="transition-transform group-hover:translate-x-1"
+                className="text-[#063c2d] transition-transform group-hover:translate-x-1"
               />
             </Link>
           </motion.div>
@@ -583,8 +583,8 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                 transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
                 className="rounded-[22px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:min-h-56"
               >
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
-                  <Icon aria-hidden="true" size={21} />
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-[#063c2d]">
+                  <Icon aria-hidden="true" size={21} strokeWidth={2.2} />
                 </span>
                 <h3 className="mt-5 text-base font-extrabold">{t(title)}</h3>
                 <p className="mt-2 text-sm leading-6 text-emerald-50/70">{t(description)}</p>
