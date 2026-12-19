@@ -470,3 +470,63 @@ html.lang-bn body {
 .dark [class~="bg-lime-300"][class~="text-emerald-950"] {
   color: #063c2d !important;
 }
+
+.dark [class~="hover:bg-white"]:hover {
+  background-color: #1d2b22 !important;
+}
+
+.dark [class~="hover:bg-stone-50"]:hover,
+.dark [class~="hover:bg-stone-100"]:hover,
+.dark [class~="hover:bg-emerald-50"]:hover,
+.dark [class~="hover:bg-emerald-50/30"]:hover {
+  background-color: #203428 !important;
+}
+
+.dark [class~="hover:bg-emerald-100"]:hover,
+.dark [class~="hover:bg-stone-200"]:hover {
+  background-color: #293a2f !important;
+}
+
+.dark [class~="hover:bg-lime-200"]:hover {
+  background-color: #c4ee83 !important;
+}
+
+.dark [class~="hover:bg-sky-50"]:hover {
+  background-color: #123247 !important;
+}
+
+.dark [class~="hover:bg-amber-50"]:hover {
+  background-color: #3b2b15 !important;
+}
+
+.dark [class~="hover:bg-red-50"]:hover {
+  background-color: #3b2525 !important;
+}
+
+.dark [class~="hover:text-emerald-950"]:hover,
+.dark [class~="hover:text-emerald-900"]:hover,
+.dark [class~="hover:text-emerald-800"]:hover {
+  color: #86efac !important;
+}
+
+.dark [class~="hover:text-red-700"]:hover {
+  color: #fca5a5 !important;
+}
+
+.dark [class~="hover:border-stone-300"]:hover {
+  border-color: #64756a !important;
+}
+
+.dark [class~="hover:border-emerald-200"]:hover,
+.dark [class~="hover:border-emerald-300"]:hover,
+.dark [class~="hover:border-emerald-400"]:hover {
+  border-color: #6b9476 !important;
+}
+
+.dark [class~="hover:border-red-200"]:hover {
+  border-color: #a14b4b !important;
+}
+
+.dark .kh-button-secondary:hover {
+  border-color: #6b9476;
+}

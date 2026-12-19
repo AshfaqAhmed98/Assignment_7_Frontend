@@ -4,6 +4,7 @@ import { LoaderCircle, UserRound } from "lucide-react";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { ImageUpload } from "@/components/image-upload";
 import {
   notifyDashboardProfileChange,
   useDashboardSession,
@@ -191,7 +192,12 @@ function ProfileFields({ session }: { session: DashboardUser }) {
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="profile-photo" className={labelClass}>Photo URL</label>
+              <p className={labelClass}>Profile photo</p>
+              <ImageUpload
+                endpoint="/api/dashboard/profile/photo"
+                onUploaded={(imageUrl) => updateField("image", imageUrl)}
+              />
+              <label htmlFor="profile-photo" className={`${labelClass} mt-3`}>Or enter a photo URL</label>
               <input
                 id="profile-photo"
                 type="url"
@@ -201,7 +207,7 @@ function ProfileFields({ session }: { session: DashboardUser }) {
                 className={inputClass}
                 placeholder="https://example.com/photo.jpg"
               />
-              <p className="mt-1.5 text-xs text-stone-500">Leave blank to remove your profile photo.</p>
+              <p className="mt-1.5 text-xs text-stone-500">Leave the URL blank to remove your profile photo. Uploaded photos are saved when you save your profile.</p>
             </div>
             {session.role === "operator" && (
               <div className="sm:col-span-2">

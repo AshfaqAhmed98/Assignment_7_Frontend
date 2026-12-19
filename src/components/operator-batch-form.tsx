@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authenticatedFetch } from "@/lib/auth-token";
+import { ImageUpload } from "@/components/image-upload";
 import {
   useDashboardSession,
 } from "@/components/dashboard-session-context";
@@ -335,9 +336,14 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
               <p className="mt-1.5 text-xs text-stone-500">Gemini creates a draft from these listing details. Check it for accuracy before saving.</p>
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="batch-image" className={labelClassName}>Image URL</label>
-              <input id="batch-image" type="url" required value={values.imageUrl} onChange={(event) => updateField("imageUrl", event.target.value)} className={fieldClassName} placeholder="https://example.com/harvest.jpg" />
-              <p className="mt-1.5 text-xs text-stone-500">Enter a public image URL. Image uploads are not available.</p>
+              <p className={labelClassName}>Batch photo</p>
+              <ImageUpload
+                endpoint="/api/dashboard/operator/batches/photo"
+                onUploaded={(imageUrl) => updateField("imageUrl", imageUrl)}
+              />
+              <label htmlFor="batch-image" className={`${labelClassName} mt-3`}>Or enter an image URL</label>
+              <input id="batch-image" type="url" required maxLength={2048} value={values.imageUrl} onChange={(event) => updateField("imageUrl", event.target.value)} className={fieldClassName} placeholder="https://example.com/harvest.jpg" />
+              <p className="mt-1.5 text-xs text-stone-500">A photo is required. Upload one above or paste a public image URL.</p>
             </div>
             <div>
               <label htmlFor="batch-district" className={labelClassName}>District</label>
