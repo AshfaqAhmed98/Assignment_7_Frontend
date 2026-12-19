@@ -84,11 +84,11 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
   const sectionViewport = { once: true, amount: 0.18 };
 
   return (
-    <main className="kh-home-page flex-1 overflow-x-clip bg-[#fbfaf5]">
-      <section className="kh-hero relative isolate">
+    <main className="kh-home-page flex-1 overflow-x-clip bg-[#fbfaf5] dark:bg-[#111812]">
+      <section className="kh-hero relative isolate dark:bg-[#111812]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_35%,rgba(196,220,150,0.28),transparent_38%),linear-gradient(180deg,#fbfaf5_0%,#f4f5e9_100%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_35%,rgba(196,220,150,0.28),transparent_38%),linear-gradient(180deg,#fbfaf5_0%,#f4f5e9_100%)] dark:bg-[radial-gradient(ellipse_at_78%_35%,rgba(68,104,78,0.22),transparent_38%),linear-gradient(180deg,#111812_0%,#161f18_100%)]"
         />
         <div className="mx-auto grid min-w-0 min-h-[650px] max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:py-24">
           <motion.div
@@ -105,7 +105,7 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             <motion.div
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm dark:border-[#35443a] dark:bg-[#263329]/95 dark:text-[#86efac]"
             >
               <Sprout aria-hidden="true" size={15} className="text-emerald-700" />
               {t("Fresh from Bangladesh")}
@@ -114,10 +114,10 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             <motion.h1
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeOut" }}
-              className="mt-7 w-full max-w-[720px] text-[clamp(2.2rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950 dark:text-[#f2f7f3]"
+              className="mt-7 w-full max-w-[720px] text-[clamp(2.2rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950 dark:!text-[#f2f7f3]"
             >
               {t("Pre-order this season's harvest,")}{" "}
-              <span className="relative block max-w-full text-emerald-700 dark:text-[#86efac]">
+              <span className="relative block max-w-full text-emerald-700 dark:!text-[#86efac]">
                 {t("straight from the farmer.")}
                 <span
                   aria-hidden="true"

@@ -89,7 +89,9 @@ export function Navbar(props: NavbarProps) {
                     : "text-stone-600 hover:bg-stone-50 hover:text-emerald-800"
                 }`
               : `relative rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
-                  active ? "text-emerald-950" : "text-stone-600 hover:text-emerald-800"
+                  active
+                    ? "text-emerald-950 dark:text-[#edf4ef]"
+                    : "text-stone-600 hover:text-emerald-800 dark:text-[#dce9df] dark:hover:text-[#86efac]"
                 }`
           }
         >
@@ -122,7 +124,7 @@ export function Navbar(props: NavbarProps) {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-emerald-950/[0.08] bg-[#fffdf8]/95 shadow-[0_8px_30px_-22px_rgba(18,68,46,0.42)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-emerald-950/[0.08] bg-[#fffdf8]/95 shadow-[0_8px_30px_-22px_rgba(18,68,46,0.42)] backdrop-blur-xl dark:border-[#35443a] dark:bg-[#182019]/95">
       <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-900 via-emerald-500 to-amber-400" />
       <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-10">
         <Link
@@ -140,10 +142,10 @@ export function Navbar(props: NavbarProps) {
             className="size-12 shrink-0 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
           />
           <span className="flex flex-col">
-            <span className="text-[20px] font-extrabold leading-tight tracking-[-0.045em] text-emerald-950 sm:text-[22px]">
-              Krishi<span className="text-emerald-700">Haat</span>
+            <span className="text-[20px] font-extrabold leading-tight tracking-[-0.045em] text-emerald-950 dark:text-[#edf4ef] sm:text-[22px]">
+              Krishi<span className="text-emerald-700 dark:text-[#86efac]">Haat</span>
             </span>
-            <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.19em] text-stone-500 sm:block">
+            <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.19em] text-stone-500 dark:text-[#b8c6bc] sm:block">
               {t("Grown with care")}
             </span>
           </span>
@@ -151,7 +153,7 @@ export function Navbar(props: NavbarProps) {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 rounded-full border border-stone-200/70 bg-stone-100/80 p-1 lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-stone-200/70 bg-stone-100/80 p-1 dark:border-[#35443a] dark:bg-[#263329] lg:flex"
         >
           {renderPublicLinks()}
         </nav>
@@ -165,8 +167,8 @@ export function Navbar(props: NavbarProps) {
                 aria-current={pathname === "/login" ? "page" : undefined}
                 className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
                   pathname === "/login"
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-stone-700 hover:bg-stone-50 hover:text-emerald-800"
+                    ? "bg-emerald-50 text-emerald-800 dark:bg-[#203428] dark:text-[#86efac]"
+                    : "text-stone-700 hover:bg-stone-50 hover:text-emerald-800 dark:text-[#dce9df] dark:hover:bg-[#263329] dark:hover:text-[#86efac]"
                 }`}
               >
                 {t("Login")}

@@ -338,17 +338,21 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const readPreferences = () => {
-      setLanguageState(
-        window.localStorage.getItem("krishihaat-language") === "bn" ? "bn" : "en",
-      );
+      const nextLanguage =
+        window.localStorage.getItem("krishihaat-language") === "bn" ? "bn" : "en";
       const storedTheme = window.localStorage.getItem("krishihaat-theme");
-      setThemeState(
+      const nextTheme =
         storedTheme === "dark" || storedTheme === "light"
           ? storedTheme
           : window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
-            : "light",
-      );
+            : "light";
+
+      setLanguageState(nextLanguage);
+      setThemeState(nextTheme);
+      document.documentElement.classList.toggle("dark", nextTheme === "dark");
+      document.documentElement.style.colorScheme = nextTheme;
+      document.documentElement.dataset.theme = nextTheme;
     };
 
     const mountedFrame = window.requestAnimationFrame(() => {
@@ -392,6 +396,9 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
     const next = theme === "light" ? "dark" : "light";
     setThemeState(next);
     window.localStorage.setItem("krishihaat-theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    document.documentElement.style.colorScheme = next;
+    document.documentElement.dataset.theme = next;
     window.dispatchEvent(new Event("krishihaat-preferences-change"));
   }, [theme]);
 
