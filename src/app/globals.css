@@ -355,3 +355,51 @@ html.lang-bn body {
 .dark .kh-dashboard-header [class~="text-stone-500"] {
   color: var(--kh-text-secondary) !important;
 }
+
+.dark .kh-dashboard-shell table {
+  color: var(--kh-text-primary);
+}
+
+.dark .kh-dashboard-shell thead,
+.dark .kh-dashboard-shell [class~="bg-stone-50"] {
+  background-color: #1d2b22 !important;
+  color: #dce9df;
+}
+
+.dark .kh-dashboard-shell tbody tr {
+  border-color: #35443a;
+}
+
+.dark .kh-dashboard-shell [role="dialog"],
+.dark .kh-dashboard-shell [role="alertdialog"] {
+  background: #182019;
+  color: #edf4ef;
+  border-color: #35443a;
+}
+
+.dark .kh-dashboard-shell [class~="bg-white"] {
+  background-color: #182019 !important;
+}
+
+.dark .kh-dashboard-shell [class~="text-stone-900"],
+.dark .kh-dashboard-shell [class~="text-stone-800"],
+.dark .kh-dashboard-shell [class~="text-stone-700"],
+.dark .kh-dashboard-shell [class~="text-gray-900"],
+.dark .kh-dashboard-shell [class~="text-gray-800"],
+.dark .kh-dashboard-shell [class~="text-neutral-900"],
+.dark .kh-dashboard-shell [class~="text-neutral-800"] {
+  color: #edf4ef !important;
+}
+
+.dark .kh-dashboard-shell [class~="text-stone-600"],
+.dark .kh-dashboard-shell [class~="text-stone-500"],
+.dark .kh-dashboard-shell [class~="text-gray-600"],
+.dark .kh-dashboard-shell [class~="text-gray-500"] {
+  color: #b8c6bc !important;
+}
+
+.dark .kh-dashboard-shell [class~="border-stone-200"],
+.dark .kh-dashboard-shell [class~="border-stone-100"],
+.dark .kh-dashboard-shell [class~="border-emerald-950/10"] {
+  border-color: #35443a !important;
+}
