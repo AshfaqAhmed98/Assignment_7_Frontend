@@ -32,28 +32,28 @@ function getCards(data: DashboardOverview): StatCard[] {
       value: String(data.totalOrders ?? 0),
       hint: "All your pre-orders",
       icon: ClipboardList,
-      tone: "bg-sky-50 text-sky-800",
+      tone: "bg-sky-50 text-sky-800 kh-dashboard-stat-icon--sky",
     },
     {
       label: "Active Orders",
       value: String(data.activeOrders ?? 0),
       hint: "Confirmed or dispatched",
       icon: Activity,
-      tone: "bg-emerald-50 text-emerald-800",
+      tone: "bg-emerald-50 text-emerald-800 kh-dashboard-stat-icon--emerald",
     },
     {
       label: "Total Kg Purchased",
       value: `${(data.totalKgPurchased ?? 0).toLocaleString("en-BD")} kg`,
       hint: "Successfully paid orders",
       icon: Leaf,
-      tone: "bg-lime-50 text-lime-900",
+      tone: "bg-lime-50 text-lime-900 kh-dashboard-stat-icon--lime",
     },
     {
       label: "Total Spent",
       value: formatDashboardMoney(data.totalSpent ?? 0),
       hint: "Payments confirmed",
       icon: Wallet,
-      tone: "bg-amber-50 text-amber-800",
+      tone: "bg-amber-50 text-amber-800 kh-dashboard-stat-icon--amber",
     },
   ];
 }
@@ -128,7 +128,7 @@ export function DashboardOverview() {
                 <p className="text-sm font-semibold text-stone-500">{label}</p>
                 <p className="mt-3 text-2xl font-extrabold tracking-tight text-emerald-950">{value}</p>
               </div>
-              <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
+              <span className={`kh-dashboard-stat-icon flex size-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
                 <Icon size={20} aria-hidden="true" />
               </span>
             </div>

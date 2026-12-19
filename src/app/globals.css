@@ -446,3 +446,23 @@ html.lang-bn body {
 .dark .kh-dashboard-shell [class~="bg-stone-50"] [class~="text-stone-700"] {
   color: #dce9df !important;
 }
+
+.dark .kh-dashboard-shell .kh-dashboard-stat-icon--sky {
+  background-color: #123247 !important;
+  color: #7dd3fc !important;
+}
+
+.dark .kh-dashboard-shell .kh-dashboard-stat-icon--emerald {
+  background-color: #173a2b !important;
+  color: #86efac !important;
+}
+
+.dark .kh-dashboard-shell .kh-dashboard-stat-icon--lime {
+  background-color: #344018 !important;
+  color: #d9f99d !important;
+}
+
+.dark .kh-dashboard-shell .kh-dashboard-stat-icon--amber {
+  background-color: #3b2b15 !important;
+  color: #fcd34d !important;
+}
