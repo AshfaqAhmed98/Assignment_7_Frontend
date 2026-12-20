@@ -9,10 +9,20 @@ import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatAdminStatus, type AdminCrop, type AdminCropInput } from "@/lib/admin-dashboard";
 
+const cropCategories = [
+  "Fruit",
+  "Vegetable",
+  "Rice & Grain",
+  "Fish",
+  "Honey & Dairy",
+  "Spice",
+] as const;
+
 const blankCrop: AdminCropInput = {
   name: "",
   category: "",
   season: "",
+  description: "",
   imageUrl: "",
   status: "active",
 };
@@ -60,6 +70,7 @@ export function AdminCrops() {
       name: crop.name,
       category: crop.category,
       season: crop.season,
+      description: crop.description,
       imageUrl: crop.imageUrl,
       status: crop.status,
     });
@@ -73,10 +84,17 @@ export function AdminCrops() {
       name: form.name.trim(),
       category: form.category.trim(),
       season: form.season.trim(),
+      description: form.description.trim(),
       imageUrl: form.imageUrl.trim(),
     };
-    if (!payload.name || !payload.category || !payload.season || !payload.imageUrl) {
-      toast.error("Complete every crop field.");
+    if (
+      !payload.name ||
+      !cropCategories.some((category) => category === payload.category) ||
+      !payload.season ||
+      !payload.imageUrl ||
+      (!editing && !payload.description)
+    ) {
+      toast.error("Enter a name, category, season, image URL, and a description for new crops.");
       return;
     }
 
@@ -114,6 +132,7 @@ export function AdminCrops() {
           name: crop.name,
           category: crop.category,
           season: crop.season,
+          description: crop.description,
           imageUrl: crop.imageUrl,
           status,
         },
@@ -206,7 +225,14 @@ export function AdminCrops() {
                             <ImagePlus size={20} aria-hidden="true" />
                           </span>
                         )}
-                        <span className="font-bold text-stone-900">{crop.name}</span>
+                        <span>
+                          <span className="block font-bold text-stone-900">{crop.name}</span>
+                          {crop.description && (
+                            <span className="mt-0.5 block max-w-sm text-xs text-stone-500">
+                              {crop.description}
+                            </span>
+                          )}
+                        </span>
                       </div>
                     </td>
                     <td className="px-4 py-3.5 text-stone-700">{crop.category}</td>
@@ -269,12 +295,19 @@ export function AdminCrops() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="crop-category" className="mb-1.5 block text-sm font-semibold text-stone-800">Category</label>
-                  <input id="crop-category" required maxLength={80} value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))} className={inputClass} placeholder="e.g. Fruit" />
+                  <select id="crop-category" required value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))} className={inputClass}>
+                    <option value="" disabled>Select a category</option>
+                    {cropCategories.map((category) => <option key={category} value={category}>{category}</option>)}
+                  </select>
                 </div>
                 <div>
                   <label htmlFor="crop-season" className="mb-1.5 block text-sm font-semibold text-stone-800">Season</label>
                   <input id="crop-season" required maxLength={80} value={form.season} onChange={(event) => setForm((current) => ({ ...current, season: event.target.value }))} className={inputClass} placeholder="e.g. Summer" />
                 </div>
+              </div>
+              <div>
+                <label htmlFor="crop-description" className="mb-1.5 block text-sm font-semibold text-stone-800">Description</label>
+                <textarea id="crop-description" required={!editing} maxLength={500} rows={3} value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10" placeholder="A short description of this crop" />
               </div>
               <div>
                 <label htmlFor="crop-image" className="mb-1.5 block text-sm font-semibold text-stone-800">Image URL</label>

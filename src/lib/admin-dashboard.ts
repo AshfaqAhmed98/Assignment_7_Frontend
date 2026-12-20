@@ -10,8 +10,9 @@ export type AdminOverviewData = {
 export type AdminCrop = {
   id: string;
   name: string;
-  category: string;
+  category: AdminCropInput["category"];
   season: string;
+  description: string;
   imageUrl: string;
   status: "active" | "inactive";
   createdAt?: string;
@@ -22,6 +23,7 @@ export type AdminCropInput = {
   name: string;
   category: string;
   season: string;
+  description: string;
   imageUrl: string;
   status: "active" | "inactive";
 };
