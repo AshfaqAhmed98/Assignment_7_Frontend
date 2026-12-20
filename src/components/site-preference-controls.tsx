@@ -7,9 +7,11 @@ import { useSitePreferences } from "@/components/site-preferences-provider";
 export function SitePreferenceControls({
   compact = false,
   showLanguage = true,
+  showTheme = true,
 }: {
   compact?: boolean;
   showLanguage?: boolean;
+  showTheme?: boolean;
 }) {
   const { language, theme, toggleLanguage, toggleTheme, t } = useSitePreferences();
   const [hasMounted, setHasMounted] = useState(false);
@@ -35,33 +37,35 @@ export function SitePreferenceControls({
           {!hasMounted || language === "en" ? "বাংলা" : "English"}
         </button>
       )}
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={
-          t(
-            !hasMounted || theme === "light"
-              ? "Switch to dark mode"
-              : "Switch to light mode",
-          )
-        }
-        title={
-          t(
-            !hasMounted || theme === "light"
-              ? "Switch to dark mode"
-              : "Switch to light mode",
-          )
-        }
-        className={`flex size-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-emerald-300 hover:text-emerald-900 ${
-          compact ? "rounded-xl" : ""
-        }`}
-      >
-        {!hasMounted || theme === "light" ? (
-          <Moon aria-hidden="true" size={16} />
-        ) : (
-          <Sun aria-hidden="true" size={16} />
-        )}
-      </button>
+      {showTheme && (
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={
+            t(
+              !hasMounted || theme === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode",
+            )
+          }
+          title={
+            t(
+              !hasMounted || theme === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode",
+            )
+          }
+          className={`flex size-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-emerald-300 hover:text-emerald-900 ${
+            compact ? "rounded-xl" : ""
+          }`}
+        >
+          {!hasMounted || theme === "light" ? (
+            <Moon aria-hidden="true" size={16} />
+          ) : (
+            <Sun aria-hidden="true" size={16} />
+          )}
+        </button>
+      )}
     </div>
   );
 }

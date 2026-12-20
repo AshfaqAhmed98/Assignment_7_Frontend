@@ -238,16 +238,19 @@ export function Navbar(props: NavbarProps) {
           )}
         </div>
 
-        <button
-          type="button"
-          aria-label={t(mobileMenuOpen ? "Close navigation menu" : "Open navigation menu")}
-          aria-expanded={mobileMenuOpen}
-          aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          className="flex size-11 items-center justify-center rounded-xl border border-stone-200/80 bg-white text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 lg:hidden"
-        >
-          {mobileMenuOpen ? <X aria-hidden="true" size={23} /> : <Menu aria-hidden="true" size={23} />}
-        </button>
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <SitePreferenceControls showLanguage={false} />
+          <button
+            type="button"
+            aria-label={t(mobileMenuOpen ? "Close navigation menu" : "Open navigation menu")}
+            aria-expanded={mobileMenuOpen}
+            aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="flex size-11 items-center justify-center rounded-xl border border-stone-200/80 bg-white text-stone-700 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          >
+            {mobileMenuOpen ? <X aria-hidden="true" size={23} /> : <Menu aria-hidden="true" size={23} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -266,7 +269,7 @@ export function Navbar(props: NavbarProps) {
             >
               {renderPublicLinks(true)}
               <div className="mt-3 border-t border-stone-100 pt-3">
-                <SitePreferenceControls compact />
+                <SitePreferenceControls compact showTheme={false} />
               </div>
               <div className="mt-4 border-t border-stone-100 pt-4">
                 {props.user === null ? (

@@ -129,7 +129,7 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                 transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
               },
             }}
-            className="min-w-0 w-full max-w-2xl"
+            className="min-w-0 w-full max-w-2xl lg:col-start-1 lg:row-start-1"
           >
             <motion.div
               variants={riseIn}
@@ -188,32 +188,13 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
               </Link>
             </motion.div>
 
-            <motion.div
-              variants={riseIn}
-              transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
-              className="mt-12 grid max-w-xl grid-cols-3 border-t border-emerald-950/10 pt-5"
-            >
-              {highlights.map(({ value, label }, index) => (
-                <div
-                  key={value}
-                  className={
-                    index === 1
-                      ? "border-x border-emerald-950/10 px-4 sm:px-6"
-                      : "pr-4 sm:pr-6"
-                  }
-                >
-                  <p className="text-sm font-extrabold text-emerald-950 sm:text-base">{t(value)}</p>
-                  <p className="mt-1 text-[11px] leading-4 text-stone-500 sm:text-xs">{t(label)}</p>
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
 
           <motion.div
             initial={{ opacity: reduceMotion ? 1 : 0, scale: reduceMotion ? 1 : 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: reduceMotion ? 0 : 0.75, delay: reduceMotion ? 0 : 0.2 }}
-            className="relative mx-auto w-full max-w-[590px] lg:ml-auto"
+            className="relative mx-auto w-full max-w-[590px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:ml-auto"
           >
             <div
               aria-hidden="true"
@@ -351,6 +332,28 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
                 </Link>
               </div>
             </div>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={riseIn}
+            transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
+            className="grid max-w-xl grid-cols-3 border-t border-emerald-950/10 pt-5 lg:col-start-1 lg:row-start-2"
+          >
+            {highlights.map(({ value, label }, index) => (
+              <div
+                key={value}
+                className={
+                  index === 1
+                    ? "border-x border-emerald-950/10 px-4 sm:px-6"
+                    : "pr-4 sm:pr-6"
+                }
+              >
+                <p className="text-sm font-extrabold text-emerald-950 sm:text-base">{t(value)}</p>
+                <p className="mt-1 text-[11px] leading-4 text-stone-500 sm:text-xs">{t(label)}</p>
+              </div>
+            ))}
           </motion.div>
         </div>
       </section>
