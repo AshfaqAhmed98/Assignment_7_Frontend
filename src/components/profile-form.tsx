@@ -2,7 +2,7 @@
 
 import { LoaderCircle, UserRound } from "lucide-react";
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ImageUpload } from "@/components/image-upload";
 import {
@@ -40,6 +40,45 @@ function ProfileFields({ session }: { session: DashboardUser }) {
   });
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  const [googleAccountStatus, setGoogleAccountStatus] = useState<
+    "loading" | "linked" | "unlinked" | "error"
+  >("loading");
+  const [googleAccountError, setGoogleAccountError] = useState("");
+  const [isLinkingGoogle, setIsLinkingGoogle] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void authClient
+      .listAccounts()
+      .then(({ data, error: accountError }) => {
+        if (cancelled) return;
+        if (accountError) {
+          setGoogleAccountError(
+            accountError.message || "Could not check connected sign-in methods.",
+          );
+          setGoogleAccountStatus("error");
+          return;
+        }
+        setGoogleAccountStatus(
+          data?.some((account) => account.providerId === "google")
+            ? "linked"
+            : "unlinked",
+        );
+      })
+      .catch((cause: unknown) => {
+        if (cancelled) return;
+        setGoogleAccountError(
+          cause instanceof Error
+            ? cause.message
+            : "Could not check connected sign-in methods.",
+        );
+        setGoogleAccountStatus("error");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function updateField(field: keyof ProfileValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -94,6 +133,24 @@ function ProfileFields({ session }: { session: DashboardUser }) {
       toast.error(message);
     } finally {
       setIsSaving(false);
+    }
+  }
+
+  async function linkGoogleAccount() {
+    setIsLinkingGoogle(true);
+    try {
+      const { error: linkError } = await authClient.linkSocial({
+        provider: "google",
+        callbackURL: `${window.location.origin}/dashboard/profile`,
+      });
+      if (linkError) {
+        throw new Error(linkError.message || "Could not connect your Google account.");
+      }
+    } catch (cause: unknown) {
+      const message =
+        cause instanceof Error ? cause.message : "Could not connect your Google account.";
+      toast.error(message);
+      setIsLinkingGoogle(false);
     }
   }
 
@@ -244,6 +301,40 @@ function ProfileFields({ session }: { session: DashboardUser }) {
           </button>
         </div>
       </form>
+
+      <section className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+        <h3 className="font-bold text-emerald-950">Google sign-in</h3>
+        <p className="mt-1 text-sm text-stone-600">
+          Connect the Google account with the same email as this profile. After connecting it once,
+          you can use Google to sign in next time.
+        </p>
+        {googleAccountStatus === "loading" ? (
+          <p className="mt-4 inline-flex items-center gap-2 text-sm text-stone-600">
+            <LoaderCircle aria-hidden="true" size={16} className="animate-spin" />
+            Checking connected accounts…
+          </p>
+        ) : googleAccountStatus === "linked" ? (
+          <p className="mt-4 text-sm font-semibold text-emerald-800">
+            Google is connected to this account.
+          </p>
+        ) : googleAccountStatus === "error" ? (
+          <p role="alert" className="mt-4 text-sm text-red-700">
+            {googleAccountError}
+          </p>
+        ) : (
+          <button
+            type="button"
+            disabled={isLinkingGoogle}
+            onClick={() => void linkGoogleAccount()}
+            className="kh-button-primary mt-4"
+          >
+            {isLinkingGoogle && (
+              <LoaderCircle aria-hidden="true" size={16} className="animate-spin" />
+            )}
+            {isLinkingGoogle ? "Connecting…" : "Connect Google account"}
+          </button>
+        )}
+      </section>
     </section>
   );
 }
