@@ -223,7 +223,7 @@ export function BatchesListing({
               .replace("{end}", Math.min(page * 9, total).toLocaleString(locale))
               .replace("{total}", total.toLocaleString(locale))}
             </p>
-            <div className="mt-4 grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 grid auto-rows-fr grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
               {batches.map((batch, index) => (
                 <HarvestBatchCard key={batch.id} batch={batch} index={index} />
               ))}
