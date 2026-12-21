@@ -8,6 +8,7 @@ import { useDashboardSessionReady } from "@/components/dashboard-session-context
 import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatAdminStatus, type AdminCrop, type AdminCropInput } from "@/lib/admin-dashboard";
+import { isValidCropSeason } from "@/lib/crop-season";
 
 const cropCategories = [
   "Fruit",
@@ -95,6 +96,10 @@ export function AdminCrops() {
       (!editing && !payload.description)
     ) {
       toast.error("Enter a name, category, season, image URL, and a description for new crops.");
+      return;
+    }
+    if (!isValidCropSeason(payload.season)) {
+      toast.error("Enter a month range such as May to July, or Year-round.");
       return;
     }
 
@@ -302,7 +307,7 @@ export function AdminCrops() {
                 </div>
                 <div>
                   <label htmlFor="crop-season" className="mb-1.5 block text-sm font-semibold text-stone-800">Season</label>
-                  <input id="crop-season" required maxLength={80} value={form.season} onChange={(event) => setForm((current) => ({ ...current, season: event.target.value }))} className={inputClass} placeholder="e.g. Summer" />
+                  <input id="crop-season" required maxLength={80} value={form.season} onChange={(event) => setForm((current) => ({ ...current, season: event.target.value }))} className={inputClass} placeholder="e.g. May to July or Year-round" />
                 </div>
               </div>
               <div>

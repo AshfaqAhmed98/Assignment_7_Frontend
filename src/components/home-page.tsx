@@ -16,6 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { HarvestBatchCard } from "@/components/harvest-batch-card";
+import { isCropInSeason } from "@/lib/crop-season";
 import { useSitePreferences } from "@/components/site-preferences-provider";
 import type { ActiveCrop } from "@/lib/crops";
 import type { OpenHarvestBatch } from "@/lib/home-batches";
@@ -93,11 +94,21 @@ type HomePageProps = {
   batchesError?: string;
   crops: ActiveCrop[];
   cropsError?: string;
+  currentMonth: number;
 };
 
-export function HomePage({ batches, batchesError, crops, cropsError }: HomePageProps) {
+export function HomePage({
+  batches,
+  batchesError,
+  crops,
+  cropsError,
+  currentMonth,
+}: HomePageProps) {
   const { t } = useSitePreferences();
   const reduceMotion = useReducedMotion();
+  const inSeasonCrops = crops.filter((crop) =>
+    isCropInSeason(crop.season, currentMonth),
+  );
   const [heroStepIndex, setHeroStepIndex] = useState(0);
   const activeHeroStep = heroStorySteps[heroStepIndex];
   const riseIn = {
@@ -378,7 +389,7 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
               {t("Crops in season")}
             </h2>
             <p className="mt-3 text-sm leading-6 text-stone-600 sm:text-base">
-              {t("Explore the crops local growers bring to KrishiHaat.")}
+              {t("Explore crops that are in season in Bangladesh this month.")}
             </p>
           </motion.div>
 
@@ -389,14 +400,18 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
             >
               {t(cropsError)}
             </div>
-          ) : crops.length === 0 ? (
+          ) : inSeasonCrops.length === 0 ? (
             <div className="mt-9 rounded-2xl border border-dashed border-emerald-900/20 bg-white px-5 py-12 text-center">
               <Sprout aria-hidden="true" size={30} className="mx-auto text-emerald-700" />
               <h3 className="mt-3 text-lg font-bold text-emerald-950">
-                {t("Crops are being added")}
+                {crops.length === 0
+                  ? t("Crops are being added")
+                  : t("No crops are in season right now.")}
               </h3>
               <p className="mt-2 text-sm text-stone-600">
-                {t("Please check back soon to explore local produce.")}
+                {crops.length === 0
+                  ? t("Please check back soon to explore local produce.")
+                  : t("Check back as seasons change.")}
               </p>
             </div>
           ) : (
@@ -412,7 +427,7 @@ export function HomePage({ batches, batchesError, crops, cropsError }: HomePageP
               }}
               className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4"
             >
-              {crops.map((crop) => (
+              {inSeasonCrops.map((crop) => (
                 <motion.article
                   key={crop.id}
                   variants={riseIn}

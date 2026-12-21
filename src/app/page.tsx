@@ -6,6 +6,12 @@ import { getActiveCrops } from "@/lib/crops";
 
 async function HomeContent() {
   await connection();
+  const currentMonth = Number(
+    new Intl.DateTimeFormat("en-US", {
+      month: "numeric",
+      timeZone: "Asia/Dhaka",
+    }).format(new Date()),
+  );
   const [batchResult, cropResult] = await Promise.all([
     getLatestOpenBatches(),
     getActiveCrops(),
@@ -16,6 +22,7 @@ async function HomeContent() {
       batchesError={batchResult.error}
       crops={cropResult.crops}
       cropsError={cropResult.error}
+      currentMonth={currentMonth}
     />
   );
 }
