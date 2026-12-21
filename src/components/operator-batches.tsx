@@ -272,7 +272,8 @@ function BatchActions({
   onAction: (action: "dispatched" | "delivered") => void;
 }) {
   const canEdit = batch.status === "open";
-  const canDelete = batch.status === "open" && batch.soldKg === 0;
+  const canDelete =
+    (batch.status === "open" || batch.status === "cancelled") && batch.soldKg === 0;
   const canCancel = batch.status === "open";
   const canDispatch = batch.status === "open";
   const canDeliver = batch.status === "dispatched";
