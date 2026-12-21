@@ -416,7 +416,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
         </label>
         <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${
           paymentProvider === "stripe"
-            ? "border-indigo-600 bg-indigo-50"
+            ? "border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-[#1b2a3c]"
             : "border-stone-200 bg-white"
         }`}>
           <input
@@ -428,11 +428,11 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
             className="mt-1 accent-indigo-700"
           />
           <span>
-            <span className="block text-sm font-bold text-stone-800">
-              {t("Stripe (test mode)")}
+            <span className="block text-sm font-bold text-stone-800 dark:text-[#edf4ef]">
+              {t("Stripe")}
             </span>
-            <span className="mt-0.5 block text-xs text-stone-500">
-              {t("Pay by card using Stripe test checkout")}
+            <span className="mt-0.5 block text-xs text-stone-500 dark:text-[#b8c6bc]">
+              {t("Pay by card using Stripe")}
             </span>
           </span>
         </label>
@@ -472,7 +472,7 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
           </>
         ) : (
           <>
-            {t(paymentProvider === "stripe" ? "Continue with Stripe (test mode)" : "Continue to SSLCommerz")}
+            {t(paymentProvider === "stripe" ? "Continue with Stripe" : "Continue to SSLCommerz")}
             <ArrowRight aria-hidden="true" size={17} />
           </>
         )}
