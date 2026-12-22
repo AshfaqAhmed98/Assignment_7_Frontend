@@ -1,10 +1,13 @@
 "use client";
 
-import { LoaderCircle, ShieldCheck, UserRound } from "lucide-react";
+import { LoaderCircle, ShieldCheck, Trash2, UserRound } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import {
+  useDashboardSession,
+  useDashboardSessionReady,
+} from "@/components/dashboard-session-context";
 import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
 import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatAdminDate, formatAdminStatus, type AdminUser } from "@/lib/admin-dashboard";
@@ -27,11 +30,14 @@ function initials(name: string) {
 }
 
 export function AdminUsers() {
+  const currentUser = useDashboardSession();
   const sessionReady = useDashboardSessionReady();
   const [role, setRole] = useState<(typeof roleFilters)[number]["value"]>("all");
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isUpdating, setIsUpdating] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<AdminUser | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -69,6 +75,24 @@ export function AdminUsers() {
       toast.error(cause instanceof Error ? cause.message : "Operator verification could not be updated.");
     } finally {
       setIsUpdating(null);
+    }
+  }
+
+  async function deleteUser() {
+    if (!deleting) return;
+    setIsDeleting(true);
+    try {
+      await mutateDashboardData(
+        `/admin/users/${encodeURIComponent(deleting.id)}`,
+        "DELETE",
+      );
+      setUsers((current) => current.filter((user) => user.id !== deleting.id));
+      toast.success(`${deleting.name}'s account was deleted.`);
+      setDeleting(null);
+    } catch (cause: unknown) {
+      toast.error(cause instanceof Error ? cause.message : "The user account could not be deleted.");
+    } finally {
+      setIsDeleting(false);
     }
   }
 
@@ -162,27 +186,80 @@ export function AdminUsers() {
                       ) : <span className="text-stone-400">—</span>}
                     </td>
                     <td className="px-4 py-3.5">
-                      {user.role === "operator" ? (
-                        <button
-                          type="button"
-                          disabled={isUpdating === user.id}
-                          onClick={() => void setVerification(user)}
-                          className={`inline-flex min-h-9 min-w-24 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold disabled:opacity-50 ${
-                            user.isVerified
-                              ? "border-amber-200 text-amber-800 hover:bg-amber-50"
-                              : "border-emerald-200 text-emerald-800 hover:bg-emerald-50"
-                          }`}
-                        >
-                          {isUpdating === user.id && <LoaderCircle size={13} className="animate-spin" aria-hidden="true" />}
-                          {user.isVerified ? "Unverify" : "Verify"}
-                        </button>
-                      ) : <span className="text-stone-400">—</span>}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {user.role === "operator" && (
+                          <button
+                            type="button"
+                            disabled={isUpdating === user.id}
+                            onClick={() => void setVerification(user)}
+                            className={`inline-flex min-h-9 min-w-24 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold disabled:opacity-50 ${
+                              user.isVerified
+                                ? "border-amber-200 text-amber-800 hover:bg-amber-50"
+                                : "border-emerald-200 text-emerald-800 hover:bg-emerald-50"
+                            }`}
+                          >
+                            {isUpdating === user.id && <LoaderCircle size={13} className="animate-spin" aria-hidden="true" />}
+                            {user.isVerified ? "Unverify" : "Verify"}
+                          </button>
+                        )}
+                        {user.email.toLowerCase() === currentUser?.email.toLowerCase() ? (
+                          <span className="text-xs text-stone-400">Current account</span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={isDeleting}
+                            onClick={() => setDeleting(user)}
+                            aria-label={`Delete ${user.name}`}
+                            className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-red-200 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            <Trash2 size={13} aria-hidden="true" />
+                            Delete
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {deleting && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-stone-950/45 p-4">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="user-delete-title"
+            className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-[#355372] dark:bg-[#142338]"
+          >
+            <h3 id="user-delete-title" className="text-xl font-extrabold text-emerald-950 dark:text-[#edf4ff]">
+              Delete {deleting.name}&apos;s account?
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-[#b8c9dd]">
+              This permanently removes the account and signs out its sessions. Order and payment history will be kept. Operators who still own harvest batches cannot be deleted.
+            </p>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={() => setDeleting(null)}
+                className="min-h-10 rounded-xl border border-stone-200 px-4 text-sm font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={() => void deleteUser()}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-red-700 px-4 text-sm font-bold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isDeleting && <LoaderCircle size={15} className="animate-spin" aria-hidden="true" />}
+                {isDeleting ? "Deleting…" : "Delete account"}
+              </button>
+            </div>
+          </section>
         </div>
       )}
     </section>
