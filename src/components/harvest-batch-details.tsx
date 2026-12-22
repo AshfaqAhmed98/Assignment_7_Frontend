@@ -14,10 +14,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { PreOrderForm } from "@/components/pre-order-form";
 import { useSitePreferences } from "@/components/site-preferences-provider";
+import { getLocalizedBatchTitle } from "@/lib/batch-title";
 import type { HarvestBatchDetails } from "@/lib/home-batches";
 
 type HarvestBatchDetailsViewProps = {
   batch: HarvestBatchDetails;
+};
+
+const categoryBadgeColors: Record<string, string> = {
+  Fruit: "bg-[#fff1cc] text-[#854d0e] dark:bg-[#4a3516] dark:text-[#ffd36a]",
+  Vegetable: "bg-[#e4f6e8] text-[#21643a] dark:bg-[#173c2a] dark:text-[#92e6a8]",
+  "Rice & Grain": "bg-[#f3ead4] text-[#715224] dark:bg-[#3f3523] dark:text-[#e9cf8b]",
+  Fish: "bg-[#dff4fa] text-[#0e5b73] dark:bg-[#153746] dark:text-[#83ddf3]",
+  "Honey & Dairy": "bg-[#fff0d9] text-[#8a4b12] dark:bg-[#483019] dark:text-[#ffd08a]",
+  Spice: "bg-[#f0e8ff] text-[#5b3b91] dark:bg-[#33244b] dark:text-[#cfadff]",
 };
 
 export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps) {
@@ -65,7 +75,12 @@ export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps)
                 <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-emerald-950">
                   {t(batch.cropName)}
                 </span>
-                <span className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-emerald-950">
+                <span
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+                    categoryBadgeColors[batch.category] ??
+                    "bg-white/95 text-emerald-950 dark:bg-[#1a2b3f] dark:text-[#dceeff]"
+                  }`}
+                >
                   {t(batch.category)}
                 </span>
               </div>
@@ -80,12 +95,12 @@ export function HarvestBatchDetailsView({ batch }: HarvestBatchDetailsViewProps)
               </span>
               <span className="inline-flex items-center gap-1.5 text-sm text-stone-600">
                 <MapPin aria-hidden="true" size={16} className="text-emerald-700" />
-                {batch.district}
+                {t(batch.district)}
               </span>
             </div>
 
             <h1 id="batch-title" className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-emerald-950 sm:text-4xl">
-              {batch.title}
+              {getLocalizedBatchTitle(batch, language === "bn", t)}
             </h1>
             <p className="mt-4 text-sm leading-7 text-stone-600 sm:text-base">
               {batch.description || t("{cropName} grown with care by {farmName}.")

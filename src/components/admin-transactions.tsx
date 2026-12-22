@@ -73,9 +73,9 @@ export function AdminTransactions() {
         </label>
       </div>
 
-      <article className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm dark:border-[#35443a] dark:!bg-none dark:!bg-[#1d2b22]">
-        <p className="text-sm font-semibold text-emerald-800 dark:!text-[#86efac]">Total valid revenue</p>
-        <p className="mt-2 text-3xl font-extrabold tracking-tight text-emerald-950 dark:!text-[#edf4ef]">
+      <article className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm dark:border-[#355372] dark:!bg-none dark:!bg-[#172b43]">
+        <p className="text-sm font-semibold text-emerald-800 dark:!text-[#55b4ff]">Total valid revenue</p>
+        <p className="mt-2 text-3xl font-extrabold tracking-tight text-emerald-950 dark:!text-[#edf4ff]">
           {formatDashboardMoney(response?.totalValidRevenue ?? 0)}
         </p>
       </article>

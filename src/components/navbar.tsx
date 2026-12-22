@@ -13,7 +13,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SitePreferenceControls } from "@/components/site-preference-controls";
 import { useSitePreferences } from "@/components/site-preferences-provider";
 
@@ -48,6 +48,59 @@ const roleLabels: Record<UserRole, string> = {
   admin: "Admin",
 };
 
+const particlePath =
+  "M6.937 3.846 7.75 1l.813 2.846a5.2 5.2 0 0 0 3.09 3.09L14.5 7.75l-2.847.813a5.2 5.2 0 0 0-3.09 3.09L7.75 14.5l-.813-2.847a5.2 5.2 0 0 0-3.09-3.09L1 7.75l2.847-.813a5.2 5.2 0 0 0 3.09-3.09Z";
+
+function SparkleParticles() {
+  return (
+    <span aria-hidden="true" className="kh-sparkle-particle-pen">
+      {Array.from({ length: 14 }, (_, index) => (
+        <svg key={index} viewBox="0 0 15 15" className="kh-sparkle-particle">
+          <path d={particlePath} />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+function SparkleLoginLink({
+  active,
+  label,
+  onClick,
+  className = "",
+}: {
+  active: boolean;
+  label: string;
+  onClick?: () => void;
+  className?: string;
+}) {
+  return (
+    <span className={`kh-sparkle-login-wrap ${className}`}>
+      <Link
+        href="/login"
+        aria-current={active ? "page" : undefined}
+        onClick={onClick}
+        className="kh-sparkle-login"
+      >
+        <span aria-hidden="true" className="kh-sparkle-glint" />
+        <span aria-hidden="true" className="kh-sparkle-backdrop" />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="kh-sparkle-icon"
+        >
+          <path d="M14.187 8.096 15 5.25l.813 2.846a6.1 6.1 0 0 0 4.09 4.09L22.75 13l-2.846.813a6.1 6.1 0 0 0-4.09 4.09L15 20.75l-.813-2.846a6.1 6.1 0 0 0-4.09-4.09L7.25 13l2.846-.813a6.1 6.1 0 0 0 4.09-4.09Z" />
+          <path d="m6 14.25-.259 1.035a4.4 4.4 0 0 1-3.206 3.206L1.5 18.75l1.035.259a4.4 4.4 0 0 1 3.206 3.206L6 23.25l.259-1.035a4.4 4.4 0 0 1 3.206-3.206L10.5 18.75l-1.035-.259a4.4 4.4 0 0 1-3.206-3.206Z" />
+          <path d="m6.5 3-.197.592a2.1 2.1 0 0 1-1.211 1.211L4.5 5l.592.197a2.1 2.1 0 0 1 1.211 1.211L6.5 7l.197-.592a2.1 2.1 0 0 1 1.211-1.211L8.5 5l-.592-.197a2.1 2.1 0 0 1-1.211-1.211Z" />
+        </svg>
+        <span className="kh-sparkle-label">{label}</span>
+      </Link>
+      <SparkleParticles />
+    </span>
+  );
+}
+
 function isCurrentRoute(pathname: string, href: string) {
   return href === "/"
     ? pathname === href
@@ -71,6 +124,14 @@ export function Navbar(props: NavbarProps) {
   const { t } = useSitePreferences();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [translationsReady, setTranslationsReady] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setTranslationsReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const translate = (text: string) => translationsReady ? t(text) : text;
 
   const renderPublicLinks = (mobile = false) =>
     publicLinks.map(({ label, href }) => {
@@ -85,25 +146,27 @@ export function Navbar(props: NavbarProps) {
             mobile
               ? `flex items-center justify-between rounded-xl px-4 py-3.5 text-[15px] font-medium transition-colors ${
                   active
-                    ? "bg-emerald-50 text-emerald-900"
-                    : "text-stone-600 hover:bg-stone-50 hover:text-emerald-800"
+                    ? "bg-gradient-to-r from-[#e1f1ff] to-[#efebff] text-[#075985] dark:from-[#123247] dark:to-[#282447] dark:text-[#8dcfff]"
+                    : "text-stone-600 hover:bg-sky-50 hover:text-emerald-800 dark:text-[#dceeff] dark:hover:bg-[#213650] dark:hover:text-[#8dcfff]"
                 }`
               : `relative rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
                   active
-                    ? "text-emerald-950 dark:text-[#edf4ef]"
-                    : "text-stone-600 hover:text-emerald-800 dark:text-[#dce9df] dark:hover:text-[#86efac]"
+                    ? "text-[#075985] dark:text-[#edf4ff]"
+                    : "text-stone-600 hover:text-emerald-800 dark:text-[#dceeff] dark:hover:text-[#55b4ff]"
                 }`
           }
         >
           {!mobile && active && (
             <motion.span
               layoutId="navbar-active-link"
-              className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-emerald-900/5"
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-[#dff2ff] via-[#edf6ff] to-[#eee9ff] shadow-sm ring-1 ring-[#098eed]/15 dark:from-[#123247] dark:via-[#172b43] dark:to-[#282447]"
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
             />
           )}
-          <span className={!mobile && active ? "relative z-10" : ""}>{t(label)}</span>
-          {mobile && active && <Leaf aria-hidden="true" size={16} className="text-emerald-700" />}
+          <span className={!mobile && active ? "relative z-10" : ""}>{translate(label)}</span>
+          {mobile && active && (
+            <Leaf aria-hidden="true" size={16} className="text-[#0875c5] dark:text-[#8dcfff]" />
+          )}
         </Link>
       );
     });
@@ -124,8 +187,8 @@ export function Navbar(props: NavbarProps) {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-emerald-950/[0.08] bg-[#fffdf8]/95 shadow-[0_8px_30px_-22px_rgba(18,68,46,0.42)] backdrop-blur-xl dark:border-[#35443a] dark:bg-[#182019]/95">
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-900 via-emerald-500 to-amber-400" />
+    <header className="sticky top-0 z-50 border-b border-[#d7e8f5]/80 bg-[linear-gradient(110deg,rgba(239,248,255,0.96)_0%,rgba(255,253,248,0.97)_52%,rgba(245,242,255,0.96)_100%)] shadow-[0_8px_30px_-22px_rgba(9,142,237,0.34)] backdrop-blur-xl dark:border-[#234969] dark:bg-[linear-gradient(110deg,rgba(16,24,39,0.97)_0%,rgba(23,43,67,0.97)_52%,rgba(32,33,63,0.97)_100%)]">
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#42d8d0] via-[#098eed] to-[#8b5cf6]" />
       <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-10">
         <Link
           href="/"
@@ -133,7 +196,7 @@ export function Navbar(props: NavbarProps) {
           aria-label="KrishiHaat home"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <span className="relative flex size-16 shrink-0 items-center justify-center rounded-[18px] border border-emerald-950/10 bg-white p-2 shadow-[0_10px_28px_-16px_rgba(0,0,0,0.85)] ring-2 ring-white/90 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 dark:border-white/30 dark:bg-[#fffef8] dark:ring-white/25">
+          <span className="relative flex size-16 shrink-0 items-center justify-center rounded-[18px] border border-[#cfe3f3] bg-white p-2 shadow-[0_10px_28px_-16px_rgba(9,142,237,0.28)] ring-2 ring-[#dbeafe] transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 dark:border-white/30 dark:bg-[#fffef8] dark:ring-[#4eabf0]/30">
             <Image
               src="/krishihaat-logo.svg"
               alt=""
@@ -144,18 +207,18 @@ export function Navbar(props: NavbarProps) {
             />
           </span>
           <span className="flex flex-col">
-            <span className="text-[20px] font-extrabold leading-tight tracking-[-0.045em] text-emerald-950 dark:text-[#edf4ef] sm:text-[22px]">
-              Krishi<span className="text-emerald-700 dark:text-[#86efac]">Haat</span>
+            <span className="text-[20px] font-extrabold leading-tight tracking-[-0.045em] text-emerald-950 dark:text-[#edf4ff] sm:text-[22px]">
+              Krishi<span className="text-emerald-700 dark:text-[#55b4ff]">Haat</span>
             </span>
             <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.19em] text-stone-500 dark:text-[#b8c6bc] sm:block">
-              {t("Grown with care")}
+              {translate("Grown with care")}
             </span>
           </span>
         </Link>
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 rounded-full border border-stone-200/70 bg-stone-100/80 p-1 dark:border-[#35443a] dark:bg-[#263329] lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-[#cfe3f3]/80 bg-[#eaf4fb]/75 p-1 dark:border-[#355372] dark:bg-[#102235]/75 lg:flex"
         >
           {renderPublicLinks()}
         </nav>
@@ -164,25 +227,15 @@ export function Navbar(props: NavbarProps) {
           <SitePreferenceControls />
           {props.user === null ? (
             <>
-              <Link
-                href="/login"
-                aria-current={pathname === "/login" ? "page" : undefined}
-                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
-                  pathname === "/login"
-                    ? "bg-emerald-50 text-emerald-800 dark:bg-[#203428] dark:text-[#86efac]"
-                    : "text-stone-700 hover:bg-stone-50 hover:text-emerald-800 dark:text-[#dce9df] dark:hover:bg-[#263329] dark:hover:text-[#86efac]"
-                }`}
-              >
-                {t("Login")}
-              </Link>
+              <SparkleLoginLink active={pathname === "/login"} label={translate("Login")} />
               <Link
                 href="/register"
                 aria-current={pathname === "/register" ? "page" : undefined}
-                className={`group inline-flex items-center gap-2 rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white shadow-[0_5px_14px_-7px_rgba(6,78,59,0.9)] transition-all hover:-translate-y-0.5 hover:bg-emerald-900 hover:shadow-[0_8px_18px_-8px_rgba(6,78,59,0.9)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
+                className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0875c5] via-[#098eed] to-[#6557d2] px-5 py-3 text-sm font-semibold text-white shadow-[0_5px_14px_-7px_rgba(9,142,237,0.58)] transition-all hover:-translate-y-0.5 hover:brightness-95 hover:shadow-[0_8px_18px_-8px_rgba(101,87,210,0.62)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
                   pathname === "/register" ? "ring-2 ring-emerald-300 ring-offset-2" : ""
                 }`}
               >
-                {t("Join KrishiHaat")}
+                {translate("Join KrishiHaat")}
                 <ArrowRight
                   aria-hidden="true"
                   size={15}
@@ -193,7 +246,7 @@ export function Navbar(props: NavbarProps) {
           ) : (
             <details className="group relative">
               <summary
-                aria-label={t("Open profile menu")}
+                aria-label={translate("Open profile menu")}
                 className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-stone-200/80 bg-white p-1 pr-3 shadow-sm transition-all hover:border-emerald-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 [&::-webkit-details-marker]:hidden"
               >
                 {profileImage}
@@ -212,7 +265,7 @@ export function Navbar(props: NavbarProps) {
                     {props.user.name}
                   </p>
                   <span className="mt-1 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                    {t(roleLabels[props.user.role])}
+                    {translate(roleLabels[props.user.role])}
                   </span>
                 </div>
                 <Link
@@ -223,7 +276,7 @@ export function Navbar(props: NavbarProps) {
                   className="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-stone-700 transition-colors hover:bg-emerald-50 hover:text-emerald-800"
                 >
                   <LayoutDashboard aria-hidden="true" size={17} />
-                  {t("Dashboard")}
+                  {translate("Dashboard")}
                 </Link>
                 <button
                   type="button"
@@ -231,7 +284,7 @@ export function Navbar(props: NavbarProps) {
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
                 >
                   <LogOut aria-hidden="true" size={17} />
-                  {t("Logout")}
+                  {translate("Logout")}
                 </button>
               </div>
             </details>
@@ -239,10 +292,10 @@ export function Navbar(props: NavbarProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
-          <SitePreferenceControls showLanguage={false} />
+          <SitePreferenceControls iconOnlyLanguage />
           <button
             type="button"
-            aria-label={t(mobileMenuOpen ? "Close navigation menu" : "Open navigation menu")}
+            aria-label={translate(mobileMenuOpen ? "Close navigation menu" : "Open navigation menu")}
             aria-expanded={mobileMenuOpen}
             aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
             onClick={() => setMobileMenuOpen((open) => !open)}
@@ -261,40 +314,31 @@ export function Navbar(props: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="overflow-hidden border-t border-stone-100 bg-[#fffdf8] shadow-lg shadow-stone-900/5 lg:hidden"
+            className="overflow-hidden border-t border-[#d7e8f5] bg-[linear-gradient(110deg,#f3f9ff_0%,#fffdf8_55%,#f6f3ff_100%)] shadow-lg shadow-stone-900/5 dark:border-[#234969] dark:bg-[linear-gradient(110deg,rgba(16,24,39,0.97)_0%,rgba(23,43,67,0.97)_52%,rgba(32,33,63,0.97)_100%)] lg:hidden"
           >
             <nav
               aria-label="Mobile navigation"
               className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6"
             >
               {renderPublicLinks(true)}
-              <div className="mt-3 border-t border-stone-100 pt-3">
-                <SitePreferenceControls compact showTheme={false} />
-              </div>
               <div className="mt-4 border-t border-stone-100 pt-4">
                 {props.user === null ? (
                   <div className="grid grid-cols-2 gap-3">
-                    <Link
-                      href="/login"
-                      aria-current={pathname === "/login" ? "page" : undefined}
+                    <SparkleLoginLink
+                      active={pathname === "/login"}
+                      label={translate("Login")}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`rounded-xl border px-4 py-3 text-center text-sm font-semibold transition-colors ${
-                        pathname === "/login"
-                          ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                          : "border-stone-200 text-stone-700 hover:bg-stone-50"
-                      }`}
-                    >
-                      {t("Login")}
-                    </Link>
+                      className="w-full"
+                    />
                     <Link
                       href="/register"
                       aria-current={pathname === "/register" ? "page" : undefined}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-900 ${
+                      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0875c5] via-[#098eed] to-[#6557d2] px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition-all hover:brightness-95 ${
                         pathname === "/register" ? "ring-2 ring-emerald-300 ring-offset-2" : ""
                       }`}
                     >
-                      {t("Join KrishiHaat")}
+                      {translate("Join KrishiHaat")}
                       <ArrowRight aria-hidden="true" size={15} />
                     </Link>
                   </div>
@@ -307,7 +351,7 @@ export function Navbar(props: NavbarProps) {
                           {props.user.name}
                         </p>
                         <span className="text-xs font-medium text-emerald-800">
-                          {t(roleLabels[props.user.role])}
+                          {translate(roleLabels[props.user.role])}
                         </span>
                       </div>
                     </div>
@@ -326,7 +370,7 @@ export function Navbar(props: NavbarProps) {
                       ) : (
                         <Leaf aria-hidden="true" size={17} />
                       )}
-                      {t("Dashboard")}
+                      {translate("Dashboard")}
                     </Link>
                     <button
                       type="button"
@@ -337,7 +381,7 @@ export function Navbar(props: NavbarProps) {
                       className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
                     >
                       <LogOut aria-hidden="true" size={17} />
-                      {t("Logout")}
+                      {translate("Logout")}
                     </button>
                   </div>
                 )}

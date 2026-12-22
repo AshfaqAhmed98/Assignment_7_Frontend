@@ -124,11 +124,11 @@ export function HomePage({
   }
 
   return (
-    <main className="kh-home-page flex-1 overflow-x-clip bg-[#fbfaf5] dark:bg-[#111812]">
-      <section className="kh-hero relative isolate dark:bg-[#111812]">
+    <main className="kh-home-page flex-1 overflow-x-clip bg-[#fbfaf5] dark:bg-[#101827]">
+      <section className="kh-hero relative isolate dark:bg-[#101827]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_35%,rgba(196,220,150,0.28),transparent_38%),linear-gradient(180deg,#fbfaf5_0%,#f4f5e9_100%)] dark:bg-[radial-gradient(ellipse_at_78%_35%,rgba(68,104,78,0.22),transparent_38%),linear-gradient(180deg,#111812_0%,#161f18_100%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_35%,rgba(9,142,237,0.12),transparent_38%),linear-gradient(180deg,#fbfaf5_0%,#f4f5e9_100%)] dark:bg-[radial-gradient(ellipse_at_78%_35%,rgba(9,142,237,0.2),transparent_38%),linear-gradient(180deg,#101827_0%,#172b43_100%)]"
         />
         <div className="mx-auto grid min-w-0 min-h-[650px] max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:py-24">
           <motion.div
@@ -145,7 +145,7 @@ export function HomePage({
             <motion.div
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm dark:border-[#35443a] dark:bg-[#263329]/95 dark:text-[#86efac]"
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm dark:border-[#355372] dark:bg-[#1b2c43]/95 dark:text-[#55b4ff]"
             >
               <Sprout aria-hidden="true" size={15} className="text-emerald-700" />
               {t("Fresh from Bangladesh")}
@@ -157,11 +157,11 @@ export function HomePage({
               className="mt-7 w-full max-w-[720px] text-[clamp(2.2rem,6.1vw,5.5rem)] font-extrabold leading-[0.99] tracking-[-0.065em] text-emerald-950 dark:!text-[#f2f7f3]"
             >
               {t("Pre-order this season's harvest,")}{" "}
-              <span className="relative block max-w-full text-emerald-700 dark:!text-[#86efac]">
+              <span className="relative block max-w-full text-emerald-700 dark:!text-[#55b4ff]">
                 {t("straight from the farmer.")}
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-2 left-0 h-2 w-[82%] rounded-full bg-lime-400/70"
+                  className="pointer-events-none absolute -bottom-5 left-0 h-1.5 w-[82%] rounded-full bg-[#098eed]/70"
                 />
               </span>
             </motion.h1>
@@ -169,7 +169,7 @@ export function HomePage({
             <motion.p
               variants={riseIn}
               transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }}
-              className="mt-7 max-w-xl text-base leading-7 text-stone-600 dark:text-[#b8c6bc] sm:text-lg sm:leading-8"
+              className="mt-8 max-w-xl text-base leading-7 text-stone-600 dark:text-[#b8c9dd] sm:text-lg sm:leading-8"
             >
               {t("Know where your food comes from. Discover upcoming harvests, reserve fresh produce directly from local farmers, and support the people who grow it.")}
             </motion.p>
@@ -215,36 +215,36 @@ export function HomePage({
               aria-hidden="true"
               className="absolute -bottom-8 -left-7 size-28 rounded-full bg-amber-300/30 blur-2xl"
             />
-            <div className="relative overflow-hidden rounded-[36px] border border-white/60 bg-[#dbe8c7] p-3 shadow-[0_35px_80px_-40px_rgba(20,68,43,0.5)] sm:p-4">
-              <div className="relative flex min-h-[390px] flex-col overflow-hidden rounded-[28px] bg-[#123f2d] p-6 text-white sm:min-h-[490px] sm:p-9">
+            <div className="relative overflow-hidden rounded-[36px] border border-white/70 bg-[#dcefff] p-3 shadow-[0_35px_80px_-40px_rgba(9,142,237,0.4)] sm:p-4">
+              <div className="relative flex min-h-[390px] flex-col overflow-hidden rounded-[28px] bg-[#0b3554] p-6 text-white sm:min-h-[490px] sm:p-9">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(190,224,132,0.28),transparent_48%),linear-gradient(160deg,transparent_46%,rgba(9,43,31,0.8)_100%)]"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(9,142,237,0.22),transparent_48%),linear-gradient(160deg,transparent_46%,rgba(4,24,43,0.8)_100%)]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute -right-24 top-14 size-72 rounded-full border border-lime-100/15"
+                  className="absolute -right-24 top-14 size-72 rounded-full border border-sky-100/15"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute -right-12 top-28 size-52 rounded-full border border-lime-100/15"
+                  className="absolute -right-12 top-28 size-52 rounded-full border border-sky-100/15"
                 />
 
                 <div className="relative flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-lime-100 backdrop-blur">
-                    <span className="size-1.5 rounded-full bg-lime-300" />
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-sky-100 backdrop-blur">
+                    <span className="size-1.5 rounded-full bg-[#098eed]" />
                     {t(activeHeroStep.label)}
                   </span>
-                  <MapPin aria-hidden="true" size={19} className="text-lime-100" />
+                  <MapPin aria-hidden="true" size={19} className="text-sky-100" />
                 </div>
 
                 <div className="relative flex flex-1 flex-col items-center justify-center py-6">
                   <div
                     aria-hidden="true"
-                    className="absolute size-[230px] rounded-full bg-lime-200/10 blur-2xl sm:size-[300px]"
+                    className="absolute size-[230px] rounded-full bg-sky-300/10 blur-2xl sm:size-[300px]"
                   />
-                  <div className="relative flex size-52 flex-col items-center justify-center rounded-full border border-lime-100/25 bg-gradient-to-br from-lime-100/20 to-emerald-950/40 shadow-[inset_0_0_55px_rgba(211,244,154,0.08),0_25px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:size-64">
-                    <div className="absolute inset-4 rounded-full border border-dashed border-lime-100/20" />
+                  <div                   className="relative flex size-52 flex-col items-center justify-center rounded-full border border-sky-100/25 bg-gradient-to-br from-sky-100/20 to-blue-950/40 shadow-[inset_0_0_55px_rgba(9,142,237,0.1),0_25px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:size-64">
+                    <div className="absolute inset-4 rounded-full border border-dashed border-sky-100/20" />
                     <motion.div
                       key={activeHeroStep.title}
                       initial={reduceMotion ? false : { opacity: 0, y: 8 }}
@@ -254,7 +254,7 @@ export function HomePage({
                       aria-atomic="true"
                       className="relative z-10 flex flex-col items-center px-5 text-center"
                     >
-                      <div className="flex size-20 items-center justify-center rounded-[28px] bg-lime-300 text-emerald-950 shadow-lg sm:size-24">
+                      <div className="flex size-20 items-center justify-center rounded-[28px] bg-[#098eed] text-white shadow-lg sm:size-24">
                         <activeHeroStep.icon aria-hidden="true" size={48} strokeWidth={1.6} />
                       </div>
                       <p className="mt-5 text-base font-extrabold tracking-tight sm:text-xl">
@@ -270,13 +270,13 @@ export function HomePage({
                     ✦
                   </span>
                   <span
-                    className="absolute right-[9%] top-[28%] text-xl text-lime-200"
+                    className="absolute right-[9%] top-[28%] text-xl text-sky-200"
                     aria-hidden="true"
                   >
                     ✧
                   </span>
                   <span
-                    className="absolute bottom-[18%] left-[14%] text-xl text-lime-200"
+                    className="absolute bottom-[18%] left-[14%] text-xl text-sky-200"
                     aria-hidden="true"
                   >
                     ✧
@@ -290,7 +290,7 @@ export function HomePage({
                       type="button"
                       onClick={() => moveHeroStep(-1)}
                       aria-label={t("Previous story step")}
-                      className="flex size-8 items-center justify-center rounded-full bg-white/10 text-lime-100 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200"
+                      className="flex size-8 items-center justify-center rounded-full bg-white/10 text-sky-100 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
                     >
                       <ArrowRight aria-hidden="true" size={15} className="rotate-180" />
                     </button>
@@ -303,7 +303,7 @@ export function HomePage({
                           aria-label={`${t("Show story step")} ${index + 1}`}
                           aria-pressed={heroStepIndex === index}
                           className={`h-2 rounded-full transition-all ${
-                            heroStepIndex === index ? "w-5 bg-lime-300" : "w-2 bg-white/40 hover:bg-white/70"
+                            heroStepIndex === index ? "w-5 bg-[#098eed]" : "w-2 bg-white/40 hover:bg-white/70"
                           }`}
                         />
                       ))}
@@ -312,7 +312,7 @@ export function HomePage({
                       type="button"
                       onClick={() => moveHeroStep(1)}
                       aria-label={t("Next story step")}
-                      className="flex size-8 items-center justify-center rounded-full bg-white/10 text-lime-100 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200"
+                      className="flex size-8 items-center justify-center rounded-full bg-white/10 text-sky-100 transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
                     >
                       <ArrowRight aria-hidden="true" size={15} />
                     </button>
@@ -322,10 +322,10 @@ export function HomePage({
                 <Link
                   href="/batches"
                   aria-label={t("Explore harvests")}
-                  className="group relative flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-200 sm:p-5"
+                  className="group relative flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200 sm:p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-emerald-950">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#098eed] text-white">
                       <Leaf aria-hidden="true" size={21} />
                     </span>
                     <div>
@@ -338,7 +338,7 @@ export function HomePage({
                   <ArrowRight
                     aria-hidden="true"
                     size={19}
-                    className="shrink-0 text-lime-200 transition-transform group-hover:translate-x-1"
+                    className="shrink-0 text-sky-200 transition-transform group-hover:translate-x-1"
                   />
                 </Link>
               </div>
@@ -541,7 +541,7 @@ export function HomePage({
                   transition: { staggerChildren: reduceMotion ? 0 : 0.09 },
                 },
               }}
-              className="mt-9 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              className="mt-9 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
               {batches.slice(0, 6).map((batch, index) => (
                 <HarvestBatchCard key={batch.id} batch={batch} index={index} />
@@ -623,15 +623,15 @@ export function HomePage({
 
       <section
         aria-labelledby="buy-from-farmers-title"
-        className="relative isolate overflow-hidden bg-[#103d2d] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+        className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,rgba(9,142,237,0.24),transparent_44%),linear-gradient(120deg,#062d4d_0%,#075985_52%,#0b3958_100%)] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24"
       >
         <div
           aria-hidden="true"
-          className="absolute -right-28 -top-32 -z-10 size-[420px] rounded-full border border-lime-100/10"
+          className="absolute -right-28 -top-32 -z-10 size-[420px] rounded-full border border-sky-100/10"
         />
         <div
           aria-hidden="true"
-          className="absolute -right-12 -top-16 -z-10 size-[280px] rounded-full border border-lime-100/10"
+          className="absolute -right-12 -top-16 -z-10 size-[280px] rounded-full border border-sky-100/10"
         />
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
           <motion.div
@@ -642,7 +642,7 @@ export function HomePage({
             transition={{ duration: reduceMotion ? 0 : 0.55 }}
             className="max-w-xl"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-lime-300">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-200">
               {t("A closer connection to your food")}
             </p>
             <h2
@@ -656,13 +656,13 @@ export function HomePage({
             </p>
             <Link
               href="/batches"
-              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-sm font-bold !text-[#063c2d] transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-200"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-lime-300 px-6 text-sm font-bold !text-white transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200"
             >
               {t("Find your next harvest")}
               <ArrowRight
                 aria-hidden="true"
                 size={16}
-                className="text-[#063c2d] transition-transform group-hover:translate-x-1"
+                className="text-white transition-transform group-hover:translate-x-1"
               />
             </Link>
           </motion.div>
@@ -686,7 +686,7 @@ export function HomePage({
                 transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
                 className="rounded-[22px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-sm sm:min-h-56"
               >
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-[#063c2d]">
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-white">
                   <Icon aria-hidden="true" size={21} strokeWidth={2.2} />
                 </span>
                 <h3 className="mt-5 text-base font-extrabold">{t(title)}</h3>

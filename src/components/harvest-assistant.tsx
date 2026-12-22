@@ -107,7 +107,7 @@ export function HarvestAssistant() {
   }
 
   return (
-    <main className="min-h-[70vh] flex-1 bg-[radial-gradient(ellipse_at_80%_10%,rgba(196,220,150,0.24),transparent_35%),#fbfaf5] px-4 py-10 sm:px-6 sm:py-14">
+    <main className="min-h-[70vh] flex-1 bg-[radial-gradient(ellipse_at_80%_10%,rgba(9,142,237,0.1),transparent_35%),#fbfaf5] px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-4xl">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-emerald-900 shadow-sm">
@@ -124,7 +124,7 @@ export function HarvestAssistant() {
 
         <section
           aria-label="Harvest Assistant chat"
-          className="mt-8 overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white shadow-[0_24px_70px_-42px_rgba(18,68,46,0.45)] dark:border-[#35443a] dark:bg-[#182019]"
+          className="mt-8 overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white shadow-[0_24px_70px_-42px_rgba(18,68,46,0.45)] dark:border-[#355372] dark:bg-[#142338]"
         >
           <div className="flex items-center gap-3 border-b border-stone-100 bg-[#fffdf8] px-5 py-4 sm:px-7">
             <span className="flex size-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
@@ -233,7 +233,7 @@ export function HarvestAssistant() {
                 <button
                   type="submit"
                   disabled={isSending || question.trim().length < 1}
-                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-800 text-white shadow-sm transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:bg-stone-300 dark:disabled:bg-[#46564c] dark:disabled:text-[#edf4ef]"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-800 text-white shadow-sm transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:bg-stone-300 dark:disabled:bg-[#405975] dark:disabled:text-[#edf4ff]"
                   aria-label={t("Send question")}
                 >
                   {isSending ? (

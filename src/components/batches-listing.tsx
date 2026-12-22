@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { HarvestBatchCard } from "@/components/harvest-batch-card";
 import { useSitePreferences } from "@/components/site-preferences-provider";
+import { BATCHES_PER_PAGE } from "@/lib/batch-pagination";
 import type { BatchFilterOptions, OpenHarvestBatch } from "@/lib/home-batches";
 
 type BatchesListingProps = {
@@ -63,7 +64,9 @@ export function BatchesListing({
       else params.delete(key);
     }
     const query = params.toString();
-    router.push(query ? `/batches?${query}` : "/batches", { scroll: false });
+    router.push(query ? `/batches?${query}` : "/batches", {
+      scroll: Object.hasOwn(updates, "page"),
+    });
   }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -73,7 +76,7 @@ export function BatchesListing({
   }
 
   return (
-    <main className="min-h-[65vh] flex-1 bg-[#fbfaf5] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+    <main className="min-h-[65vh] flex-1 bg-[#fbfaf5] px-4 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
       <div className="mx-auto max-w-[1440px]">
         <motion.header
           initial={{ opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 18 }}
@@ -219,13 +222,13 @@ export function BatchesListing({
           <>
             <p className="mt-8 text-sm font-semibold text-stone-600" aria-live="polite">
             {t("Showing {start}–{end} of {total} open harvests")
-              .replace("{start}", ((page - 1) * 9 + 1).toLocaleString(locale))
-              .replace("{end}", Math.min(page * 9, total).toLocaleString(locale))
+              .replace("{start}", ((page - 1) * BATCHES_PER_PAGE + 1).toLocaleString(locale))
+              .replace("{end}", Math.min(page * BATCHES_PER_PAGE, total).toLocaleString(locale))
               .replace("{total}", total.toLocaleString(locale))}
             </p>
-            <div className="mt-4 grid auto-rows-fr grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-5 grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-2 lg:gap-6 [&>*:last-child:nth-child(odd)]:col-span-2 [&>*:last-child:nth-child(odd)]:w-1/2 [&>*:last-child:nth-child(odd)]:justify-self-center xl:grid-cols-3 xl:[&>*:last-child:nth-child(odd)]:col-span-1 xl:[&>*:last-child:nth-child(odd)]:w-full xl:[&>*:last-child:nth-child(odd)]:justify-self-auto">
               {batches.map((batch, index) => (
-                <HarvestBatchCard key={batch.id} batch={batch} index={index} />
+                <HarvestBatchCard key={batch.id} batch={batch} index={index} compact />
               ))}
             </div>
             {totalPages > 1 && (

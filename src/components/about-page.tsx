@@ -72,11 +72,11 @@ export function AboutPage() {
   };
 
   return (
-    <main className="flex-1 overflow-hidden bg-[#fbfaf5] dark:bg-[#111812]">
-      <section className="relative isolate overflow-hidden border-b border-emerald-950/5 dark:border-[#35443a]">
+    <main className="flex-1 overflow-hidden bg-[#f7faff] dark:bg-[#101827]">
+      <section className="relative isolate overflow-hidden border-b border-emerald-950/5 dark:border-[#234969]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_82%_15%,rgba(190,221,146,0.35),transparent_34%),linear-gradient(180deg,#fffdf8_0%,#f3f5e9_100%)] dark:bg-[radial-gradient(ellipse_at_82%_15%,rgba(68,104,78,0.22),transparent_34%),linear-gradient(180deg,#111812_0%,#161f18_100%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_82%_15%,rgba(9,142,237,0.12),transparent_34%),linear-gradient(180deg,#fffdf8_0%,#eff6ff_100%)] dark:bg-[radial-gradient(ellipse_at_82%_15%,rgba(9,142,237,0.18),transparent_34%),linear-gradient(180deg,#101827_0%,#172b43_100%)]"
         />
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-12 lg:py-24">
           <motion.div
@@ -85,7 +85,7 @@ export function AboutPage() {
             transition={{ duration: reduceMotion ? 0 : 0.5, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm dark:border-[#35443a] dark:bg-[#263329] dark:text-[#86efac]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-900/10 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-900 shadow-sm dark:border-[#355372] dark:bg-[#172b43] dark:text-[#55b4ff]">
               <Sprout aria-hidden="true" size={15} className="text-emerald-700" />
               {t("Our story")}
             </span>
@@ -108,7 +108,7 @@ export function AboutPage() {
               {["Seasonal produce", "Clear batch details", "Local farm operators"].map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-950/10 bg-white/70 px-3.5 py-2 text-xs font-semibold text-emerald-950 dark:border-[#35443a] dark:bg-[#263329] dark:text-[#dce9df]"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-950/10 bg-white/70 px-3.5 py-2 text-xs font-semibold text-emerald-950 dark:border-[#355372] dark:bg-[#172b43] dark:text-[#dceeff]"
                 >
                   <Check aria-hidden="true" size={14} className="text-emerald-700" />
                   {t(item)}
@@ -129,13 +129,13 @@ export function AboutPage() {
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-8 -left-7 size-28 rounded-full bg-amber-300/30 blur-2xl"
+              className="absolute -bottom-8 -left-7 size-28 rounded-full bg-[#8b5cf6]/20 blur-2xl"
             />
-            <div className="relative overflow-hidden rounded-[34px] border border-white/70 bg-[#dbe8c7] p-3 shadow-[0_35px_80px_-40px_rgba(20,68,43,0.45)] sm:p-4">
-              <div className="relative flex min-h-[360px] flex-col overflow-hidden rounded-[27px] bg-[#123f2d] p-6 text-white sm:min-h-[450px] sm:p-9">
+            <div className="relative overflow-hidden rounded-[34px] border border-white/70 bg-[#dcefff] p-3 shadow-[0_35px_80px_-40px_rgba(9,142,237,0.35)] sm:p-4">
+              <div className="relative flex min-h-[360px] flex-col overflow-hidden rounded-[27px] bg-[#0b3958] p-6 text-white sm:min-h-[450px] sm:p-9">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_5%,rgba(190,224,132,0.3),transparent_40%),linear-gradient(165deg,transparent_30%,rgba(9,43,31,0.85)_100%)]"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_5%,rgba(9,142,237,0.24),transparent_40%),linear-gradient(165deg,transparent_30%,rgba(4,24,43,0.85)_100%)]"
                 />
                 <div
                   aria-hidden="true"
@@ -157,7 +157,7 @@ export function AboutPage() {
                     aria-hidden="true"
                     className="absolute size-56 rounded-full bg-lime-200/10 blur-2xl sm:size-72"
                   />
-                  <div className="relative flex size-52 flex-col items-center justify-center rounded-full border border-lime-100/25 bg-gradient-to-br from-lime-100/20 to-emerald-950/40 shadow-[inset_0_0_55px_rgba(211,244,154,0.08),0_25px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:size-64">
+                  <div className="relative flex size-52 flex-col items-center justify-center rounded-full border border-lime-100/25 bg-gradient-to-br from-lime-100/20 to-emerald-950/40 shadow-[inset_0_0_55px_rgba(9,142,237,0.08),0_25px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:size-64">
                     <div className="absolute inset-4 rounded-full border border-dashed border-lime-100/20" />
                     <div className="flex size-20 items-center justify-center rounded-[28px] bg-lime-300 text-emerald-950 shadow-lg sm:size-24">
                       <Sprout aria-hidden="true" size={48} strokeWidth={1.6} />
@@ -189,7 +189,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="purpose-title" className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section aria-labelledby="purpose-title" className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 dark:bg-[#101827]">
         <div className="mx-auto max-w-[1440px]">
           <motion.div {...reveal} className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
@@ -208,7 +208,7 @@ export function AboutPage() {
                 key={title}
                 {...reveal}
                 transition={{ ...reveal.transition, delay: reduceMotion ? 0 : index * 0.08 }}
-                className="rounded-[24px] border border-emerald-950/10 bg-[#fbfaf5] p-6 sm:p-7"
+                className="rounded-[24px] border border-emerald-950/10 bg-[#fbfaf5] p-6 sm:p-7 dark:border-[#234969] dark:bg-[#172b43]"
               >
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-900">
                   <Icon aria-hidden="true" size={23} />
@@ -223,7 +223,10 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="journey-title" className="bg-[#f4f5e9] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section
+        aria-labelledby="journey-title"
+        className="bg-[#eef5fc] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 dark:bg-[#172b43]"
+      >
         <div className="mx-auto max-w-[1440px]">
           <motion.div {...reveal} className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
@@ -242,7 +245,7 @@ export function AboutPage() {
                 key={title}
                 {...reveal}
                 transition={{ ...reveal.transition, delay: reduceMotion ? 0 : index * 0.07 }}
-                className="relative flex min-h-56 flex-col rounded-[23px] border border-emerald-950/10 bg-white p-6 shadow-[0_12px_34px_-28px_rgba(20,68,43,0.5)]"
+                className="relative flex min-h-56 flex-col rounded-[23px] border border-emerald-950/10 bg-white p-6 shadow-[0_12px_34px_-28px_rgba(9,142,237,0.16)] dark:border-[#355372] dark:bg-[#1d293b]"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
@@ -264,7 +267,7 @@ export function AboutPage() {
         <div className="mx-auto grid max-w-[1240px] gap-5 lg:grid-cols-2">
           <motion.article
             {...reveal}
-            className="rounded-[28px] border border-emerald-950/10 bg-white p-7 shadow-sm sm:p-9"
+            className="rounded-[28px] border border-emerald-950/10 bg-white p-7 shadow-sm sm:p-9 dark:border-[#355372] dark:bg-[#1d293b]"
           >
             <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
               <Store aria-hidden="true" size={23} />
@@ -286,7 +289,7 @@ export function AboutPage() {
           <motion.article
             {...reveal}
             transition={{ ...reveal.transition, delay: reduceMotion ? 0 : 0.08 }}
-            className="rounded-[28px] bg-[#103d2d] p-7 text-white shadow-[0_24px_70px_-45px_rgba(27,65,41,0.55)] sm:p-9"
+            className="rounded-[28px] bg-[radial-gradient(ellipse_at_100%_0%,rgba(9,142,237,0.2),transparent_42%),linear-gradient(130deg,#062d4d_0%,#075985_52%,#0b3958_100%)] p-7 text-white shadow-[0_24px_70px_-45px_rgba(9,142,237,0.38)] sm:p-9"
           >
             <span className="flex size-12 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
               <Sprout aria-hidden="true" size={24} />
@@ -308,10 +311,10 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
+      <section className="bg-[radial-gradient(ellipse_at_50%_20%,rgba(9,142,237,0.06),transparent_70%),linear-gradient(180deg,#f8fbff_0%,#eef5fc_100%)] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(9,142,237,0.14),transparent_70%),linear-gradient(180deg,#101827_0%,#142338_100%)]">
         <motion.div
           {...reveal}
-          className="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-[28px] border border-emerald-950/10 bg-[#fbfaf5] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
+          className="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-[28px] border border-emerald-950/10 bg-gradient-to-r from-[#eff8ff] via-[#f5f9ff] to-[#f3f0ff] p-7 shadow-[0_24px_70px_-45px_rgba(9,142,237,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-9 dark:border-[#355372] dark:from-[#172b43] dark:via-[#203652] dark:to-[#242544]"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">

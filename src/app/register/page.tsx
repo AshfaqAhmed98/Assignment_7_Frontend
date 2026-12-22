@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <main className="flex flex-1 items-center justify-center bg-[#f7f8f2] px-4 py-10 sm:px-6 sm:py-14">
+    <main className="flex flex-1 items-center justify-center bg-[#f7f8f2] px-4 py-10 dark:bg-[#1b2f45] sm:px-6 sm:py-14">
       <RegisterForm />
     </main>
   );

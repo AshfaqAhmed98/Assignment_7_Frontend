@@ -124,18 +124,18 @@ export function LoginForm() {
     : "";
 
   return (
-    <section className="w-full max-w-[520px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)] dark:border-[#35443a] dark:bg-[#182019]">
-      <div className="relative overflow-hidden bg-[#073d2c] px-6 py-7 text-white sm:px-9 sm:py-8">
+    <section className="w-full max-w-[520px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)] dark:border-[#355372] dark:bg-[#142338]">
+      <div className="relative overflow-hidden bg-[linear-gradient(125deg,#0b3958_0%,#075985_54%,#0b3958_100%)] px-6 py-7 text-white sm:px-9 sm:py-8">
         <div
           aria-hidden="true"
           className="absolute -right-10 -top-20 size-56 rounded-full bg-lime-300/10 blur-3xl"
         />
         <div className="relative flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-[#098eed] text-white shadow-[0_8px_24px_-12px_rgba(9,142,237,0.7)]">
             <Leaf aria-hidden="true" size={22} />
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
               {t("Welcome back")}
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
@@ -143,24 +143,56 @@ export function LoginForm() {
             </h1>
           </div>
         </div>
-        <p className="relative mt-4 max-w-md text-sm leading-6 text-emerald-50/75">
+        <p className="relative mt-4 max-w-md text-sm leading-6 text-sky-50/80">
           {t("Sign in to manage your account and keep up with the harvest.")}
         </p>
       </div>
 
       <div className="space-y-5 px-5 py-6 sm:px-9 sm:py-8">
+        {/* From Uiverse.io by Divyank-Gupta-g - https://uiverse.io/Divyank-Gupta-g/happy-robin-54
+            MIT License, Copyright (c) Divyank-Gupta-g (DIVYANK GUPTA) */}
         <button
           type="button"
           disabled={isSubmitting !== null}
           onClick={handleGoogleSignIn}
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-stone-200 bg-white text-sm font-semibold text-stone-800 transition hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="group inline-flex h-14 w-full overflow-visible rounded-full bg-[linear-gradient(#e9e9e9,#e9e9e9_50%,#fff)] p-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#098eed] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[linear-gradient(#2c4057,#172b43_50%,#213a54)]"
         >
-          {isSubmitting === "google" ? (
-            <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
-          ) : (
-            <span aria-hidden="true" className="font-bold text-blue-600">G</span>
-          )}
-          {t("Continue with Google")}
+          <span className="h-full w-full overflow-hidden rounded-full bg-[linear-gradient(to_top,#ececec,#fff)] p-1 shadow-[0_0_1px_rgba(0,0,0,0.07),0_0_1px_rgba(0,0,0,0.05),0_3px_3px_rgba(0,0,0,0.25),0_1px_3px_rgba(0,0,0,0.12)] transition-shadow duration-300 group-hover:shadow-none dark:bg-[linear-gradient(to_top,#15263a,#1b2f48)] dark:shadow-[0_0_1px_rgba(148,185,220,0.16),0_2px_8px_rgba(9,142,237,0.22)] dark:group-hover:shadow-[0_0_1px_rgba(148,185,220,0.12),0_1px_5px_rgba(9,142,237,0.16)]">
+            <span className="inline-flex h-full w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[linear-gradient(#f4f4f4,#fefefe)] px-4 py-2 text-[15px] font-medium text-[#101010] transition-colors duration-200 group-hover:bg-[linear-gradient(#e2e2e2,#fefefe)] group-hover:text-blue-600 dark:bg-[linear-gradient(#1d3047,#172b43)] dark:text-[#edf4ff] dark:group-hover:bg-[linear-gradient(#23415e,#1b2f48)] dark:group-hover:text-[#8dcfff]">
+              {isSubmitting === "google" ? (
+                <LoaderCircle aria-hidden="true" size={18} className="animate-spin" />
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 64 64"
+                  className="size-6 shrink-0"
+                >
+                  <g fill="none" fillRule="evenodd" stroke="none" strokeWidth="1">
+                    <g fillRule="nonzero" transform="translate(3 2)">
+                      <path
+                        fill="#4285F4"
+                        d="M57.812 30.152c0-2.426-.197-4.195-.623-6.03H29.496v10.945h16.256c-.328 2.72-2.098 6.817-6.03 9.57l-.056.366 8.756 6.783.607.06c5.571-5.146 8.783-12.717 8.783-21.696"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M29.496 58.992c7.964 0 14.65-2.622 19.533-7.144l-9.308-7.21c-2.49 1.737-5.833 2.95-10.225 2.95-7.8 0-14.42-5.146-16.78-12.258l-.346.03-9.105 7.046-.119.331c4.85 9.636 14.813 16.255 26.35 16.255"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M12.716 35.33a18.7 18.7 0 0 1-.983-5.834c0-2.032.36-3.998.95-5.834l-.017-.39-9.219-7.16-.302.143A29.4 29.4 0 0 0 0 29.496c0 4.752 1.147 9.242 3.146 13.24l9.57-7.406"
+                      />
+                      <path
+                        fill="#EB4335"
+                        d="M29.496 11.405c5.539 0 9.275 2.392 11.405 4.392l8.325-8.128C44.113 2.917 37.46 0 29.496 0 17.96 0 7.997 6.62 3.146 16.255l9.537 7.407c2.392-7.112 9.013-12.257 16.813-12.257"
+                      />
+                    </g>
+                  </g>
+                </svg>
+              )}
+              {t("Continue with Google")}
+            </span>
+          </span>
         </button>
 
         <div className="flex items-center gap-3" aria-hidden="true">

@@ -1,21 +1,21 @@
 const statusClasses: Record<string, string> = {
-  active: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  open: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  confirmed: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  completed: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  delivered: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  paid: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  valid: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  pending: "bg-amber-50 text-amber-800 ring-amber-200",
-  unpaid: "bg-amber-50 text-amber-800 ring-amber-200",
-  dispatched: "bg-sky-50 text-sky-800 ring-sky-200",
-  refund_pending: "bg-violet-50 text-violet-800 ring-violet-200",
-  failed: "bg-red-50 text-red-800 ring-red-200",
-  closed: "bg-stone-100 text-stone-700 ring-stone-200",
-  cancelled: "bg-stone-100 text-stone-700 ring-stone-200",
-  canceled: "bg-stone-100 text-stone-700 ring-stone-200",
-  inactive: "bg-stone-100 text-stone-700 ring-stone-200",
-  sold_out: "bg-stone-100 text-stone-700 ring-stone-200",
+  active: "bg-[#e8f4ff] text-[#075985] ring-[#a8d7f4] dark:bg-[#123247] dark:text-[#8dcfff] dark:ring-[#28658a]",
+  open: "bg-[#e8f4ff] text-[#075985] ring-[#a8d7f4] dark:bg-[#123247] dark:text-[#8dcfff] dark:ring-[#28658a]",
+  confirmed: "bg-[#e8f4ff] text-[#075985] ring-[#a8d7f4] dark:bg-[#123247] dark:text-[#8dcfff] dark:ring-[#28658a]",
+  dispatched: "bg-[#e7f7fb] text-[#075b70] ring-[#a4dce8] dark:bg-[#153746] dark:text-[#83ddf3] dark:ring-[#28677b]",
+  completed: "bg-[#e9f8ef] text-[#176b3a] ring-[#a9d8b8] dark:bg-[#153b2a] dark:text-[#9be7b4] dark:ring-[#2b7650]",
+  delivered: "bg-[#e9f8ef] text-[#176b3a] ring-[#a9d8b8] dark:bg-[#153b2a] dark:text-[#9be7b4] dark:ring-[#2b7650]",
+  paid: "bg-[#e9f8ef] text-[#176b3a] ring-[#a9d8b8] dark:bg-[#153b2a] dark:text-[#9be7b4] dark:ring-[#2b7650]",
+  valid: "bg-[#e9f8ef] text-[#176b3a] ring-[#a9d8b8] dark:bg-[#153b2a] dark:text-[#9be7b4] dark:ring-[#2b7650]",
+  pending: "bg-[#fff4d6] text-[#8a5200] ring-[#f2ce75] dark:bg-[#443319] dark:text-[#ffd27a] dark:ring-[#8a652b]",
+  unpaid: "bg-[#fff4d6] text-[#8a5200] ring-[#f2ce75] dark:bg-[#443319] dark:text-[#ffd27a] dark:ring-[#8a652b]",
+  refund_pending: "bg-[#f3edff] text-[#6437a3] ring-[#d2bdf7] dark:bg-[#332449] dark:text-[#d4b8ff] dark:ring-[#694d91]",
+  failed: "bg-[#fff0ef] text-[#a12b24] ring-[#efb0aa] dark:bg-[#442524] dark:text-[#ffaaa5] dark:ring-[#8c4a46]",
+  closed: "bg-[#eef2f6] text-[#536273] ring-[#c6d0dc] dark:bg-[#27394d] dark:text-[#c0d0e0] dark:ring-[#4a6179]",
+  cancelled: "bg-[#eef2f6] text-[#536273] ring-[#c6d0dc] dark:bg-[#27394d] dark:text-[#c0d0e0] dark:ring-[#4a6179]",
+  canceled: "bg-[#eef2f6] text-[#536273] ring-[#c6d0dc] dark:bg-[#27394d] dark:text-[#c0d0e0] dark:ring-[#4a6179]",
+  inactive: "bg-[#eef2f6] text-[#536273] ring-[#c6d0dc] dark:bg-[#27394d] dark:text-[#c0d0e0] dark:ring-[#4a6179]",
+  sold_out: "bg-[#eef2f6] text-[#536273] ring-[#c6d0dc] dark:bg-[#27394d] dark:text-[#c0d0e0] dark:ring-[#4a6179]",
 };
 
 function normalizeStatus(status: string): string {
@@ -37,7 +37,8 @@ export function DashboardStatusBadge({
   return (
     <span
       className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${
-        statusClasses[key] ?? "bg-stone-50 text-stone-700 ring-stone-200"
+        statusClasses[key] ??
+        "bg-[#eef2f6] text-[#536273] ring-[#c6d0dc] dark:bg-[#27394d] dark:text-[#c0d0e0] dark:ring-[#4a6179]"
       }`}
     >
       {label ?? formatStatus(status)}

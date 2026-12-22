@@ -246,7 +246,7 @@ export function AdminCrops() {
                       <DashboardStatusBadge status={crop.status} label={formatAdminStatus(crop.status)} />
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
                         <button
                           type="button"
                           onClick={() => openEditForm(crop)}

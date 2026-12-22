@@ -177,33 +177,44 @@ export function BuyerOrders() {
 
           <div className="grid gap-3 lg:hidden">
             {orders.map((order) => (
-              <article key={order.id} className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+              <article key={order.id} className="rounded-2xl border border-stone-200 bg-white p-3.5 shadow-sm sm:p-4">
                 <div className="flex items-start gap-3">
                   <OrderImage order={order} />
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-bold text-stone-900">{order.batchTitle}</h3>
+                    <h3 className="line-clamp-2 text-sm font-bold leading-5 text-stone-900 sm:text-base">{order.batchTitle}</h3>
                     <p className="mt-0.5 truncate text-xs text-stone-500">{order.farmName}</p>
-                    <p className="mt-2 text-sm font-extrabold text-emerald-900">
+                    <p className="mt-1.5 text-sm font-extrabold text-emerald-900">
                       {formatDashboardMoney(order.totalAmount)}
                     </p>
                   </div>
                 </div>
-                <div className="mt-4 grid grid-cols-2 gap-3 border-t border-stone-100 pt-3">
-                  <p className="text-xs text-stone-500">{order.quantityKg} kg</p>
-                  <p className="inline-flex items-center gap-1.5 text-xs text-stone-500">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-stone-100 py-2.5">
+                  <p className="inline-flex items-center gap-1.5 text-xs text-stone-600">
+                    <ClipboardList size={14} aria-hidden="true" />
+                    {order.quantityKg} kg
+                  </p>
+                  <p className="inline-flex items-center gap-1.5 text-xs text-stone-600">
                     <CalendarDays size={14} aria-hidden="true" /> {formatDate(order.harvestDate)}
                   </p>
                 </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <DashboardStatusBadge status={order.status} />
-                  <DashboardStatusBadge status={order.paymentStatus} />
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div className="inline-flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wide text-stone-500">Order</span>
+                    <DashboardStatusBadge status={order.status} />
+                  </div>
+                  <div className="inline-flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wide text-stone-500">Payment</span>
+                    <DashboardStatusBadge status={order.paymentStatus} />
+                  </div>
                 </div>
-                <div className="mt-3 border-t border-stone-100 pt-3">
+                {order.paymentStatus === "paid" && (
+                <div className="mt-3 flex justify-end border-t border-stone-100 pt-3">
                   <OrderActions
                     order={order}
                     onReviewed={(review) => updateReview(order.id, review)}
                   />
                 </div>
+                )}
               </article>
             ))}
           </div>

@@ -8,10 +8,12 @@ export function SitePreferenceControls({
   compact = false,
   showLanguage = true,
   showTheme = true,
+  iconOnlyLanguage = false,
 }: {
   compact?: boolean;
   showLanguage?: boolean;
   showTheme?: boolean;
+  iconOnlyLanguage?: boolean;
 }) {
   const { language, theme, toggleLanguage, toggleTheme, t } = useSitePreferences();
   const [hasMounted, setHasMounted] = useState(false);
@@ -21,40 +23,36 @@ export function SitePreferenceControls({
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  const translate = (text: string) => hasMounted ? t(text) : text;
+  const languageAction =
+    hasMounted && language === "bn" ? "Switch to English" : "Switch to Bangla";
+  const themeAction =
+    hasMounted && theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+
   return (
     <div className={`flex items-center gap-1.5 ${compact ? "w-full" : ""}`}>
       {showLanguage && (
         <button
           type="button"
           onClick={toggleLanguage}
-          aria-label={t(!hasMounted || language === "en" ? "Switch to Bangla" : "Switch to English")}
-          title={t(!hasMounted || language === "en" ? "Switch to Bangla" : "Switch to English")}
+          aria-label={translate(languageAction)}
+          title={translate(languageAction)}
           className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 text-xs font-bold text-stone-700 transition hover:border-emerald-300 hover:text-emerald-900 ${
             compact ? "flex-1 rounded-xl" : ""
+          } ${
+            iconOnlyLanguage ? "size-10 shrink-0 p-0" : ""
           }`}
         >
           <Languages aria-hidden="true" size={16} />
-          {!hasMounted || language === "en" ? "বাংলা" : "English"}
+          {!iconOnlyLanguage && (!hasMounted || language === "en" ? "বাংলা" : "English")}
         </button>
       )}
       {showTheme && (
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={
-            t(
-              !hasMounted || theme === "light"
-                ? "Switch to dark mode"
-                : "Switch to light mode",
-            )
-          }
-          title={
-            t(
-              !hasMounted || theme === "light"
-                ? "Switch to dark mode"
-                : "Switch to light mode",
-            )
-          }
+          aria-label={translate(themeAction)}
+          title={translate(themeAction)}
           className={`flex size-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-emerald-300 hover:text-emerald-900 ${
             compact ? "rounded-xl" : ""
           }`}

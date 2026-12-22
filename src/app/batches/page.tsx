@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BatchesListing } from "@/components/batches-listing";
+import { BATCHES_PER_PAGE } from "@/lib/batch-pagination";
 import {
   getBatchFilterOptions,
   getFilteredOpenBatches,
@@ -41,7 +42,7 @@ async function BatchesContent({
   if (requestedPage && /^[1-9]\d*$/.test(requestedPage)) {
     query.set("page", requestedPage);
   }
-  query.set("limit", "9");
+  query.set("limit", String(BATCHES_PER_PAGE));
 
   const [batchResult, filterResult] = await Promise.all([
     getFilteredOpenBatches(query),
@@ -75,12 +76,12 @@ async function BatchesContent({
 function BatchesFallback() {
   return (
     <main
-      className="min-h-[65vh] flex-1 animate-pulse bg-[#fbfaf5] px-5 py-12 sm:px-8 sm:py-16"
+      className="min-h-[65vh] flex-1 animate-pulse bg-[#fbfaf5] px-4 py-10 sm:px-8 sm:py-16"
       aria-label="Loading harvest batches"
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mx-auto h-36 max-w-2xl rounded-3xl bg-emerald-900/10" />
-        <div className="mt-10 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
           {[0, 1, 2].map((item) => (
             <div key={item} className="h-[420px] rounded-[24px] bg-emerald-900/10" />
           ))}

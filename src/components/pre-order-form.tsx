@@ -428,10 +428,10 @@ export function PreOrderForm({ batch }: { batch: PreOrderBatch }) {
             className="mt-1 accent-indigo-700"
           />
           <span>
-            <span className="block text-sm font-bold text-stone-800 dark:text-[#edf4ef]">
+            <span className="block text-sm font-bold text-stone-800 dark:text-[#edf4ff]">
               {t("Stripe")}
             </span>
-            <span className="mt-0.5 block text-xs text-stone-500 dark:text-[#b8c6bc]">
+            <span className="mt-0.5 block text-xs text-stone-500 dark:text-[#b8c9dd]">
               {t("Pay by card using Stripe")}
             </span>
           </span>

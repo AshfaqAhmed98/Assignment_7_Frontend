@@ -231,18 +231,18 @@ export function RegisterForm() {
   }
 
   return (
-    <section className="w-full max-w-[620px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)] dark:border-[#35443a] dark:bg-[#182019]">
-      <div className="relative overflow-hidden bg-[#073d2c] px-6 py-7 text-white sm:px-9 sm:py-8">
+    <section className="w-full max-w-[620px] overflow-hidden rounded-[28px] border border-stone-200/80 bg-white shadow-[0_24px_70px_-35px_rgba(27,65,41,0.28)] dark:border-[#355372] dark:bg-[#142338]">
+      <div className="relative overflow-hidden bg-[linear-gradient(125deg,#0b3958_0%,#075985_54%,#0b3958_100%)] px-6 py-7 text-white sm:px-9 sm:py-8">
         <div
           aria-hidden="true"
           className="absolute -right-10 -top-20 size-56 rounded-full bg-lime-300/10 blur-3xl"
         />
         <div className="relative flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-2xl bg-lime-300 text-emerald-950">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-[#098eed] text-white shadow-[0_8px_24px_-12px_rgba(9,142,237,0.7)]">
             <Leaf aria-hidden="true" size={22} />
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
               {t("Join the harvest")}
             </p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
@@ -250,7 +250,7 @@ export function RegisterForm() {
             </h1>
           </div>
         </div>
-        <p className="relative mt-4 max-w-md text-sm leading-6 text-emerald-50/75">
+        <p className="relative mt-4 max-w-md text-sm leading-6 text-sky-50/80">
           {t("Connect with local harvests as a buyer, or grow your farmer group with KrishiHaat.")}
         </p>
       </div>
@@ -284,8 +284,8 @@ export function RegisterForm() {
                   }}
                   className={`flex min-h-[76px] items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
                     isSelected
-                      ? "border-emerald-700 bg-emerald-50/80 shadow-[0_0_0_1px_rgba(4,120,87,0.12)]"
-                      : "border-stone-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30"
+                      ? "border-emerald-700 bg-emerald-50/80 shadow-[0_0_0_1px_rgba(4,120,87,0.12)] dark:border-[#55b4ff] dark:bg-[#123247]"
+                      : "border-stone-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 dark:border-[#355372] dark:bg-[#142338] dark:hover:border-[#55b4ff] dark:hover:bg-[#213a54]"
                   }`}
                 >
                   <span>

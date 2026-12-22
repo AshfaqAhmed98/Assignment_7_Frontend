@@ -236,17 +236,17 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         : buyerNavigation;
   const sidebar = (
     <aside
-      className={`kh-dashboard-sidebar flex h-full flex-col border-r border-emerald-950/10 bg-white dark:border-[#35443a] dark:bg-[#182019] transition-[width] duration-200 ${
+      className={`kh-dashboard-sidebar flex h-full flex-col border-r border-emerald-950/10 bg-white dark:border-[#355372] dark:bg-[#142338] transition-[width] duration-200 ${
         isCollapsed ? "w-[76px]" : "w-[260px]"
       }`}
     >
       <div className="flex h-[76px] items-center justify-between border-b border-stone-100 px-4">
         {!isCollapsed && (
-          <Link href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight text-emerald-950 dark:text-[#edf4ef]">
+          <Link href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight text-emerald-950 dark:text-[#edf4ff]">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white p-1 ring-1 ring-emerald-950/10 dark:bg-[#fffef8] dark:ring-white/20">
               <Image src="/krishihaat-logo.svg" alt="" width={36} height={36} className="size-9" />
             </span>
-            <span>Krishi<span className="text-emerald-700 dark:text-[#86efac]">Haat</span></span>
+            <span>Krishi<span className="text-emerald-700 dark:text-[#55b4ff]">Haat</span></span>
           </Link>
         )}
         {isCollapsed && (
@@ -318,7 +318,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="kh-dashboard-shell flex min-h-screen flex-1 bg-[#fbfaf5] dark:bg-[#111812]">
+    <div className="kh-dashboard-shell flex min-h-screen flex-1 bg-[#fbfaf5] dark:bg-[#101827]">
       <div className="hidden shrink-0 lg:block">{sidebar}</div>
       {isMobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
@@ -333,7 +333,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="kh-dashboard-header sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-emerald-950/10 bg-white/95 px-4 backdrop-blur sm:px-7 dark:border-[#35443a] dark:bg-[#182019]/95">
+        <header className="kh-dashboard-header sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-emerald-950/10 bg-white/95 px-4 backdrop-blur sm:px-7 dark:border-[#355372] dark:bg-[#142338]/95">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -347,7 +347,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
                 {roleLabel} dashboard
               </p>
-              <h1 className="mt-0.5 text-lg font-extrabold text-emerald-950 dark:text-[#edf4ef] sm:text-xl">
+              <h1 className="mt-0.5 text-lg font-extrabold text-emerald-950 dark:text-[#edf4ff] sm:text-xl">
                 {roleNavigation.find((item) => isActivePath(pathname, item.href))?.label ?? "Dashboard"}
               </h1>
             </div>
