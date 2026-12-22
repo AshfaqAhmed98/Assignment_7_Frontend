@@ -1,10 +1,11 @@
 "use client";
 
-import { LoaderCircle, PackageOpen } from "lucide-react";
+import { LoaderCircle, PackageOpen, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
 import { DashboardStatusBadge } from "@/components/dashboard-status-badge";
-import { fetchDashboardData } from "@/lib/dashboard-api";
+import { fetchDashboardData, mutateDashboardData } from "@/lib/dashboard-api";
 import { formatAdminDate, formatAdminStatus, type AdminBatch } from "@/lib/admin-dashboard";
 
 const filters = [
@@ -22,6 +23,8 @@ export function AdminBatches() {
   const [status, setStatus] = useState<(typeof filters)[number]["value"]>("all");
   const [batches, setBatches] = useState<AdminBatch[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [deleting, setDeleting] = useState<AdminBatch | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -43,13 +46,31 @@ export function AdminBatches() {
     return () => controller.abort();
   }, [status, sessionReady]);
 
+  async function deleteBatch() {
+    if (!deleting) return;
+    setIsDeleting(true);
+    try {
+      await mutateDashboardData(
+        `/admin/batches/${encodeURIComponent(deleting.id)}`,
+        "DELETE",
+      );
+      setBatches((current) => current.filter((batch) => batch.id !== deleting.id));
+      toast.success(`${deleting.title} was deleted.`);
+      setDeleting(null);
+    } catch (cause: unknown) {
+      toast.error(cause instanceof Error ? cause.message : "The batch could not be deleted.");
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
   return (
     <section className="space-y-5">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-sm font-semibold text-emerald-700">Marketplace inventory</p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-emerald-950">All Batches</h2>
-          <p className="mt-1 text-sm text-stone-500">Read-only oversight of harvest listings and their operators.</p>
+          <p className="mt-1 text-sm text-stone-500">Review harvest listings, operators, and remove eligible batches.</p>
         </div>
         <label className="flex items-center gap-3 text-sm font-semibold text-stone-700">
           Status
@@ -92,6 +113,7 @@ export function AdminBatches() {
                   <th scope="col" className="px-4 py-4 font-bold">Harvest</th>
                   <th scope="col" className="px-4 py-4 font-bold">Sold / total</th>
                   <th scope="col" className="px-4 py-4 font-bold">Status</th>
+                  <th scope="col" className="px-4 py-4 font-bold">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
@@ -119,11 +141,60 @@ export function AdminBatches() {
                     <td className="px-4 py-3.5">
                       <DashboardStatusBadge status={batch.status} label={formatAdminStatus(batch.status)} />
                     </td>
+                    <td className="px-4 py-3.5">
+                      <button
+                        type="button"
+                        disabled={isDeleting}
+                        onClick={() => setDeleting(batch)}
+                        aria-label={`Delete ${batch.title}`}
+                        className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-red-200 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Trash2 size={13} aria-hidden="true" />
+                        Delete
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+
+      {deleting && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-stone-950/45 p-4">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="batch-delete-title"
+            className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-[#355372] dark:bg-[#142338]"
+          >
+            <h3 id="batch-delete-title" className="text-xl font-extrabold text-emerald-950 dark:text-[#edf4ff]">
+              Delete {deleting.title}?
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-[#b8c9dd]">
+              This permanently removes the batch listing. Order and payment history will be kept. Batches with confirmed, dispatched, or delivered orders cannot be deleted.
+            </p>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={() => setDeleting(null)}
+                className="min-h-10 rounded-xl border border-stone-200 px-4 text-sm font-semibold text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={() => void deleteBatch()}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-red-700 px-4 text-sm font-bold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isDeleting && <LoaderCircle size={15} className="animate-spin" aria-hidden="true" />}
+                {isDeleting ? "Deleting…" : "Delete batch"}
+              </button>
+            </div>
+          </section>
         </div>
       )}
     </section>
