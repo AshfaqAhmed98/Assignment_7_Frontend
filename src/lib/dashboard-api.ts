@@ -38,22 +38,59 @@ export type BuyerPayment = {
   createdAt: string;
 };
 
+function waitForRetry(delayMs: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(signal.reason ?? new DOMException("The request was aborted.", "AbortError"));
+      return;
+    }
+
+    const timeout = globalThis.setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, delayMs);
+    const onAbort = () => {
+      globalThis.clearTimeout(timeout);
+      signal?.removeEventListener("abort", onAbort);
+      reject(signal?.reason ?? new DOMException("The request was aborted.", "AbortError"));
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 export async function fetchDashboardData<T>(
   path: string,
   signal?: AbortSignal,
+  options: { retries?: number } = {},
 ): Promise<T> {
   let response: Response;
-  try {
-    response = await authenticatedFetch(`/api/dashboard${path}`, {
-      credentials: "include",
-      cache: "no-store",
-      signal,
-    });
-  } catch (error: unknown) {
-    if (!signal?.aborted) {
+  const retries = Math.max(0, Math.floor(options.retries ?? 0));
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      response = await authenticatedFetch(`/api/dashboard${path}`, {
+        credentials: "include",
+        cache: "no-store",
+        signal,
+      });
+    } catch (error: unknown) {
+      if (signal?.aborted) throw error;
+      if (attempt < retries) {
+        await waitForRetry(250 * 2 ** attempt, signal);
+        continue;
+      }
       toast.error("Dashboard data could not be loaded. Check your connection and try again.");
+      throw error;
     }
-    throw error;
+
+    if (
+      attempt < retries &&
+      (response.status === 429 || response.status >= 500)
+    ) {
+      await response.body?.cancel();
+      await waitForRetry(250 * 2 ** attempt, signal);
+      continue;
+    }
+    break;
   }
 
   let result: unknown = null;

@@ -76,6 +76,7 @@ export function OperatorBatchForm({ batchId }: { batchId?: string }) {
     const cropRequest = fetchDashboardData<{ crops: string[] }>(
       "/operator/crops",
       controller.signal,
+      { retries: 2 },
     );
     const batchRequest = batchId
       ? fetchDashboardData<{ batches: OperatorBatch[] }>("/operator/batches", controller.signal)
