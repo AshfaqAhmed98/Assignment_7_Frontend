@@ -4,7 +4,12 @@ export type AdminOverviewData = {
   operatorsAwaitingVerification: number;
   totalBatches: number;
   totalRevenue: number;
-  chart: Array<{ label: string; value: number }>;
+  chart?: Array<{ label: string; value: number; paymentCount?: number }>;
+  monthlyRevenue?: Array<{
+    label: string;
+    revenue: number;
+    payments: number;
+  }>;
 };
 
 export type AdminCrop = {

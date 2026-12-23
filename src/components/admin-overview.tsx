@@ -3,6 +3,11 @@
 import { Boxes, ChartNoAxesColumnIncreasing, LoaderCircle, UsersRound, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import { DashboardBarChart, DashboardChartControls } from "@/components/dashboard-bar-chart";
+import {
+  DashboardTrendChart,
+  type DashboardTrendPoint,
+} from "@/components/dashboard-trend-chart";
 import { fetchDashboardData, formatDashboardMoney } from "@/lib/dashboard-api";
 import type { AdminOverviewData } from "@/lib/admin-dashboard";
 
@@ -41,6 +46,7 @@ export function AdminOverview() {
   const sessionReady = useDashboardSessionReady();
   const [overview, setOverview] = useState<AdminOverviewData | null>(null);
   const [error, setError] = useState("");
+  const [chartMetric, setChartMetric] = useState<"revenue" | "payments">("revenue");
 
   useEffect(() => {
     if (!sessionReady) return;
@@ -73,6 +79,27 @@ export function AdminOverview() {
       </div>
     );
   }
+
+  const categoryData = Array.isArray(overview.chart) ? overview.chart : [];
+  const hasPaymentCounts =
+    categoryData.length > 0 &&
+    categoryData.every((point) => Number.isFinite(point.paymentCount));
+  const chartData = categoryData.map((point) => ({
+    label: point.label,
+    value: chartMetric === "revenue" ? point.value : point.paymentCount ?? 0,
+  }));
+  const formatChartValue =
+    chartMetric === "revenue"
+      ? formatDashboardMoney
+      : (value: number) => value.toLocaleString("en-BD");
+  const trendData: DashboardTrendPoint[] | undefined = Array.isArray(
+    overview.monthlyRevenue,
+  )
+    ? overview.monthlyRevenue.map((point) => ({
+        label: point.label,
+        values: { revenue: point.revenue, payments: point.payments },
+      }))
+    : undefined;
 
   return (
     <div className="space-y-6">
@@ -109,45 +136,67 @@ export function AdminOverview() {
         ))}
       </section>
 
+      <DashboardTrendChart
+        ariaLabel="Admin marketplace trends"
+        eyebrow="Marketplace activity"
+        title="Monthly revenue and payments"
+        description="Track confirmed payment activity across the marketplace."
+        data={trendData}
+        metrics={[
+          {
+            key: "revenue",
+            label: "Revenue",
+            formatValue: formatDashboardMoney,
+            colors: ["#3d8bff", "#1ecb6b"],
+          },
+          {
+            key: "payments",
+            label: "Payments",
+            formatValue: (value) => value.toLocaleString("en-BD"),
+            colors: ["#8b5cf6", "#3b82f6"],
+          },
+        ]}
+        periodLabel="Last 12 months"
+        unavailableMessage="Monthly marketplace history is not available yet."
+        emptyMessage="No confirmed payments were recorded in the last 12 months."
+      />
+
       <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
-        <div>
-          <p className="text-sm font-semibold text-emerald-700">Payments</p>
-          <h3 className="mt-1 text-xl font-extrabold text-emerald-950">Revenue by crop category</h3>
-          <p className="mt-1 text-sm text-stone-500">Valid payment totals across the marketplace.</p>
-        </div>
-        {overview.chart.length === 0 ? (
-          <p className="mt-8 rounded-xl bg-stone-50 px-4 py-8 text-center text-sm text-stone-500">
-            Revenue data will appear when valid payments are recorded.
-          </p>
-        ) : (
-          <div
-            role="img"
-            aria-label={`Revenue by crop category: ${overview.chart
-              .map(({ label, value }) => `${label}, ${formatDashboardMoney(value)}`)
-              .join("; ")}`}
-            className="mt-8 flex h-64 items-end gap-3 overflow-x-auto border-b border-l border-stone-200 px-3 pb-0 sm:gap-6"
-          >
-            {overview.chart.map(({ label, value }) => {
-              const maxValue = Math.max(...overview.chart.map((item) => item.value), 1);
-              const height = Math.max((value / maxValue) * 100, 2);
-              return (
-                <div key={label} className="flex h-full min-w-20 flex-1 flex-col items-center justify-end gap-2">
-                  <span className="text-center text-[11px] font-semibold text-stone-600">
-                    {formatDashboardMoney(value)}
-                  </span>
-                  <div
-                    className="w-full max-w-20 rounded-t-lg bg-gradient-to-t from-emerald-800 to-lime-500"
-                    style={{ height: `${height}%` }}
-                    aria-hidden="true"
-                  />
-                  <span className="w-full truncate pb-2 text-center text-xs font-medium text-stone-600">
-                    {label}
-                  </span>
-                </div>
-              );
-            })}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          <div>
+            <p className="text-sm font-semibold text-emerald-700">Payments</p>
+            <h3 className="mt-1 text-xl font-extrabold text-emerald-950">
+              {chartMetric === "revenue" ? "Revenue by crop category" : "Payments by crop category"}
+            </h3>
+            <p className="mt-1 text-sm text-stone-500">
+              {chartMetric === "revenue"
+                ? "Compare confirmed payment volume across produce categories."
+                : "Compare the number of confirmed transactions by category."}
+            </p>
           </div>
-        )}
+          <DashboardChartControls
+            label="Admin chart metric"
+            value={chartMetric}
+            options={[
+              { value: "revenue", label: "Revenue" },
+              { value: "payments", label: "Payments" },
+            ]}
+            disabledValues={hasPaymentCounts ? [] : ["payments"]}
+            onChange={(value) => {
+              if (value === "revenue" || value === "payments") setChartMetric(value);
+            }}
+          />
+        </div>
+        <DashboardBarChart
+          data={chartData}
+          formatValue={formatChartValue}
+          barColor="#059669"
+          emptyMessage={
+            chartMetric === "payments" && !hasPaymentCounts
+              ? "Payment-count chart data is not available from the current backend version yet."
+              : "Revenue data will appear when valid payments are recorded."
+          }
+        />
       </section>
     </div>
   );

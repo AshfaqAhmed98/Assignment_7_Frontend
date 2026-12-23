@@ -3,6 +3,12 @@ export type OperatorOverview = {
   openBatches: number;
   totalKgSold: number;
   totalRevenue: number;
+  batchRevenue?: Array<{ label: string; value: number; kilograms?: number }>;
+  monthlyPerformance?: Array<{
+    label: string;
+    revenue: number;
+    kilograms: number;
+  }>;
 };
 
 export type OperatorBatch = {

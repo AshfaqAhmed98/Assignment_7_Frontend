@@ -6,6 +6,12 @@ export type DashboardOverview = {
   activeOrders?: number;
   totalKgPurchased?: number;
   totalSpent?: number;
+  monthlySpend?: Array<{
+    label: string;
+    value: number;
+    orders?: number;
+    kilograms?: number;
+  }>;
 };
 
 export type BuyerOrder = {

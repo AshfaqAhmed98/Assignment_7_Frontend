@@ -4,6 +4,14 @@ import { Activity, Leaf, LoaderCircle, PackagePlus, Wallet } from "lucide-react"
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useDashboardSession } from "@/components/dashboard-session-context";
+import {
+  DashboardBarChart,
+  DashboardChartControls,
+} from "@/components/dashboard-bar-chart";
+import {
+  DashboardTrendChart,
+  type DashboardTrendPoint,
+} from "@/components/dashboard-trend-chart";
 import { fetchDashboardData, formatDashboardMoney } from "@/lib/dashboard-api";
 import type { OperatorOverview as Overview } from "@/lib/operator-dashboard";
 
@@ -44,6 +52,7 @@ export function OperatorOverview() {
   const session = useDashboardSession();
   const [overview, setOverview] = useState<Overview | null>(null);
   const [error, setError] = useState("");
+  const [chartMetric, setChartMetric] = useState<"revenue" | "kilograms">("revenue");
 
   useEffect(() => {
     if (!session) return;
@@ -73,6 +82,37 @@ export function OperatorOverview() {
       </div>
     );
   }
+
+  const batchRevenue = Array.isArray(overview.batchRevenue)
+    ? overview.batchRevenue
+    : [];
+  const hasBatchRevenue = batchRevenue.length > 0;
+  const hasBatchKilograms =
+    hasBatchRevenue && batchRevenue.every((batch) => Number.isFinite(batch.kilograms));
+  const hasBatchBreakdown =
+    chartMetric === "revenue" ? hasBatchRevenue : hasBatchKilograms;
+  const aggregateValue =
+    chartMetric === "revenue" ? overview.totalRevenue : overview.totalKgSold;
+  const chartData = hasBatchBreakdown
+    ? batchRevenue.map((batch) => ({
+        label: batch.label,
+        value: chartMetric === "revenue" ? batch.value : batch.kilograms ?? 0,
+      }))
+    : [];
+  const hasAggregateData = Number.isFinite(aggregateValue) && aggregateValue > 0;
+  const formatChartValue = (value: number) =>
+    chartMetric === "revenue"
+      ? formatDashboardMoney(value)
+      : `${value.toLocaleString("en-BD", { maximumFractionDigits: 1 })} kg`;
+  const monthlyPerformance = Array.isArray(overview.monthlyPerformance)
+    ? overview.monthlyPerformance
+    : undefined;
+  const trendData: DashboardTrendPoint[] | undefined = monthlyPerformance?.map(
+    ({ label, revenue, kilograms }) => ({
+      label,
+      values: { revenue, kilograms },
+    }),
+  );
 
   return (
     <div className="space-y-6">
@@ -138,6 +178,107 @@ export function OperatorOverview() {
             </article>
           );
         })}
+      </section>
+
+      <DashboardTrendChart
+        ariaLabel="Operator monthly performance"
+        eyebrow="Operator analytics"
+        title="Monthly sales trend"
+        description="Track confirmed revenue and quantity sold across your batches."
+        data={trendData}
+        metrics={[
+          {
+            key: "revenue",
+            label: "Revenue",
+            formatValue: formatDashboardMoney,
+            colors: ["#3d8bff", "#1ecb6b"],
+          },
+          {
+            key: "kilograms",
+            label: "Kg sold",
+            formatValue: (value) =>
+              `${value.toLocaleString("en-BD", { maximumFractionDigits: 1 })} kg`,
+            colors: ["#f59e0b", "#1ecb6b"],
+          },
+        ]}
+        periodLabel="Last 12 months"
+        unavailableMessage="Monthly sales history is not available yet."
+        emptyMessage="No confirmed sales were recorded in the last 12 months."
+      />
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          <div>
+            <p className="text-sm font-semibold text-emerald-700">Harvest performance</p>
+            <h3 className="mt-1 text-xl font-extrabold text-emerald-950">
+              {hasBatchBreakdown
+                ? chartMetric === "revenue"
+                  ? "Revenue by batch"
+                  : "Quantity sold by batch"
+                : chartMetric === "revenue"
+                  ? "Revenue summary"
+                  : "Sales quantity summary"}
+            </h3>
+            <p className="mt-1 text-sm text-stone-500">
+              {hasBatchBreakdown
+                ? "Compare results across your top six selling batches."
+                : "Your overall total is available; batch-by-batch comparisons will appear when the breakdown is provided."}
+            </p>
+          </div>
+          <DashboardChartControls
+            label="Operator chart metric"
+            value={chartMetric}
+            options={[
+              { value: "revenue", label: "Revenue" },
+              { value: "kilograms", label: "Kg sold" },
+            ]}
+            onChange={(value) => {
+              if (value === "revenue" || value === "kilograms") setChartMetric(value);
+            }}
+          />
+        </div>
+        {hasBatchBreakdown ? (
+          <DashboardBarChart
+            data={chartData}
+            formatValue={formatChartValue}
+            barColor="#0d9488"
+            emptyMessage={
+              chartMetric === "revenue"
+                ? "Revenue from your harvest orders will appear here."
+                : "Quantity sold will appear here after buyers complete purchases."
+            }
+          />
+        ) : hasAggregateData ? (
+          <div
+            aria-live="polite"
+            className="mt-6 flex flex-col gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50 via-white to-lime-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          >
+            <div className="flex items-center gap-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-800 shadow-sm">
+                {chartMetric === "revenue" ? (
+                  <Wallet size={22} aria-hidden="true" />
+                ) : (
+                  <PackagePlus size={22} aria-hidden="true" />
+                )}
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-stone-600">Across all batches</p>
+                <p className="mt-1 text-3xl font-extrabold tracking-tight text-emerald-950">
+                  {formatChartValue(aggregateValue)}
+                </p>
+              </div>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-stone-600">
+              Individual batch performance will appear here when batch-level data is available.
+            </p>
+          </div>
+        ) : (
+          <p className="mt-6 rounded-xl bg-stone-50 px-4 py-8 text-center text-sm text-stone-500">
+            {chartMetric === "revenue"
+              ? "Revenue from your harvest orders will appear here."
+              : "Quantity sold will appear here after buyers complete purchases."}
+          </p>
+        )}
       </section>
     </div>
   );

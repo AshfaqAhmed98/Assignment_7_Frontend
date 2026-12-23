@@ -11,6 +11,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { fetchDashboardData, formatDashboardMoney, type DashboardOverview } from "@/lib/dashboard-api";
 import { useDashboardSessionReady } from "@/components/dashboard-session-context";
+import {
+  DashboardTrendChart,
+  type DashboardTrendPoint,
+} from "@/components/dashboard-trend-chart";
 
 type OverviewResponse = {
   role: "user";
@@ -99,6 +103,18 @@ export function DashboardOverview() {
   }
 
   const cards = getCards(overview);
+  const trendData: DashboardTrendPoint[] | undefined = Array.isArray(
+    overview.monthlySpend,
+  )
+    ? overview.monthlySpend.map((point) => ({
+        label: point.label,
+        values: {
+          spend: point.value,
+          orders: point.orders,
+          kilograms: point.kilograms,
+        },
+      }))
+    : undefined;
 
   return (
     <div className="space-y-7">
@@ -136,6 +152,38 @@ export function DashboardOverview() {
           </article>
         ))}
       </section>
+
+      <DashboardTrendChart
+        ariaLabel="Buyer purchase trends"
+        eyebrow="Purchase activity"
+        title="Your monthly purchase trend"
+        description="Follow your confirmed spending, orders, and quantities."
+        data={trendData}
+        metrics={[
+          {
+            key: "spend",
+            label: "Spend",
+            formatValue: formatDashboardMoney,
+            colors: ["#3d8bff", "#0ea5e9"],
+          },
+          {
+            key: "orders",
+            label: "Paid orders",
+            formatValue: (value) => value.toLocaleString("en-BD"),
+            colors: ["#8b5cf6", "#3b82f6"],
+          },
+          {
+            key: "kilograms",
+            label: "Quantity",
+            formatValue: (value) =>
+              `${value.toLocaleString("en-BD", { maximumFractionDigits: 1 })} kg`,
+            colors: ["#f59e0b", "#84cc16"],
+          },
+        ]}
+        periodLabel="Last 6 months"
+        unavailableMessage="Your monthly purchase history is not available yet."
+        emptyMessage="No confirmed purchases were recorded in the last six months."
+      />
     </div>
   );
 }
