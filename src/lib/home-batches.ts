@@ -1,3 +1,5 @@
+import { fetchPublicApi } from "@/lib/public-api";
+
 export type OpenHarvestBatch = {
   id: string;
   title: string;
@@ -45,10 +47,6 @@ export type BatchFilterOptions = {
   districts: string[];
 };
 
-function getBackendOrigin(): string {
-  return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
-}
-
 async function getBatches(path: string): Promise<{
   batches: OpenHarvestBatch[];
   total?: number;
@@ -57,9 +55,7 @@ async function getBatches(path: string): Promise<{
   error?: string;
 }> {
   try {
-    const response = await fetch(`${getBackendOrigin()}/api/batches${path}`, {
-      cache: "no-store",
-    });
+    const response = await fetchPublicApi(`/api/batches${path}`);
 
     if (!response.ok) {
       console.error(`Loading batches failed with HTTP ${response.status}.`);
@@ -130,9 +126,7 @@ export async function getBatchFilterOptions(): Promise<{
   error?: string;
 }> {
   try {
-    const response = await fetch(`${getBackendOrigin()}/api/batches/filters`, {
-      cache: "no-store",
-    });
+    const response = await fetchPublicApi("/api/batches/filters");
     if (!response.ok) {
       console.error(`Loading batch filter options failed with HTTP ${response.status}.`);
       return {
@@ -163,10 +157,7 @@ export async function getBatchFilterOptions(): Promise<{
 }
 
 export async function getBatchDetails(id: string): Promise<HarvestBatchDetails | null> {
-  const response = await fetch(
-    `${getBackendOrigin()}/api/batches/${encodeURIComponent(id)}`,
-    { cache: "no-store" },
-  );
+  const response = await fetchPublicApi(`/api/batches/${encodeURIComponent(id)}`);
 
   if (response.status === 404) {
     return null;
